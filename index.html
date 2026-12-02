@@ -735,7 +735,7 @@ function layout(s){
 }
 
 /* ============ Alternances ============ */
-function buildPatterns(lay,pmax=4){
+function buildPatterns(lay,pmax=6){
   const list=[];const seen=new Set();
   const sig=fn=>{let a='';for(let c=0;c<lay.cols;c++)for(let r=0;r<lay.rows;r++)a+=fn(c,r)?'1':'0';return a};
   const inv=s=>s.replace(/[01]/g,d=>d==='1'?'0':'1');
@@ -918,7 +918,7 @@ $('#c-auto').addEventListener('click',()=>{S.userCols=0;S.userN=0;if(S.manual){S
 $('#f-mirror').addEventListener('change',e=>{S.withMirror=e.target.checked;document.body.classList.toggle('no-mirror',!S.withMirror);update(false)});
 swatches($('#sw-wall'),WALLS,'wall','#lbl-wall');
 
-const FAMS=[{k:'all',l:'Toutes'},{k:'mosaique',l:'Mosaïque'},{k:'2',l:'1 sur 2'},{k:'3',l:'sur 3'},{k:'4',l:'sur 4'},{k:'libre',l:'Libres'}];
+const FAMS=[{k:'all',l:'Toutes'},{k:'mosaique',l:'Mosaïque'},{k:'2',l:'1 sur 2'},{k:'3',l:'sur 3'},{k:'4',l:'sur 4'},{k:'5',l:'sur 5'},{k:'6',l:'sur 6'},{k:'libre',l:'Libres'}];
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.filter=b.dataset.f;renderChips();renderThumbs()});
 function renderChips(){
   $('#chips').innerHTML=FAMS.map(f=>{const n=f.k==='all'?PATTERNS.length:PATTERNS.filter(p=>p.fam===f.k).length;

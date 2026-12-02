@@ -140,10 +140,6 @@ section{scroll-margin-top:var(--s800)}
 .card p{margin-top:var(--s200);max-width:320px}
 
 /* Tagline */
-.tagline{padding:var(--s900) 0}
-.tagline p{max-width:880px}
-.tagline .w{color:rgba(21,19,17,.28);transition:color .6s var(--ease)}
-.tagline .w.on{color:var(--text)}
 
 
 /* Configurator */
@@ -363,7 +359,6 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
   *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important}
   .reveal{transform:none}
   .menu a{transform:none}
-  .tagline .w{color:var(--text)}
 }
 </style>
 </head>
@@ -441,11 +436,6 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
 </section>
 
 <!-- TAGLINE -->
-<section class="tagline" aria-label="Notre promesse">
-  <div class="wrap">
-    <p class="heading-2" id="tagline">Chaque pièce est posée là où vous l'avez décidé. Votre mur ne ressemble à aucun autre.</p>
-  </div>
-</section>
 
 <!-- CONFIGURATEUR -->
 <section class="config" id="configurateur" aria-labelledby="cfg-title">
@@ -1253,14 +1243,10 @@ mb.onclick=()=>setMenu(mb.getAttribute('aria-expanded')!=='true');
 menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
 
-/* ============ Reveals + tagline ============ */
+/* ============ Reveals ============ */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):ro.observe(el));
-(function tagline(){const p=$('#tagline');p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
-  const ws=[...p.querySelectorAll('.w')];if(reduce){ws.forEach(w=>w.classList.add('on'));return}
-  let tick=false;const run=()=>{tick=false;const line=innerHeight*0.72;ws.forEach(w=>{if(w.getBoundingClientRect().top<line)w.classList.add('on')})};
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run();})();
 </script>
 <script>
 /* Espace admin : ouvrir index.html#admin (ou admin.html) pour afficher tous les réglages */

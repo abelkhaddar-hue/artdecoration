@@ -42,7 +42,7 @@ export default function LandingMarkup() {
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
     <div className="quick reveal" id="simulateur" aria-labelledby="qs-title">
       <h2 className="heading-5" id="qs-title">Votre mur en 30 secondes</h2>
-      <p className="body-6 muted">Indiquez la largeur et la hauteur de votre mur, puis validez votre commande sur WhatsApp. Les couleurs se choisissent ensuite avec l&apos;atelier.</p>
+      <p className="body-6 muted">Deux mesures, un aperçu immédiat, une commande sur WhatsApp. Les couleurs, on les choisit ensemble.</p>
       <div className="qs-dims">
         <div className="field"><label className="caption-5" htmlFor="qs-W">Largeur du mur</label><div className="input"><input id="qs-W" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>
         <div className="field"><label className="caption-5" htmlFor="qs-H">Hauteur du mur</label><div className="input"><input id="qs-H" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>

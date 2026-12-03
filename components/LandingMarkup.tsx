@@ -42,7 +42,7 @@ export default function LandingMarkup() {
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
     <div className="quick reveal" id="simulateur" aria-labelledby="qs-title">
       <h2 className="heading-5" id="qs-title">Votre mur en 30 secondes</h2>
-      <p className="body-6 muted">Indiquez les dimensions, choisissez vos couleurs, puis validez votre commande sur WhatsApp.</p>
+      <p className="body-6 muted">Indiquez la largeur et la hauteur de votre mur, puis validez votre commande sur WhatsApp. Les couleurs se choisissent ensuite avec l&apos;atelier.</p>
       <div className="qs-dims">
         <div className="field"><label className="caption-5" htmlFor="qs-W">Largeur du mur</label><div className="input"><input id="qs-W" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>
         <div className="field"><label className="caption-5" htmlFor="qs-H">Hauteur du mur</label><div className="input"><input id="qs-H" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>
@@ -50,8 +50,6 @@ export default function LandingMarkup() {
       <p className="caption-5 qs-err" id="qs-err" role="alert" hidden></p>
       <div className="qs-preview" id="qs-preview" aria-hidden="true"></div>
       <p className="caption-5 muted qs-sum" id="qs-sum"></p>
-      <div><span className="title-4">Couleur du mur</span> <span className="caption-5 muted" id="qs-lbl-wall"></span><div className="swatches" id="qs-wall" role="group" aria-label="Couleur du mur"></div></div>
-      <div><span className="title-4">Miroir</span> <span className="caption-5 muted" id="qs-lbl-mirror"></span><div className="swatches" id="qs-mirror" role="group" aria-label="Finition miroir"></div></div>
       <button type="button" className="btn btn-wa btn-lg button-md qs-cta" id="qs-order"><i className="ph ph-whatsapp-logo"></i>Commander sur WhatsApp</button>
       <p className="caption-5 muted qs-note">Vous relisez le message avant l&apos;envoi.</p>
     </div>

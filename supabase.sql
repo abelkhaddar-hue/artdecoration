@@ -47,3 +47,5 @@ grant usage on schema public to anon, authenticated;
 grant insert on public.devis to anon, authenticated;
 grant select, update, delete on public.devis to authenticated;
 grant execute on function public.is_admin() to authenticated;
+
+-- Renforcement de la sécurité : voir supabase-securite.sql (2FA obligatoire, limite des essais de connexion)

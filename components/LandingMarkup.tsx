@@ -269,6 +269,7 @@ export default function LandingMarkup() {
         <div className="field" id="fld-contact"><label className="caption-5" htmlFor="q-contact">Téléphone ou e-mail</label><div className="input"><input id="q-contact" autoComplete="tel" required /></div><span className="caption-5 err-msg">Indiquez un téléphone ou un e-mail pour que l'atelier vous recontacte.</span></div>
         <input type="text" id="q-site" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{position:'absolute',left:'-9999px',width:'1px',height:'1px',opacity:0}} />
         <div className="field"><label className="caption-5" htmlFor="q-note">Précisions (facultatif)</label><div className="input"><textarea id="q-note" placeholder="Pièce, délai souhaité, pose…"></textarea></div></div>
+        <div id="q-turnstile" style={{marginTop:'var(--s100)'}}></div>
         <div className="modal-actions">
           <button type="button" className="btn btn-soft button-md" data-close>Annuler</button>
           <button type="submit" className="btn btn-wa button-md"><i className="ph ph-whatsapp-logo"></i>Préparer le message</button>

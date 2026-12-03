@@ -17,6 +17,20 @@ function tooMany(ip: string) {
   return list.length > 5;
 }
 
+// Anti-robot Cloudflare Turnstile : le jeton envoyé par le navigateur est vérifié auprès de Cloudflare
+async function humanCheck(token: unknown, ip: string) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true; // pas encore configuré
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  const form = new URLSearchParams({ secret, response: token });
+  if (ip !== 'local') form.set('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form, cache: 'no-store' });
+    const j = await r.json();
+    return j.success === true;
+  } catch { return false; }
+}
+
 export async function POST(req: Request) {
   if (!configured()) return NextResponse.json({ error: 'Serveur non configuré' }, { status: 503 });
   let b: Record<string, unknown>;
@@ -25,6 +39,9 @@ export async function POST(req: Request) {
   if (b.site) return NextResponse.json({ ok: true }); // champ piège rempli : robot, on ignore sans le dire
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
   if (tooMany(ip)) return NextResponse.json({ error: 'Trop de demandes. Réessayez dans quelques minutes.' }, { status: 429 });
+
+  if (!(await humanCheck(b.captcha, ip)))
+    return NextResponse.json({ error: 'Vérification anti-robot échouée. Rechargez la page et réessayez.' }, { status: 403 });
 
   const nom = str(b.nom, 2, 120), ville = str(b.ville, 2, 120), contact = str(b.contact, 5, 160), message = str(b.message, 1, 8000);
   const note = b.note == null || b.note === '' ? null : str(b.note, 1, 2000);
@@ -47,7 +64,7 @@ export async function POST(req: Request) {
 
 export async function GET() {
   const r = await rest('devis?select=*&order=created_at.desc', {}, true);
-  if (r.status === 401) return NextResponse.json({ error: 'Connexion requise' }, { status: 401 });
+  if (r.status === 401) return r; // contient l'étape attendue : mot de passe, installation ou code 2FA
   if (!r.ok) return NextResponse.json({ error: 'Lecture impossible' }, { status: 502 });
   return NextResponse.json(await r.json());
 }

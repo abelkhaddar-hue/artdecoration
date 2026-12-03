@@ -22,7 +22,8 @@ function waLink(c: string) {
 }
 
 export default function Atelier() {
-  const [view, setView] = useState<'loading' | 'login' | 'list' | 'error'>('loading');
+  const [view, setView] = useState<'loading' | 'login' | 'mfa' | 'list' | 'error'>('loading');
+  const [mfaStep, setMfaStep] = useState<'enroll' | 'verify'>('verify');
   const [rows, setRows] = useState<Devis[]>([]);
   const [filter, setFilter] = useState('all');
   const [toast, setToast] = useState('');
@@ -34,7 +35,11 @@ export default function Atelier() {
     setView('loading');
     try {
       const r = await fetch('/api/devis', { cache: 'no-store' });
-      if (r.status === 401) return setView('login');
+      if (r.status === 401) {
+        const { step } = await r.json().catch(() => ({ step: 'none' }));
+        if (step === 'enroll' || step === 'verify') { setMfaStep(step); return setView('mfa'); }
+        return setView('login');
+      }
       if (!r.ok) throw new Error();
       setRows(await r.json());
       setView('list');
@@ -51,14 +56,14 @@ export default function Atelier() {
     const old = rows;
     setRows(rows.map(r => (r.id === id ? { ...r, statut } : r)));
     const r = await fetch(`/api/devis/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ statut }) });
-    if (r.status === 401) return setView('login');
+    if (r.status === 401) return load();
     if (!r.ok) { setRows(old); say('Mise à jour impossible. Réessayez.'); } else say('Statut mis à jour.');
   }
 
   async function remove(id: number) {
     setConfirmId(null);
     const r = await fetch(`/api/devis/${id}`, { method: 'DELETE' });
-    if (r.status === 401) return setView('login');
+    if (r.status === 401) return load();
     if (!r.ok) return say('Suppression impossible. Réessayez.');
     setRows(rows.filter(x => x.id !== id)); say('Demande supprimée.');
   }
@@ -76,6 +81,7 @@ export default function Atelier() {
         <Link className={s.back} href="/?admin"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;espace admin</Link>
 
         {view === 'login' && <LoginForm onDone={load} />}
+        {view === 'mfa' && <MfaForm step={mfaStep} onDone={load} onCancel={logout} />}
 
         {view === 'error' && (
           <div className={`${s.card} ${s.empty}`} style={{ marginTop: 'var(--s600)' }}>
@@ -184,6 +190,7 @@ function LoginForm({ onDone }: { onDone: () => void }) {
     try {
       const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
       if (r.ok) { setPassword(''); onDone(); }
+      else if (r.status === 429) setErr('Trop d’essais ratés. Réessayez dans 15 minutes.');
       else setErr(r.status === 503 ? 'Le serveur n’est pas encore relié à Supabase.' : 'Connexion refusée. Vérifiez l’e-mail et le mot de passe.');
     } catch { setErr('Connexion impossible. Vérifiez internet puis réessayez.'); }
     finally { setBusy(false); }
@@ -198,6 +205,70 @@ function LoginForm({ onDone }: { onDone: () => void }) {
         <div className={s.field}><label className={s.c4} htmlFor="l-pass">Mot de passe</label><input className={s.input} id="l-pass" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></div>
         {err && <p className={`${s.c5} ${s.err}`} role="alert">{err}</p>}
         <button className={`${s.btn} ${s.dark}`} style={{ marginTop: 'var(--s300)' }} disabled={busy}><i className="ph ph-sign-in"></i>{busy ? 'Connexion…' : 'Se connecter'}</button>
+      </form>
+    </section>
+  );
+}
+
+/* Étape 2 de la connexion : double vérification avec une appli (Google Authenticator, Authy, 1Password…) */
+function MfaForm({ step, onDone, onCancel }: { step: 'enroll' | 'verify'; onDone: () => void; onCancel: () => void }) {
+  const [qr, setQr] = useState<{ factorId: string; qr: string; secret: string } | null>(null);
+  const [code, setCode] = useState('');
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (step !== 'enroll') return;
+    fetch('/api/auth/mfa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'enroll' }) })
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(setQr)
+      .catch(() => setErr('Impossible de préparer la double vérification. Rechargez la page.'));
+  }, [step]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr('');
+    if (!/^\d{6}$/.test(code)) return setErr('Le code fait 6 chiffres.');
+    setBusy(true);
+    try {
+      const r = await fetch('/api/auth/mfa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'verify', code, factorId: qr?.factorId }) });
+      if (r.ok) return onDone();
+      setCode('');
+      setErr(r.status === 429 ? 'Trop d’essais ratés. Réessayez dans 15 minutes.' : 'Code incorrect ou expiré. Saisissez le nouveau code affiché dans l’appli.');
+    } catch { setErr('Vérification impossible. Vérifiez internet puis réessayez.'); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <section className={`${s.card} ${s.login}`}>
+      <h1 className={s.h}>{step === 'enroll' ? 'Activez la double vérification' : 'Code de vérification'}</h1>
+      <p className={`${s.b6} ${s.muted}`} style={{ marginTop: 'var(--s75)' }}>
+        {step === 'enroll'
+          ? 'Une seule fois : scannez ce QR code avec une appli d’authentification (Google Authenticator, Microsoft Authenticator, Authy…), puis saisissez le code à 6 chiffres qu’elle affiche.'
+          : 'Ouvrez votre appli d’authentification et saisissez le code à 6 chiffres affiché pour ArtDeco.'}
+      </p>
+      {step === 'enroll' && (
+        <div style={{ marginTop: 'var(--s200)', textAlign: 'center' }}>
+          {qr ? (
+            <>
+              <img src={qr.qr} alt="QR code à scanner avec l'appli d'authentification" width={184} height={184} style={{ background: '#fff', borderRadius: 8, padding: 'var(--s75)' }} />
+              <p className={`${s.c5} ${s.muted}`} style={{ marginTop: 'var(--s100)' }}>Impossible de scanner ? Saisissez cette clé dans l&apos;appli :</p>
+              <p className={`${s.c4} ${s.mono}`} style={{ wordBreak: 'break-all', marginTop: 'var(--s50)' }}>{qr.secret}</p>
+            </>
+          ) : !err && <div className={s.skel} style={{ height: 184, width: 184, margin: '0 auto' }} />}
+        </div>
+      )}
+      <form onSubmit={submit} noValidate>
+        <div className={s.field}>
+          <label className={s.c4} htmlFor="mfa-code">Code à 6 chiffres</label>
+          <input className={`${s.input} ${s.mono}`} id="mfa-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code}
+            onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} autoFocus required />
+        </div>
+        {err && <p className={`${s.c5} ${s.err}`} role="alert">{err}</p>}
+        <div className={s.row} style={{ marginTop: 'var(--s300)' }}>
+          <button className={`${s.btn} ${s.dark}`} disabled={busy || (step === 'enroll' && !qr)}><i className="ph ph-shield-check"></i>{busy ? 'Vérification…' : 'Valider'}</button>
+          <button type="button" className={s.btn} onClick={onCancel}>Annuler</button>
+        </div>
       </form>
     </section>
   );

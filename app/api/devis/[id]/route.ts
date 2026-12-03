@@ -16,7 +16,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
   const b = await req.json().catch(() => ({}));
   if (!id || !STATUTS.includes(b.statut)) return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
   const r = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ statut: b.statut }) }, true);
-  if (r.status === 401) return NextResponse.json({ error: 'Connexion requise' }, { status: 401 });
+  if (r.status === 401) return r;
   const rows = r.ok ? await r.json() : [];
   if (!rows.length) return NextResponse.json({ error: 'Mise à jour refusée' }, { status: 403 });
   return NextResponse.json(rows[0]);
@@ -27,7 +27,7 @@ export async function DELETE(req: Request, ctx: Ctx) {
   const id = await idOf(ctx);
   if (!id) return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
   const r = await rest(`devis?id=eq.${id}`, { method: 'DELETE', headers: { Prefer: 'return=representation' } }, true);
-  if (r.status === 401) return NextResponse.json({ error: 'Connexion requise' }, { status: 401 });
+  if (r.status === 401) return r;
   const rows = r.ok ? await r.json() : [];
   if (!rows.length) return NextResponse.json({ error: 'Suppression refusée' }, { status: 403 });
   return NextResponse.json({ ok: true });

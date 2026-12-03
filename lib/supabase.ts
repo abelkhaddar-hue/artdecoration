@@ -101,9 +101,14 @@ export async function mfaEnroll() {
   for (const f of user?.factors || []) if (f.status !== 'verified') await auth(`factors/${f.id}`, { method: 'DELETE', token });
   const f = await auth<{ id: string; totp: { qr_code: string; secret: string } }>('factors', {
     token,
-    body: { factor_type: 'totp', friendly_name: `ArtDeco ${new Date().toISOString().slice(0, 16)}`, issuer: 'ArtDeco' },
+    body: { factor_type: 'totp', friendly_name: `ArtDeco ${Date.now()}`, issuer: 'ArtDeco' },
   });
-  return f ? { factorId: f.id, qr: f.totp.qr_code, secret: f.totp.secret } : null;
+  if (!f) return null;
+  // Supabase renvoie le QR code en SVG brut (ou déjà en data:) : on le transforme en image affichable
+  const raw = f.totp.qr_code;
+  const svg = raw.startsWith('data:') ? decodeURIComponent(raw.slice(raw.indexOf(',') + 1)) : raw;
+  const qr = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.slice(svg.indexOf('<svg')));
+  return { factorId: f.id, qr, secret: f.totp.secret };
 }
 
 /** Vérifie le code à 6 chiffres et passe la session au niveau « 2FA validée ». */

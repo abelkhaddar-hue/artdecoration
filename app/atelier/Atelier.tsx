@@ -1,7 +1,7 @@
 'use client';
 /* Espace atelier : connexion et liste des demandes de devis.
    Toutes les données passent par l'API Node.js du site (/api/...), jamais directement par Supabase. */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import s from './atelier.module.css';
 
@@ -217,8 +217,10 @@ function MfaForm({ step, onDone, onCancel }: { step: 'enroll' | 'verify'; onDone
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
 
+  const asked = useRef(false);
   useEffect(() => {
-    if (step !== 'enroll') return;
+    if (step !== 'enroll' || asked.current) return;
+    asked.current = true; // une seule demande de QR code, même si React relance l'effet
     fetch('/api/auth/mfa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'enroll' }) })
       .then(r => (r.ok ? r.json() : Promise.reject()))
       .then(setQr)

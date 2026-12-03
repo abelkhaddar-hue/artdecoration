@@ -111,6 +111,9 @@ section{scroll-margin-top:var(--s800)}
 .menu a:hover{color:var(--muted)}
 .menu a[aria-current="page"]::after{content:"";display:inline-block;width:8px;height:8px;border-radius:9999px;background:var(--text);margin-left:var(--s200);vertical-align:middle}
 .menu.open a{opacity:1;transform:none}
+.menu-login{max-width:1200px;margin:var(--s600) auto 0;width:100%}
+.menu .menu-login a:hover{color:var(--bg);background:#2b2724}
+.foot-login{display:inline-flex;align-items:center;gap:var(--s50)}
 
 /* Hero */
 .hero{padding:calc(var(--s900) + var(--s400)) 0 var(--s900)}
@@ -383,6 +386,7 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
     <li><a class="heading-2" href="#configurateur">Configurateur</a></li>
     <li><a class="heading-2" href="#inspirations">Inspirations</a></li>
   </ul>
+  <div class="menu-login"><a class="btn btn-dark button-md" href="devis.html"><i class="ph ph-sign-in" aria-hidden="true"></i>Connexion espace atelier</a></div>
 </nav>
 
 <main id="main">
@@ -606,7 +610,7 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
     </div>
     <div class="foot-bottom">
       <span class="caption-5 muted">© ArtDeco 2026. Tous droits réservés.</span>
-      <nav aria-label="Liens légaux"><a class="caption-5" href="mentions.html">Mentions légales</a><a class="caption-5" href="mentions.html#confidentialite">Confidentialité</a></nav>
+      <nav aria-label="Liens légaux"><a class="caption-5" href="mentions.html">Mentions légales</a><a class="caption-5" href="mentions.html#confidentialite">Confidentialité</a><a class="caption-5 foot-login" href="devis.html"><i class="ph ph-sign-in" aria-hidden="true"></i>Connexion</a></nav>
     </div>
   </div>
 </footer>

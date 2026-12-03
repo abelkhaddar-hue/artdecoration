@@ -552,7 +552,7 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
             <button type="button" class="btn btn-soft button-xsm" id="t-invert" data-mir><i class="ph ph-swap"></i>Inverser</button>
             <button type="button" class="btn btn-soft button-xsm" id="t-random" data-mir><i class="ph ph-shuffle"></i>Tirage libre</button>
             <button type="button" class="btn btn-soft button-xsm" id="t-undo" data-mir disabled><i class="ph ph-arrow-counter-clockwise"></i>Annuler retouches</button>
-            <button type="button" class="btn btn-soft button-xsm" id="t-svg"><i class="ph ph-download-simple"></i>Plan SVG</button>
+            <button type="button" class="btn btn-soft button-xsm" id="t-svg" data-admin><i class="ph ph-download-simple"></i>Plan SVG</button>
           </div>
         </div>
 
@@ -1057,20 +1057,23 @@ function marbleTex(){
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;
 }
 function envTex(renderer){
-  // Pièce virtuelle que reflètent les miroirs : boiseries sombres, mur clair, sol beige, bandeaux lumineux
+  // Pièce virtuelle que reflètent les miroirs : salon clair et neutre, grande fenêtre, plafond lumineux.
+  // Tons doux et peu saturés pour des reflets propres, sans taches sombres ni verdâtres.
   const es=new THREE.Scene(),B=(c)=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide});
-  const room=new THREE.Mesh(new THREE.BoxGeometry(1200,500,1200),B(lin('#3e3024')));room.position.y=200;es.add(room);
+  const room=new THREE.Mesh(new THREE.BoxGeometry(1200,500,1200),B(lin('#cfc5b6')));room.position.y=200;es.add(room);
   const add=(w,h,x,y,z,rx,ry,m)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);es.add(o)};
-  add(1200,1200,0,-49,0,-Math.PI/2,0,B(lin('#dcc8a8')));
-  add(1200,1200,0,449,0,Math.PI/2,0,B(lin('#efe6d8')));
-  add(300,280,-260,150,595,0,Math.PI,B(lin('#b4a184')));
-  add(180,300,180,160,595,0,Math.PI,B(lin('#8a765c')));
-  add(120,420,420,170,594,0,Math.PI,B(lin('#1f1610')));
-  add(500,300,-595,150,200,0,Math.PI/2,B(lin('#cdbb9f')));
-  const glow=B(new THREE.Color(9,7.2,5));
-  for(let i=-2;i<=2;i++)add(30,30,i*220,447,120,Math.PI/2,0,glow);
-  add(1100,6,0,440,590,0,Math.PI,B(new THREE.Color(5,4,2.8)));
-  const pm=new THREE.PMREMGenerator(renderer);const t=pm.fromScene(es,0.03,1,3000).texture;pm.dispose();return t;
+  add(1200,1200,0,-49,0,-Math.PI/2,0,B(lin('#9c8a70')));            // sol
+  add(1200,1200,0,449,0,Math.PI/2,0,B(lin('#f6f1e9')));             // plafond
+  add(1190,70,0,-14,594,0,Math.PI,B(lin('#a89a86')));               // plinthe en face
+  add(1190,70,-594,-14,0,0,Math.PI/2,B(lin('#a89a86')));
+  add(1190,70,594,-14,0,0,-Math.PI/2,B(lin('#a89a86')));
+  add(420,300,-160,190,595,0,Math.PI,B(new THREE.Color(2.4,2.3,2.15)));   // grande fenêtre en face
+  add(380,300,-595,190,80,0,Math.PI/2,B(new THREE.Color(1.6,1.52,1.4)));  // fenêtre latérale
+  add(260,330,330,175,595,0,Math.PI,B(lin('#e4d9c8')));             // rideau clair
+  const glow=B(new THREE.Color(6,5,3.8));
+  for(let i=-2;i<=2;i++)add(26,26,i*220,447,140,Math.PI/2,0,glow);
+  add(1100,8,0,440,590,0,Math.PI,B(new THREE.Color(3.5,3,2.2)));
+  const pm=new THREE.PMREMGenerator(renderer);const t=pm.fromScene(es,0.04,1,3000).texture;pm.dispose();return t;
 }
 function init3D(){
   try{
@@ -1110,37 +1113,42 @@ function draw3(){if(!R3.ok||R3.raf)return;R3.raf=requestAnimationFrame(()=>{R3.r
 function build3D(){
   if(!R3.ok||!R3.dirty)return;R3.dirty=false;
   const sc=R3.scene;
-  if(R3.group){sc.remove(R3.group);R3.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+  if(R3.group){sc.remove(R3.group);R3.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(x=>x.dispose())})}
   const g=new THREE.Group();R3.group=g;sc.add(g);R3.pieces=[];
-  const W=S.W,H=S.H,X=W+700,wl=byId(WALLS,S.wall),m=byId(MIRRORS,S.mirror),dark=lum(wl.hex)<.5;
+  const W=S.W,H=S.H,X=W+2400,wl=byId(WALLS,S.wall),m=byId(MIRRORS,S.mirror),dark=lum(wl.hex)<.5;
   const std=o=>new THREE.MeshStandardMaterial(o);
-  // Mur, plafond, sol, montants en bois
+  // Mur, plafond, sol
   const wall=new THREE.Mesh(new THREE.PlaneGeometry(X,H),std({color:lin(wl.hex),roughness:.93}));wall.position.set(W/2,H/2,-.2);wall.receiveShadow=true;g.add(wall);
-  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(X,900),std({color:lin('#f3ece1'),roughness:.9,emissive:lin('#cfc3b2'),emissiveIntensity:.55}));ceil.rotation.x=Math.PI/2;ceil.position.set(W/2,H,450);g.add(ceil);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(X,900),std({map:R3.marble,roughness:.16,envMap:R3.env,envMapIntensity:.9}));
-  R3.marble.repeat.set(X/120,900/120);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,450);floor.receiveShadow=true;g.add(floor);
-  const wood=std({color:lin('#3a281c'),roughness:.55,envMap:R3.env,envMapIntensity:.35});
-  [-14,W+14].forEach(x=>{const p=new THREE.Mesh(new THREE.BoxGeometry(16,H,18),wood);p.position.set(x,H/2,9);p.castShadow=p.receiveShadow=true;g.add(p)});
+  const ceil=new THREE.Mesh(new THREE.PlaneGeometry(X,1600),std({color:lin('#f3ece1'),roughness:.9,emissive:lin('#cfc3b2'),emissiveIntensity:.55}));ceil.rotation.x=Math.PI/2;ceil.position.set(W/2,H,800);g.add(ceil);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(X,1600),std({map:R3.marble,roughness:.16,envMap:R3.env,envMapIntensity:.9}));
+  R3.marble.repeat.set(X/120,1600/120);floor.rotation.x=-Math.PI/2;floor.position.set(W/2,0,800);floor.receiveShadow=true;g.add(floor);
   const strip=new THREE.Mesh(new THREE.BoxGeometry(W,1.2,1.2),new THREE.MeshBasicMaterial({color:new THREE.Color(3.2,2.6,1.8)}));strip.position.set(W/2,H-.8,2);g.add(strip);
   // Lumières : gorge lumineuse au plafond qui rase le mur, appoint doux de face
-  g.add(new THREE.HemisphereLight(lin('#ffe2bd'),lin('#3a2a1e'),dark?.45:.32));
-  const fill=new THREE.DirectionalLight(lin('#fff1dc'),.28);fill.position.set(W/2+250,H*.6,600);fill.target.position.set(W/2,H/2,0);g.add(fill,fill.target);
+  g.add(new THREE.HemisphereLight(lin('#fff0dc'),lin('#6b5642'),dark?.5:.38));
+  // Lumière principale de fenêtre (haut gauche) : ombre douce décalée sous chaque pièce pour lire le relief
+  const key=new THREE.DirectionalLight(lin('#fff4e6'),dark?.5:.42);key.position.set(W/2-H*.55,H*1.35,H*.9);key.target.position.set(W/2,H/2,0);
+  key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0008;key.shadow.normalBias=.4;
+  const sc2=key.shadow.camera,ext=Math.max(W,H)*.75+40;sc2.left=-ext;sc2.right=ext;sc2.top=ext;sc2.bottom=-ext;sc2.near=1;sc2.far=H*4+400;g.add(key,key.target);
+  const fill=new THREE.DirectionalLight(lin('#f1ece6'),.16);fill.position.set(W/2+300,H*.5,700);fill.target.position.set(W/2,H/2,0);g.add(fill,fill.target);
   const n=Math.max(2,Math.round(W/85));
-  for(let i=0;i<n;i++){const x=W*(i+.5)/n,sp=new THREE.SpotLight(lin('#ffd09a'),dark?1.9:1.45,0,.75,.85,1);
+  for(let i=0;i<n;i++){const x=W*(i+.5)/n,sp=new THREE.SpotLight(lin('#ffd09a'),dark?1.5:1.1,0,.75,.85,1);
     sp.position.set(x,H-2,16);sp.target.position.set(x,H*.05,0);sp.castShadow=true;sp.shadow.mapSize.set(1024,1024);sp.shadow.bias=-.0015;sp.shadow.normalBias=.6;sp.shadow.camera.near=5;sp.shadow.camera.far=H*2+200;g.add(sp,sp.target)}
   if(!LAY.err.length){
     const clip=[new THREE.Plane(new THREE.Vector3(0,1,0),-S.my),new THREE.Plane(new THREE.Vector3(0,-1,0),H-S.my),new THREE.Plane(new THREE.Vector3(1,0,0),0),new THREE.Plane(new THREE.Vector3(-1,0,0),W)];
-    const tintM=std({color:lin(tintHex(S.wall)),roughness:.62,envMap:R3.env,envMapIntensity:.35,clippingPlanes:clip,clipShadows:true,side:THREE.DoubleSide});
-    const mirM=std({color:lin(mix(m.hex,m.hi,.2)),metalness:1,roughness:.04,envMap:R3.env,envMapIntensity:1.2,clippingPlanes:clip,clipShadows:true});
+    const tintM=std({color:lin(tintHex(S.wall)),roughness:.5,envMap:R3.env,envMapIntensity:.45,clippingPlanes:clip,clipShadows:true,side:THREE.DoubleSide});
+    // Miroir : face polie + tranche métallique satinée plus sombre, comme un vrai miroir biseauté
+    const mirFace=std({color:lin(mix(m.hex,m.hi,.35)),metalness:1,roughness:.06,envMap:R3.env,envMapIntensity:1.15,clippingPlanes:clip,clipShadows:true});
+    const mirEdge=std({color:lin(mix(m.hex,'#000000',.35)),metalness:.9,roughness:.32,envMap:R3.env,envMapIntensity:.8,clippingPlanes:clip,clipShadows:true});
+    const mirM=[mirFace,mirEdge];
     const bev=Math.min(.6,S.w*.04),GT=[],GM=[];
     for(const d of (S.shape==='geo'?GEO:S.shape==='module'||S.shape==='epi'?[0,1]:[0])){const sh=shape3(S.shape,S.w,LAY.L,d);
       GT[d]=new THREE.ExtrudeGeometry(sh,{depth:Math.max(1.6,S.w*.13),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelOffset:-bev,bevelSegments:4,curveSegments:28});
-      GM[d]=new THREE.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:true,bevelThickness:.15,bevelSize:.15,bevelOffset:-.15,bevelSegments:2,curveSegments:28});
+      GM[d]=new THREE.ExtrudeGeometry(sh,{depth:.7,bevelEnabled:true,bevelThickness:.25,bevelSize:.3,bevelOffset:-.3,bevelSegments:3,curveSegments:28});
       GT[d].userData.shared=GM[d].userData.shared=true}
     const pat=currentPat();
     for(const pc of LAY.pieces){const mir=isMirror(pc,pat,S.overrides);
       const d=variant(pc),me=new THREE.Mesh(mir?GM[d]:GT[d],mir?mirM:tintM);me.position.set(pc.x,H-(pc.y+LAY.L),mir?.1:0);
-      me.castShadow=!mir;me.receiveShadow=true;me.userData={k:pc.c+','+pc.r,m:mir};g.add(me);R3.pieces.push(me)}
+      me.castShadow=true;me.receiveShadow=!mir;me.userData={k:pc.c+','+pc.r,m:mir};g.add(me);R3.pieces.push(me)}
   }
   draw3();
 }

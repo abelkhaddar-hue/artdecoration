@@ -418,3 +418,5 @@ html[dir="rtl"] .hero .hero-visual img{transform:scaleX(-1)}
 /* Les mesures et l'aperçu du mur restent en chiffres latins, de gauche à droite */
 html[dir="rtl"] #qs-W,html[dir="rtl"] #qs-H{direction:ltr;text-align:right}
 html[dir="rtl"] .qs-preview{direction:ltr}
+/* « #design » reste lisible dans le bon sens en darija */
+html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}

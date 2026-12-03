@@ -391,3 +391,6 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
 .hero .rail a,.hero .rail i{text-shadow:0 1px 8px rgba(0,0,0,.45)}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .hero{overflow:clip}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,420px)}
+.hero-grid .quick{grid-column:2}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-grid .quick{grid-column:auto}}

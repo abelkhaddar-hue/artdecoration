@@ -32,10 +32,6 @@ export default function LandingMarkup() {
 <section className="hero" id="top">
   <h1 className="sr-only">ArtDeco · Habillage mural sur mesure en pièces miroir et teinte</h1>
   <div className="wrap hero-grid">
-    <div className="rail">
-      <a href="#simulateur" className="caption-5">Contacter nos équipes · <strong>lancer votre commande</strong></a>
-      <i className="ph ph-arrow-down" aria-hidden="true"></i>
-    </div>
     <div className="hero-visual">
       <img src="/hero.webp" alt="Entrée habillée de pièces en pilule blanches et miroirs bronze, colonnes décalées, éclairage doux" width="1447" height="1087" fetchPriority="high" />
     </div>

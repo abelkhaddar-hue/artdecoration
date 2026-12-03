@@ -450,7 +450,8 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
 
     <div class="admin-bar" role="status">
       <span class="body-5"><i class="ph ph-lock-key" aria-hidden="true"></i> Espace admin · tous les réglages atelier sont visibles. Le client ne les voit pas.</span>
-      <a class="caption-4" href="#" id="admin-exit"><i class="ph ph-sign-out" aria-hidden="true"></i>Quitter l'espace admin</a>
+      <span style="display:inline-flex;gap:var(--s300);flex-wrap:wrap"><a class="caption-4" href="devis.html"><i class="ph ph-tray" aria-hidden="true"></i>Demandes de devis</a>
+      <a class="caption-4" href="#" id="admin-exit"><i class="ph ph-sign-out" aria-hidden="true"></i>Quitter l'espace admin</a></span>
     </div>
     <div class="config-grid">
       <form class="panel" id="cfg" novalidate onsubmit="return false">
@@ -624,11 +625,14 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
           <div class="field" id="fld-name"><label class="caption-5" for="q-name">Nom et prénom</label><div class="input"><input id="q-name" autocomplete="name" required></div><span class="caption-5 err-msg">Indiquez votre nom pour que l'atelier vous réponde.</span></div>
           <div class="field" id="fld-city"><label class="caption-5" for="q-city">Ville</label><div class="input"><input id="q-city" autocomplete="address-level2" required></div><span class="caption-5 err-msg">Indiquez la ville du chantier.</span></div>
         </div>
+        <div class="field" id="fld-contact"><label class="caption-5" for="q-contact">Téléphone ou e-mail</label><div class="input"><input id="q-contact" autocomplete="tel" required></div><span class="caption-5 err-msg">Indiquez un téléphone ou un e-mail pour que l'atelier vous recontacte.</span></div>
+        <input type="text" id="q-site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="field"><label class="caption-5" for="q-note">Précisions (facultatif)</label><div class="input"><textarea id="q-note" placeholder="Pièce, délai souhaité, pose…"></textarea></div></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-soft button-md" data-close>Annuler</button>
           <button type="submit" class="btn btn-wa button-md"><i class="ph ph-whatsapp-logo"></i>Préparer le message</button>
         </div>
+        <p class="caption-5 muted" style="margin-top:var(--s100)">Votre demande est transmise à l'atelier pour établir le devis. <a href="mentions.html#confidentialite">Confidentialité</a></p>
       </form>
     </div>
 
@@ -645,7 +649,7 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
           <div class="bubble them" id="b-them"><span id="b-them-txt"></span><span class="meta"><span id="b-time2"></span></span></div>
         </div>
       </div>
-      <p class="sim-note caption-5 muted"><i class="ph ph-info" style="font-size:16px;flex:none"></i>Simulation. Rien n'est envoyé tant que vous n'ouvrez pas WhatsApp et ne validez pas l'envoi.</p>
+      <p class="sim-note caption-5 muted" id="q-saved"><i class="ph ph-info" style="font-size:16px;flex:none"></i><span id="q-saved-txt">Simulation. Rien n'est envoyé tant que vous n'ouvrez pas WhatsApp et ne validez pas l'envoi.</span></p>
       <div class="modal-actions">
         <button type="button" class="btn btn-soft button-md" id="q-back"><i class="ph ph-arrow-left"></i>Modifier</button>
         <button type="button" class="btn btn-soft button-md" id="q-copy"><i class="ph ph-copy"></i>Copier</button>
@@ -662,6 +666,10 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
 // TODO : numéro WhatsApp de l'atelier au format international sans "+" ni espaces (ex. 33612345678).
 // Laissé vide, WhatsApp demande à l'utilisateur de choisir le destinataire.
 const WHATSAPP_NUMBER = "";
+// Demandes de devis enregistrées dans Supabase (visibles dans devis.html, espace admin).
+// TODO : coller l'adresse du projet et la clé publique « anon » (jamais la clé service_role).
+const SUPABASE_URL = "https://qvexugprmqkrewwjqbzj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3pVjjzypNsD7AlSTGqQysA_LkZndsLE";
 
 const MIRRORS=[{id:'simple',name:'Miroir simple',hex:'#BCC2C6',hi:'#EEF1F3'},{id:'bronze',name:'Miroir bronze',hex:'#B59A68',hi:'#E2D0A6'},{id:'dore',name:'Miroir doré',hex:'#C9A95C',hi:'#F0DFA8'},{id:'fume',name:'Miroir fumé',hex:'#7D7A75',hi:'#C9C6C0'}];
 // Les pièces teinte prennent toujours la couleur du mur (légèrement ombrée pour lire le relief).
@@ -1154,7 +1162,7 @@ function build3D(){
 }
 
 /* ============ Devis WhatsApp ============ */
-function buildMessage(name,city,note){
+function buildMessage(name,city,note,contact){
   const pat=currentPat(),c=counts();const mN=byId(MIRRORS,S.mirror).name,tN=tintName();
   const rows=[...c.rows.entries()].map(([k,q])=>{const [len,m,cut]=k.split('|');return `• ${fmt(+len)} cm · ${+m?mN:tN} · ${q} ${+cut?'coupées':'entières'}`});
   return [
@@ -1175,10 +1183,26 @@ function buildMessage(name,city,note){
 `• Décalage entre colonnes : ${S.offset?S.offset+' %':'aucun'}`,
 `• Total : ${LAY.pieces.length} pièces`,``,
 `*Finitions* : ${S.withMirror?mN+', ':''}${tN}`,``,
-`*Nom* : ${name}`,`*Ville* : ${city}`,...(note?[`*Précisions* : ${note}`]:[])
+`*Nom* : ${name}`,`*Ville* : ${city}`,...(contact?[`*Contact* : ${contact}`]:[]),...(note?[`*Précisions* : ${note}`]:[])
   ].join('\n');
 }
 const dlg=$('#quote');let simTimers=[];
+// Enregistre la demande dans l'espace admin (Supabase), même si le client n'envoie jamais le message WhatsApp
+let lastSaved='';
+async function saveQuote(d){
+  const st=$('#q-saved-txt');
+  if(!SUPABASE_URL||!SUPABASE_ANON_KEY){st.textContent="Simulation. Rien n'est envoyé tant que vous n'ouvrez pas WhatsApp et ne validez pas l'envoi.";return}
+  if($('#q-site').value)return; // robot
+  if(d.message===lastSaved){st.textContent="Votre demande est bien enregistrée. L'atelier vous recontacte. Vous pouvez aussi l'envoyer sur WhatsApp.";return}
+  st.textContent='Enregistrement de votre demande…';
+  const svg=renderWall(S,LAY,currentPat(),{overrides:S.overrides,flat:true});
+  const body={...d,motif:currentPat().id,config:{W:S.W,H:S.H,forme:S.shape,miroir:S.withMirror?S.mirror:null,mur:S.wall,pieces:LAY.pieces.length},apercu:svg.length<200000?svg:null};
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/devis',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    lastSaved=d.message;st.textContent="Votre demande est bien enregistrée. L'atelier vous recontacte. Vous pouvez aussi l'envoyer sur WhatsApp.";
+  }catch(e){st.textContent="La demande n'a pas pu être enregistrée. Envoyez la sur WhatsApp ou réessayez dans un instant."}
+}
 $('#open-quote').onclick=()=>{if(LAY.err.length)return;
   $('#q-mini').innerHTML=renderWall(S,LAY,currentPat(),{overrides:S.overrides,flat:true});
   $('#q-code').textContent=currentPat().id+(S.overrides.size&&S.withMirror?' · retouché':'');
@@ -1187,12 +1211,14 @@ $('#open-quote').onclick=()=>{if(LAY.err.length)return;
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))closeDlg()});
 dlg.addEventListener('close',()=>simTimers.forEach(clearTimeout));
 function closeDlg(){simTimers.forEach(clearTimeout);dlg.close()}
-['name','city'].forEach(k=>$('#q-'+k).addEventListener('input',()=>$('#fld-'+k).classList.remove('invalid')));
+['name','city','contact'].forEach(k=>$('#q-'+k).addEventListener('input',()=>$('#fld-'+k).classList.remove('invalid')));
 $('#q-form').addEventListener('submit',e=>{e.preventDefault();
-  const name=$('#q-name').value.trim(),city=$('#q-city').value.trim(),note=$('#q-note').value.trim();
-  $('#fld-name').classList.toggle('invalid',name.length<2);$('#fld-city').classList.toggle('invalid',city.length<2);
-  if(name.length<2){$('#q-name').focus();return}if(city.length<2){$('#q-city').focus();return}
-  const msg=buildMessage(name,city,note);
+  const name=$('#q-name').value.trim(),city=$('#q-city').value.trim(),note=$('#q-note').value.trim(),contact=$('#q-contact').value.trim();
+  const okC=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)||contact.replace(/\D/g,'').length>=8;
+  $('#fld-name').classList.toggle('invalid',name.length<2);$('#fld-city').classList.toggle('invalid',city.length<2);$('#fld-contact').classList.toggle('invalid',!okC);
+  if(name.length<2){$('#q-name').focus();return}if(city.length<2){$('#q-city').focus();return}if(!okC){$('#q-contact').focus();return}
+  const msg=buildMessage(name,city,note,contact);
+  saveQuote({nom:name,ville:city,contact,note:note||null,message:msg});
   $('#q-wa').href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   $('#q-copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast('Message copié dans le presse papiers.')}catch{toast('Copie impossible. Sélectionnez le texte à la main.')}};
   simulate(msg,name.split(' ')[0]);

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demandes de devis · ArtDeco</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151311'/%3E%3Crect x='8' y='6' width='6' height='20' rx='3' fill='%23C2A46E'/%3E%3Crect x='18' y='6' width='6' height='20' rx='3' fill='%23EEE7DA'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root{
+  --bg:#FBF9F5;--surface:#FFFFFF;--sunk:#F2EEE7;--text:#151311;--muted:#6B665E;--faint:#A39D93;--border:#E6E0D5;
+  --wa:#1F7A4D;--error:#B42318;--ok:#1F7A4D;--warn:#9A6B12;
+  --s50:4px;--s75:8px;--s100:12px;--s200:16px;--s300:24px;--s400:32px;--s600:48px;--s900:96px;
+  --ease:cubic-bezier(0.22,1,0.36,1);--mono:"Geist Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:var(--s600) var(--s200) var(--s900)}
+.heading-4{font-size:30px;line-height:36px;font-weight:600;text-wrap:balance}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-6{font-size:14px;line-height:20px;font-weight:400;text-wrap:pretty}
+.caption-4{font-size:12px;line-height:16px;font-weight:500}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s200);flex-wrap:wrap;margin:var(--s300) 0}
+.btn{display:inline-flex;align-items:center;gap:var(--s75);padding:var(--s75) var(--s100);border-radius:9999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;white-space:nowrap;font-family:inherit;transition:background-color .3s var(--ease),transform .5s var(--ease)}
+.btn:hover{background:var(--sunk)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.btn-dark{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-dark:hover{background:#2b2724}
+.btn-wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.btn-wa:hover{background:#18643F}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:var(--s300)}
+/* Connexion */
+.login{max-width:400px;margin:var(--s900) auto 0}
+.field{display:flex;flex-direction:column;gap:var(--s50);margin-top:var(--s200)}
+input,select{font:inherit;font-size:16px;line-height:24px;padding:var(--s75) var(--s100);border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);width:100%}
+.err{color:var(--error);margin-top:var(--s100)}
+/* Filtres */
+.tabs{display:flex;gap:var(--s75);flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;line-height:20px;font-weight:500;padding:var(--s50) var(--s100);border-radius:9999px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+/* Liste */
+.list{display:flex;flex-direction:column;gap:var(--s200);margin-top:var(--s300)}
+.item{display:grid;grid-template-columns:120px 1fr;gap:var(--s300);align-items:start}
+.thumb{background:var(--sunk);border-radius:8px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:var(--s75)}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.head{display:flex;justify-content:space-between;gap:var(--s200);flex-wrap:wrap;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:var(--s50);padding:var(--s50) var(--s75);border-radius:9999px;font-size:12px;line-height:16px;font-weight:600}
+.b-nouveau{background:#FDF1DC;color:var(--warn)}
+.b-encours{background:#E6EEF8;color:#2B5C8A}
+.b-traite{background:#E3F1E9;color:var(--ok)}
+.meta{display:flex;gap:var(--s200);flex-wrap:wrap;margin-top:var(--s75)}
+.meta span{display:inline-flex;align-items:center;gap:var(--s50)}
+details{margin-top:var(--s200)}
+summary{cursor:pointer;font-size:14px;line-height:20px;font-weight:500}
+pre{white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:16px;background:var(--sunk);border-radius:8px;padding:var(--s200);margin-top:var(--s100)}
+.actions{display:flex;gap:var(--s75);flex-wrap:wrap;margin-top:var(--s200);align-items:center}
+.actions select{width:auto;font-size:14px;line-height:20px;padding:var(--s50) var(--s100)}
+.empty{text-align:center;padding:var(--s600) var(--s300)}
+.empty i{font-size:32px;color:var(--faint)}
+.skel{height:180px;border-radius:16px;background:linear-gradient(90deg,var(--sunk),#F8F5EF,var(--sunk));background-size:200% 100%;animation:sk 1.4s var(--ease) infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:var(--s300);transform:translate(-50%,16px);background:var(--text);color:var(--bg);padding:var(--s75) var(--s200);border-radius:9999px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .5s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.item{grid-template-columns:1fr}.thumb{max-width:140px}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="caption-4"><a href="index.html#admin"><i class="ph ph-arrow-left"></i> Retour à l'espace admin</a></p>
+
+  <!-- Réglages manquants -->
+  <section class="card login" id="v-setup" hidden>
+    <h1 class="heading-4">Espace pas encore relié</h1>
+    <p class="body-6 muted" style="margin-top:var(--s100)">Collez l'adresse du projet Supabase et la clé publique dans le haut du fichier devis.html et dans index.html, puis rechargez cette page.</p>
+  </section>
+
+  <!-- Connexion -->
+  <section class="card login" id="v-login" hidden>
+    <h1 class="heading-4">Demandes de devis</h1>
+    <p class="body-6 muted" style="margin-top:var(--s75)">Réservé à l'atelier. Connectez vous pour voir les demandes.</p>
+    <form id="f-login" novalidate>
+      <div class="field"><label class="caption-4" for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></div>
+      <div class="field"><label class="caption-4" for="l-pass">Mot de passe</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+      <p class="caption-5 err" id="l-err" role="alert" hidden></p>
+      <button class="btn btn-dark button-sm" style="margin-top:var(--s300)" id="l-btn"><i class="ph ph-sign-in"></i>Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Liste -->
+  <main id="v-list" hidden>
+    <div class="top">
+      <div><h1 class="heading-4">Demandes de devis</h1><p class="body-6 muted" id="count" style="margin-top:var(--s50)"></p></div>
+      <div style="display:flex;gap:var(--s75)"><button class="btn button-sm" id="reload"><i class="ph ph-arrow-clockwise"></i>Actualiser</button><button class="btn button-sm" id="logout"><i class="ph ph-sign-out"></i>Se déconnecter</button></div>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filtrer par statut">
+      <button data-f="all" aria-pressed="true">Toutes</button><button data-f="nouveau" aria-pressed="false">Nouvelles</button><button data-f="en cours" aria-pressed="false">En cours</button><button data-f="traité" aria-pressed="false">Traitées</button>
+    </div>
+    <div class="list" id="list" aria-live="polite"></div>
+  </main>
+</div>
+<div class="toast caption-4" id="toast" role="status"></div>
+
+<script>
+// Mêmes valeurs que dans index.html. Clé publique « anon » seulement, jamais la clé service_role.
+const SUPABASE_URL = "https://qvexugprmqkrewwjqbzj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3pVjjzypNsD7AlSTGqQysA_LkZndsLE";
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2400)}
+const show=v=>['setup','login','list'].forEach(k=>$('#v-'+k).hidden=k!==v);
+let sess=null,rows=[],filter='all';
+try{sess=JSON.parse(sessionStorage.getItem('ad-sess'))}catch{}
+const keep=s=>{sess=s;try{s?sessionStorage.setItem('ad-sess',JSON.stringify(s)):sessionStorage.removeItem('ad-sess')}catch{}};
+
+async function auth(body,grant){
+  const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw j;
+  keep({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000});
+}
+async function api(path,opt={},retry=true){
+  if(sess&&Date.now()>sess.exp)await auth({refresh_token:sess.rt},'refresh_token').catch(()=>keep(null));
+  if(!sess){show('login');throw new Error('session')}
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{...opt,headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+sess.at,'Content-Type':'application/json',...(opt.headers||{})}});
+  if(r.status===401&&retry){await auth({refresh_token:sess.rt},'refresh_token').catch(()=>keep(null));return api(path,opt,false)}
+  if(!r.ok)throw new Error(r.status);
+  return r.status===204?null:r.json();
+}
+
+$('#f-login').addEventListener('submit',async e=>{e.preventDefault();
+  const email=$('#l-email').value.trim(),password=$('#l-pass').value,err=$('#l-err');err.hidden=true;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Indiquez une adresse e-mail valide.';err.hidden=false;$('#l-email').focus();return}
+  if(!password){err.textContent='Indiquez votre mot de passe.';err.hidden=false;$('#l-pass').focus();return}
+  $('#l-btn').disabled=true;
+  try{await auth({email,password},'password');$('#l-pass').value='';load()}
+  catch{err.textContent='Connexion refusée. Vérifiez l\'e-mail et le mot de passe.';err.hidden=false}
+  finally{$('#l-btn').disabled=false}
+});
+$('#logout').onclick=()=>{keep(null);rows=[];show('login')};
+$('#reload').onclick=()=>load();
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;
+  document.querySelectorAll('#tabs [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+async function load(){
+  show('list');$('#list').innerHTML='<div class="skel"></div><div class="skel"></div>';
+  try{rows=await api('devis?select=*&order=created_at.desc');render()}
+  catch(e){if(e.message!=='session')$('#list').innerHTML='<div class="card empty"><p class="title-3">Impossible de charger les demandes.</p><p class="body-6 muted">Vérifiez la connexion internet puis cliquez sur Actualiser.</p></div>'}
+}
+const LBL={'nouveau':['Nouvelle','b-nouveau'],'en cours':['En cours','b-encours'],'traité':['Traitée','b-traite']};
+function waLink(c){const d=String(c).replace(/\D/g,'');if(d.length<8||c.includes('@'))return null;return 'https://wa.me/'+(d.startsWith('0')?'33'+d.slice(1):d)}
+function render(){
+  const n=rows.filter(r=>r.statut==='nouveau').length;
+  $('#count').textContent=`${rows.length} demande${rows.length>1?'s':''} · ${n} nouvelle${n>1?'s':''}`;
+  const list=rows.filter(r=>filter==='all'||r.statut===filter);
+  if(!list.length){$('#list').innerHTML=`<div class="card empty"><i class="ph ph-tray"></i><p class="title-3" style="margin-top:var(--s100)">${rows.length?'Aucune demande dans ce filtre.':'Aucune demande pour le moment.'}</p><p class="body-6 muted">Chaque devis préparé depuis le configurateur apparaîtra ici, même si le client n'envoie pas le message WhatsApp.</p></div>`;return}
+  $('#list').innerHTML=list.map(r=>{const [l,c]=LBL[r.statut]||LBL.nouveau,d=new Date(r.created_at),wa=waLink(r.contact),cf=r.config||{};
+    return `<article class="card item" data-id="${r.id}">
+      <div class="thumb">${r.apercu?`<img alt="Aperçu du mur de ${esc(r.nom)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.apercu)}">`:'<i class="ph ph-image" style="font-size:24px;color:var(--faint)"></i>'}</div>
+      <div>
+        <div class="head"><div><p class="title-3">${esc(r.nom)} <span class="muted">· ${esc(r.ville)}</span></p>
+          <div class="meta caption-5 muted"><span><i class="ph ph-calendar-blank"></i>${d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})} à ${d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span>
+          <span><i class="ph ph-ruler"></i>${esc(cf.W)} × ${esc(cf.H)} cm</span><span class="mono">${esc(r.motif||'')}</span><span><i class="ph ph-squares-four"></i>${esc(cf.pieces)} pièces</span></div></div>
+          <span class="badge ${c}">${l}</span></div>
+        <p class="body-6" style="margin-top:var(--s100)"><i class="ph ph-${r.contact.includes('@')?'envelope-simple':'phone'}"></i> <span class="mono">${esc(r.contact)}</span></p>
+        ${r.note?`<p class="body-6 muted" style="margin-top:var(--s75)">« ${esc(r.note)} »</p>`:''}
+        <details><summary>Voir le message complet</summary><pre>${esc(r.message)}</pre></details>
+        <div class="actions">
+          <select aria-label="Statut" data-act="statut">${Object.entries(LBL).map(([k,[t]])=>`<option value="${k}" ${k===r.statut?'selected':''}>${t}</option>`).join('')}</select>
+          ${wa?`<a class="btn btn-wa button-sm" href="${wa}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i>Répondre sur WhatsApp</a>`:''}
+          ${r.contact.includes('@')?`<a class="btn button-sm" href="mailto:${esc(r.contact)}?subject=${encodeURIComponent('Votre devis ArtDeco')}"><i class="ph ph-envelope-simple"></i>Répondre par e-mail</a>`:''}
+          <button class="btn button-sm" data-act="copy"><i class="ph ph-copy"></i>Copier</button>
+          <button class="btn button-sm" data-act="del"><i class="ph ph-trash"></i>Supprimer</button>
+        </div>
+      </div></article>`}).join('');
+}
+$('#list').addEventListener('change',async e=>{const s=e.target.closest('[data-act="statut"]');if(!s)return;
+  const id=+s.closest('[data-id]').dataset.id,r=rows.find(x=>x.id===id),old=r.statut;r.statut=s.value;render();
+  try{await api('devis?id=eq.'+id,{method:'PATCH',body:JSON.stringify({statut:s.value}),headers:{Prefer:'return=minimal'}});toast('Statut mis à jour.')}
+  catch{r.statut=old;render();toast('Mise à jour impossible. Réessayez.')}
+});
+$('#list').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;
+  const id=+b.closest('[data-id]').dataset.id,r=rows.find(x=>x.id===id);
+  if(b.dataset.act==='copy'){try{await navigator.clipboard.writeText(r.message);toast('Message copié.')}catch{toast('Copie impossible.')}}
+  if(b.dataset.act==='del'){if(!confirm(`Supprimer définitivement la demande de ${r.nom} ? Elle ne pourra pas être récupérée.`))return;
+    try{await api('devis?id=eq.'+id,{method:'DELETE'});rows=rows.filter(x=>x.id!==id);render();toast('Demande supprimée.')}catch{toast('Suppression impossible. Réessayez.')}}
+});
+
+if(!SUPABASE_URL||!SUPABASE_ANON_KEY)show('setup');else if(sess)load();else show('login');
+</script>
+</body>
+</html>

@@ -371,3 +371,23 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
   /* Le bouton de commande reste visible en bas de l'écran tant que le simulateur est à l'écran */
   .qs-cta{position:sticky;bottom:var(--s200);z-index:5;box-shadow:0 8px 24px rgba(21,19,17,.18)}
 }
+
+/* Hero plein écran : la photo occupe tout le fond, le simulateur flotte à droite */
+.hero{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;padding:calc(var(--s900) + var(--s200)) 0 var(--s600);overflow:hidden}
+.hero .wrap{width:100%}
+.hero .hero-visual{position:absolute;inset:0;z-index:-1;border-radius:0;aspect-ratio:auto;width:auto;background:#2a2420}
+.hero .hero-visual img{object-position:30% center}
+.hero .hero-visual::after{content:"";position:absolute;inset:0;background:rgba(21,19,17,.18)}
+.hero-grid{grid-template-columns:48px minmax(0,1fr) minmax(320px,420px)}
+.hero-grid .quick{grid-column:3;box-shadow:0 24px 64px rgba(21,19,17,.22)}
+.hero .rail a,.hero .rail a strong,.hero .rail i{color:#fff}
+@media (max-width:900px){
+  .hero{display:block;min-height:0;padding:calc(var(--s900) + 220px) 0 var(--s400)}
+  .hero .hero-visual{inset:0 0 auto 0;height:420px}
+  .hero-grid .quick{grid-column:auto}
+}
+.hero .wrap,.hero .hero-grid{position:static}
+.hero .hero-visual{align-self:stretch;justify-self:stretch;height:auto}
+.hero .rail a,.hero .rail i{text-shadow:0 1px 8px rgba(0,0,0,.45)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero{overflow:clip}

@@ -23,7 +23,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <nav className="menu" id="menu" aria-label="Menu" aria-hidden="true">
   <ul>
     <li><a className="heading-2" href="#top" aria-current="page">{t.mHome}</a></li>
-    <li><a className="heading-2" href="#composer">{t.mComposer}</a></li>
     <li><a className="heading-2" href="#simulateur">{t.mSim}</a></li>
     <li><a className="heading-2" href="#inspirations">{t.mInsp}</a></li>
   </ul>
@@ -52,34 +51,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <p className="caption-5 muted qs-sum" id="qs-sum"></p>
       <button type="button" className="btn btn-wa btn-lg button-md qs-cta" id="qs-order"><i className="ph ph-whatsapp-logo"></i>{t.qsOrder}</button>
       <p className="caption-5 muted qs-note">{t.qsNote}</p>
-    </div>
-  </div>
-</section>
-
-{/* COMPOSER */}
-<section className="composer" id="composer">
-  <div className="wrap">
-    <div className="composer-head reveal">
-      <h2 className="heading-2">{t.compTitle1}<br />{t.compTitle2}</h2>
-      <span className="count caption-4 mono muted">(3)</span>
-      <p className="body-3 muted">{t.compDesc}</p>
-    </div>
-    <div className="cards">
-      <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="22" y="6" width="12" height="32" rx="6" fill="#E2DACB" /><path d="M14 6v32M11 6h6M11 38h6" stroke="#C2A46E" strokeWidth="2" strokeLinecap="round" /><path d="M22 44h12M22 42v4M34 42v4" stroke="#C2A46E" strokeWidth="2" strokeLinecap="round" /></svg></div>
-        <h3 className="heading-5">{t.c1t}</h3>
-        <p className="body-6 muted">{t.c1d}</p>
-      </article>
-      <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="10" y="8" width="10" height="32" rx="5" fill="#C2A46E" /><rect x="28" y="8" width="10" height="32" rx="5" fill="#E2DACB" /></svg></div>
-        <h3 className="heading-5">{t.c2t}</h3>
-        <p className="body-6 muted">{t.c2d}</p>
-      </article>
-      <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><g><rect x="7" y="6" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="7" y="26" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="17" y="14" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="17" y="34" width="6" height="10" rx="3" fill="#C2A46E" /><rect x="27" y="6" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="27" y="26" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="37" y="14" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="37" y="34" width="6" height="10" rx="3" fill="#E2DACB" /></g></svg></div>
-        <h3 className="heading-5">{t.c3t}</h3>
-        <p className="body-6 muted">{t.c3d}</p>
-      </article>
     </div>
   </div>
 </section>

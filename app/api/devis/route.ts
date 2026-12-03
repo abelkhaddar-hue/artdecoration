@@ -36,12 +36,19 @@ export async function POST(req: Request) {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return NextResponse.json({ error: 'Requête invalide' }, { status: 400 }); }
 
-  if (b.site) return NextResponse.json({ ok: true }); // champ piège rempli : robot, on ignore sans le dire
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local';
   if (tooMany(ip)) return NextResponse.json({ error: 'Trop de demandes. Réessayez dans quelques minutes.' }, { status: 429 });
 
-  if (!(await humanCheck(b.captcha, ip)))
+  if (!(await humanCheck(b.captcha, ip))) {
+    console.warn('[devis] refusé : vérification anti-robot échouée');
     return NextResponse.json({ error: 'Vérification anti-robot échouée. Rechargez la page et réessayez.' }, { status: 403 });
+  }
+  // Champ piège rempli : robot, on répond « OK » sans rien enregistrer.
+  // Si l'anti-robot Cloudflare est actif et validé, c'est un vrai visiteur (remplissage automatique) : on enregistre.
+  if (b.hp && !process.env.TURNSTILE_SECRET_KEY) {
+    console.warn('[devis] ignoré : champ piège rempli');
+    return NextResponse.json({ ok: true });
+  }
 
   const nom = str(b.nom, 2, 120), ville = str(b.ville, 2, 120), contact = str(b.contact, 5, 160), message = str(b.message, 1, 8000);
   const note = b.note == null || b.note === '' ? null : str(b.note, 1, 2000);
@@ -58,7 +65,10 @@ export async function POST(req: Request) {
     headers: { Prefer: 'return=minimal' },
     body: JSON.stringify({ nom, ville, contact, note, message, motif, config, apercu }),
   });
-  if (!r.ok) return NextResponse.json({ error: 'Enregistrement impossible' }, { status: 502 });
+  if (!r.ok) {
+    console.error('[devis] enregistrement refusé par Supabase', r.status, await r.text().catch(() => ''));
+    return NextResponse.json({ error: 'Enregistrement impossible' }, { status: 502 });
+  }
   return NextResponse.json({ ok: true }, { status: 201 });
 }
 

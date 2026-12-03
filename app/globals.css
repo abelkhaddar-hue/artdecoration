@@ -98,7 +98,7 @@ section{scroll-margin-top:var(--s800)}
 /* Hero */
 .hero{padding:calc(var(--s900) + var(--s400)) 0 var(--s900)}
 .hero .wrap{max-width:1360px}
-.hero-grid{display:grid;grid-template-columns:48px minmax(0,1.7fr) minmax(0,1fr);gap:var(--s600);align-items:center}
+.hero-grid{display:grid;grid-template-columns:48px minmax(0,1.5fr) minmax(320px,1fr);gap:var(--s400);align-items:stretch}
 @media (max-width:1280px) and (min-width:901px){.hero h1{font-size:48px;line-height:48px}}
 .rail{display:flex;flex-direction:column;align-items:center;gap:var(--s400);padding-top:var(--s200)}
 .rail a{writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;color:var(--muted);transition:color .3s var(--ease)}
@@ -342,4 +342,32 @@ dialog[open] .modal{animation:pop .5s var(--ease)}
   *,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important}
   .reveal{transform:none}
   .menu a{transform:none}
+}
+
+/* Simulateur rapide (hero) — pensé d'abord pour le mobile */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.quick{display:flex;flex-direction:column;gap:var(--s200);background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:var(--s300);min-width:0}
+.quick .heading-5{text-wrap:balance}
+.qs-dims{display:grid;grid-template-columns:1fr 1fr;gap:var(--s100)}
+.quick .input input{font-size:16px;line-height:24px;padding:var(--s100)}
+.quick .swatches{gap:var(--s100)}
+.quick .sw{width:36px;height:36px}
+.sw-none{background:var(--surface)!important;overflow:hidden}
+.sw-none::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1.5px;background:var(--faint);transform:translateX(-50%) rotate(45deg)}
+.qs-preview{height:168px;border-radius:16px;background:var(--sunk);display:flex;align-items:center;justify-content:center;padding:var(--s100);overflow:hidden}
+.qs-preview svg{width:100%;height:100%}
+.qs-preview:empty{display:none}
+.qs-sum{margin-top:calc(var(--s100) * -1);text-align:center}
+.qs-err{color:var(--error)}
+.qs-cta{width:100%;margin-top:var(--s75)}
+.qs-cta:disabled{opacity:.5;pointer-events:none}
+.qs-note{text-align:center;margin-top:calc(var(--s100) * -1)}
+.hero-visual{align-self:center}
+@media (max-width:900px){
+  .hero{padding-top:var(--s900)}
+  .hero-visual{aspect-ratio:16/10;border-radius:16px}
+  .quick{border-radius:16px;padding:var(--s200)}
+  .qs-preview{height:136px}
+  /* Le bouton de commande reste visible en bas de l'écran tant que le simulateur est à l'écran */
+  .qs-cta{position:sticky;bottom:var(--s200);z-index:5;box-shadow:0 8px 24px rgba(21,19,17,.18)}
 }

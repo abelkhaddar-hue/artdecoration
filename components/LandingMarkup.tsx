@@ -20,7 +20,7 @@ export default function LandingMarkup() {
   <ul>
     <li><a className="heading-2" href="#top" aria-current="page">Accueil</a></li>
     <li><a className="heading-2" href="#composer">Composer</a></li>
-    <li><a className="heading-2" href="#configurateur">Configurateur</a></li>
+    <li><a className="heading-2" href="#simulateur">Simulateur</a></li>
     <li><a className="heading-2" href="#inspirations">Inspirations</a></li>
   </ul>
   <div className="menu-login"><a className="btn btn-dark button-md" href="/atelier"><i className="ph ph-sign-in" aria-hidden="true"></i>Connexion espace atelier</a></div>
@@ -30,20 +30,30 @@ export default function LandingMarkup() {
 
 {/* HERO */}
 <section className="hero" id="top">
+  <h1 className="sr-only">ArtDeco · Habillage mural sur mesure en pièces miroir et teinte</h1>
   <div className="wrap hero-grid">
     <div className="rail">
-      <a href="#configurateur" className="caption-5">Contacter nos équipes · <strong>lancer votre commande</strong></a>
+      <a href="#simulateur" className="caption-5">Contacter nos équipes · <strong>lancer votre commande</strong></a>
       <i className="ph ph-arrow-down" aria-hidden="true"></i>
     </div>
     <div className="hero-visual reveal">
       <img src="/hero.webp" alt="Entrée habillée de pièces en pilule blanches et miroirs bronze, colonnes décalées, éclairage doux" width="1447" height="1087" fetchPriority="high" />
     </div>
-    <div className="reveal">
-      <h1 className="heading-1">Personnalisez votre mur,<br />créez votre ouvrage</h1>
-      <p className="sub body-3 muted">Choisissez la forme, les finitions et le rythme des pièces. Le configurateur calcule le calepinage à vos dimensions, puis vous envoyez la composition sur WhatsApp pour recevoir un devis.</p>
-      <div className="ctas">
-        <a className="btn btn-dark btn-lg button-md" href="#configurateur">Composer mon mur <i className="ph ph-arrow-right"></i></a>
+    {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
+    <div className="quick reveal" id="simulateur" aria-labelledby="qs-title">
+      <h2 className="heading-5" id="qs-title">Votre mur en 30 secondes</h2>
+      <p className="body-6 muted">Indiquez les dimensions, choisissez vos couleurs, puis validez votre commande sur WhatsApp.</p>
+      <div className="qs-dims">
+        <div className="field"><label className="caption-5" htmlFor="qs-W">Largeur du mur</label><div className="input"><input id="qs-W" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>
+        <div className="field"><label className="caption-5" htmlFor="qs-H">Hauteur du mur</label><div className="input"><input id="qs-H" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">cm</span></div></div>
       </div>
+      <p className="caption-5 qs-err" id="qs-err" role="alert" hidden></p>
+      <div className="qs-preview" id="qs-preview" aria-hidden="true"></div>
+      <p className="caption-5 muted qs-sum" id="qs-sum"></p>
+      <div><span className="title-4">Couleur du mur</span> <span className="caption-5 muted" id="qs-lbl-wall"></span><div className="swatches" id="qs-wall" role="group" aria-label="Couleur du mur"></div></div>
+      <div><span className="title-4">Miroir</span> <span className="caption-5 muted" id="qs-lbl-mirror"></span><div className="swatches" id="qs-mirror" role="group" aria-label="Finition miroir"></div></div>
+      <button type="button" className="btn btn-wa btn-lg button-md qs-cta" id="qs-order"><i className="ph ph-whatsapp-logo"></i>Commander sur WhatsApp</button>
+      <p className="caption-5 muted qs-note">Vous relisez le message avant l&apos;envoi.</p>
     </div>
   </div>
 </section>
@@ -79,7 +89,8 @@ export default function LandingMarkup() {
 {/* TAGLINE */}
 
 {/* CONFIGURATEUR */}
-<section className="config" id="configurateur" aria-labelledby="cfg-title">
+{/* Configurateur avancé : réservé à l'espace admin (/?admin) */}
+<section className="config" id="configurateur" aria-labelledby="cfg-title" data-admin>
   <div className="wrap">
     <div className="config-head reveal">
       <div>
@@ -242,7 +253,7 @@ export default function LandingMarkup() {
       </div>
       <div className="end">
         <span className="body-5">Prêt à commencer ?</span>
-        <a className="btn btn-ghost button-sm" href="#configurateur">Parlons en</a>
+        <a className="btn btn-ghost button-sm" href="#simulateur">Parlons en</a>
       </div>
     </div>
     <div className="foot-bottom">

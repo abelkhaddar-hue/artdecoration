@@ -32,6 +32,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { globalNotFound: true },
+  // La darija est la langue par défaut (/) ; l'ancienne adresse /ar renvoie vers l'accueil
+  async redirects() {
+    return [{ source: '/ar', destination: '/', permanent: true }];
+  },
   async headers() {
     return [
       { source: '/(.*)', headers: securityHeaders },

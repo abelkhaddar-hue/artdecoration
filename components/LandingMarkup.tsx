@@ -92,7 +92,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 {/* TAGLINE */}
 
 {/* CONFIGURATEUR */}
-{/* Configurateur avancé : réservé à l'espace admin (/?admin) */}
+{/* Configurateur avancé : réservé à l'espace admin (/fr?admin) */}
 <section className="config" id="configurateur" aria-labelledby="cfg-title" data-admin>
   <div className="wrap">
     <div className="config-head reveal">

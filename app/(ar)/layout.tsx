@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'ArtDeco · تلبيس الحيوط على القياس، اطلب على واتساب',
   description: 'صاوب الحيط ديالك بقطع المرايا والصباغة على القياس. دخل العرض والعلو، شوف النتيجة دغيا، واطلب على واتساب.',
   icons: { icon: '/icon.svg' },
-  alternates: { canonical: '/ar', languages: { fr: '/', ar: '/ar' } },
+  alternates: { canonical: '/', languages: { ar: '/', fr: '/fr', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     locale: 'ar_MA',

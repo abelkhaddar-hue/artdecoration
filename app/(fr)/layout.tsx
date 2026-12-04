@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'ArtDeco · Habillage mural sur mesure, devis par WhatsApp',
   description: 'Composez votre mur en pièces miroir et teinte : dimensions, finitions, alternances. Envoyez votre composition par WhatsApp et recevez un devis.',
   icons: { icon: '/icon.svg' },
-  alternates: { canonical: '/', languages: { fr: '/', ar: '/ar' } },
+  alternates: { canonical: '/fr', languages: { ar: '/', fr: '/fr', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',

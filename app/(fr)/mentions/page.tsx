@@ -9,7 +9,7 @@ const h2 = { fontSize: 20, lineHeight: '28px', fontWeight: 600, margin: '48px 0 
 export default function Mentions() {
   return (
     <main style={{ maxWidth: 680, margin: '0 auto', padding: '96px 16px' }}>
-      <p style={p}><Link href="/" style={{ color: 'inherit' }}>← Retour à l&apos;accueil</Link></p>
+      <p style={p}><Link href="/fr" style={{ color: 'inherit' }}>← Retour à l&apos;accueil</Link></p>
       <h1 style={{ fontSize: 36, lineHeight: '40px', fontWeight: 600, margin: '0 0 32px' }}>Mentions légales</h1>
       <h2 style={h2}>Éditeur</h2>
       <p style={p}>{'{{raison_sociale}}'}, {'{{adresse}}'}. {'{{numero_immatriculation}}'}. Contact : {'{{email_contact}}'}.</p>

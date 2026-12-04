@@ -78,7 +78,7 @@ export default function Atelier() {
   return (
     <div className={s.page}>
       <div className={s.wrap}>
-        <Link className={s.back} href="/?admin"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;espace admin</Link>
+        <Link className={s.back} href="/fr?admin"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;espace admin</Link>
 
         {view === 'login' && <LoginForm onDone={load} />}
         {view === 'mfa' && <MfaForm step={mfaStep} onDone={load} onCancel={logout} />}

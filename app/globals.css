@@ -515,3 +515,26 @@ html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
   .hero .quick .qs-dims .input{flex:1}
   .hero .quick .qs-dims .input input{padding-block:var(--s75)}
 }
+/* Accroche centrée sur la vidéo du hero */
+.hero .hero-visual::after{background:rgba(21,19,17,.30)}
+.hero-head{text-align:center;color:#fff;max-width:760px;margin-inline:auto;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero-head .heading-2{color:#fff;text-wrap:balance}
+.hero-head .body-3{margin-top:var(--s200);color:rgba(255,255,255,.92);text-wrap:balance}
+html[lang="ar"] .hero-head .heading-2{line-height:1.3}
+@media (min-width:901px){
+  .hero{align-items:stretch;padding-top:calc(var(--s900) + var(--s200))}
+  .hero-grid{grid-template-columns:1fr;grid-template-rows:1fr auto;row-gap:var(--s600)}
+  .hero-head{align-self:center}
+  .hero-grid .quick{grid-column:1;grid-row:2;max-width:920px;width:100%;justify-self:center;
+    grid-template-columns:minmax(260px,1fr) 104px minmax(220px,auto);
+    grid-template-areas:"dims preview cta" "err sum cta"}
+}
+@media (max-width:900px){
+  .hero{padding-top:calc(var(--s900) + var(--s100))}
+  .hero .hero-visual{height:460px}
+  .hero-head{padding-inline:var(--s100);margin-bottom:var(--s300)}
+  .hero-head .heading-2{font-size:30px;line-height:36px}
+  html[lang="ar"] .hero-head .heading-2{line-height:1.35}
+  .hero-head .body-3{font-size:14px;line-height:20px;margin-top:var(--s100)}
+}
+.hero-head{position:relative;z-index:1}

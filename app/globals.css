@@ -547,3 +547,4 @@ html[lang="ar"] .hero-head .heading-2{line-height:1.3}
 /* Ordinateur : aperçu du mur plus large */
 @media (min-width:901px){.hero-grid .quick{grid-template-columns:max-content 240px max-content}.hero .quick .qs-preview{height:112px}.hero .quick .qs-sum{text-align:center}}
 @media (min-width:901px) and (max-width:1100px){.hero-grid .quick{grid-template-columns:max-content minmax(140px,180px) max-content;column-gap:var(--s200)}.hero .quick .qs-cta{padding-inline:var(--s200)}}
+@media (min-width:901px){.hero .quick .qs-dims label{flex:0 0 auto;min-width:56px}}

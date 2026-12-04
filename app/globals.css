@@ -507,3 +507,11 @@ html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
   .hero .quick .qs-sum{grid-area:sum;margin:0;white-space:nowrap}
   .hero .quick .qs-cta{grid-area:cta;margin:0;width:100%;align-self:center}
 }
+/* Ordinateur : largeur et hauteur sur deux lignes, étiquette à côté du champ */
+@media (min-width:901px){
+  .hero .quick .qs-dims{grid-template-columns:1fr;gap:var(--s75)}
+  .hero .quick .qs-dims .field{flex-direction:row;align-items:center;gap:var(--s100)}
+  .hero .quick .qs-dims label{flex:0 0 96px}
+  .hero .quick .qs-dims .input{flex:1}
+  .hero .quick .qs-dims .input input{padding-block:var(--s75)}
+}

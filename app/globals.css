@@ -482,3 +482,10 @@ html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
 @media (max-width:900px){.quick > .heading-4{text-align:center}}
 /* Safari : le flou des taches déborde des coins arrondis ; on découpe la tuile explicitement */
 .card .tile.glass{-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+/* Simulateur : même dégradé que l'icône « Couleurs » (pêche en haut, lavande en bas, sur fond crème) */
+.hero .quick{background:
+  radial-gradient(circle at 88% -6%,rgba(230,201,184,.95) 0,rgba(230,201,184,0) 58%),
+  radial-gradient(circle at 6% 104%,rgba(207,195,224,.9) 0,rgba(207,195,224,0) 58%),
+  rgba(244,238,229,.86)}
+.hero .quick .input{background:rgba(255,255,255,.72)}
+.hero .qs-preview{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}

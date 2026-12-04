@@ -480,3 +480,5 @@ html[lang="ar"] .qs-badge{letter-spacing:0}
 .heading-4{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.015em}
 html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
 @media (max-width:900px){.quick > .heading-4{text-align:center}}
+/* Safari : le flou des taches déborde des coins arrondis ; on découpe la tuile explicitement */
+.card .tile.glass{-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}

@@ -13,7 +13,7 @@ const fr = {
   h1: 'ArtDeco · Habillage mural sur mesure en pièces miroir et teinte',
   heroAlt: 'Entrée habillée de pièces en pilule blanches et miroirs bronze, colonnes décalées, éclairage doux',
   qsTitle: 'Votre mur en 30 secondes',
-  qsDesc: 'Deux mesures, un aperçu immédiat, une commande sur WhatsApp. Les couleurs, on les choisit ensemble.',
+  qsDesc: 'Deux mesures. Une visualisation instantanée. Un clic sur WhatsApp. Et votre projet prend forme.',
   qsW: 'Largeur du mur', qsH: 'Hauteur du mur', cm: 'cm',
   qsOrder: 'Commander sur WhatsApp',
   qsNote: 'Vous relisez le message avant l’envoi.',

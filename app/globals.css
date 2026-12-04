@@ -443,3 +443,8 @@ html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}
 /* Vidéo de fond du hero */
 .hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.hero .hero-video{display:none}}
+/* Safari iPhone : la vidéo de fond peut passer devant le simulateur ; on fixe l'ordre des plans explicitement */
+.hero .hero-visual{z-index:0}
+.hero .hero-video{z-index:0;-webkit-transform:translateZ(0);transform:translateZ(0)}
+html[dir="rtl"] .hero .hero-video{-webkit-transform:scaleX(-1) translateZ(0);transform:scaleX(-1) translateZ(0)}
+.hero .quick{position:relative;z-index:2;-webkit-transform:translateZ(0);transform:translateZ(0)}

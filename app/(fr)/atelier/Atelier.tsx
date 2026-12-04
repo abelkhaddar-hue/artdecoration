@@ -4,12 +4,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import s from './atelier.module.css';
+import { EstimationPanel, TarifsPanel } from './Estimation';
+import { type Tarifs, type Estimation, type Config, avecDefauts } from './devis-calcul';
 
 type Statut = 'nouveau' | 'en cours' | 'traité';
 type Devis = {
   id: number; created_at: string; nom: string; ville: string; contact: string; note: string | null;
-  message: string; motif: string | null; config: { W?: number; H?: number; pieces?: number } | null;
-  apercu: string | null; statut: Statut;
+  message: string; motif: string | null; config: Config | null;
+  apercu: string | null; statut: Statut; estimation?: Estimation | null;
 };
 const LBL: Record<Statut, [string, string]> = { nouveau: ['Nouvelle', s.nouveau], 'en cours': ['En cours', s.encours], traité: ['Traitée', s.traite] };
 const FILTERS: [string, string][] = [['all', 'Toutes'], ['nouveau', 'Nouvelles'], ['en cours', 'En cours'], ['traité', 'Traitées']];
@@ -28,6 +30,10 @@ export default function Atelier() {
   const [filter, setFilter] = useState('all');
   const [toast, setToast] = useState('');
   const [confirmId, setConfirmId] = useState<number | null>(null);
+  const [tarifs, setTarifs] = useState<Tarifs>(avecDefauts(null));
+  const [tarifsOk, setTarifsOk] = useState(true);
+  const [showTarifs, setShowTarifs] = useState(false);
+  const [estimId, setEstimId] = useState<number | null>(null);
 
   const say = (t: string) => { setToast(t); setTimeout(() => setToast(''), 2400); };
 
@@ -43,6 +49,9 @@ export default function Atelier() {
       if (!r.ok) throw new Error();
       setRows(await r.json());
       setView('list');
+      // Grille de tarifs de l'atelier (table « parametres », voir supabase-devis.sql)
+      const p = await fetch('/api/parametres', { cache: 'no-store' }).catch(() => null);
+      if (p && p.ok) { const j = await p.json(); setTarifs(avecDefauts(j.data)); setTarifsOk(true); } else setTarifsOk(false);
     } catch { setView('error'); }
   }, []);
   useEffect(() => { load(); }, [load]);
@@ -66,6 +75,13 @@ export default function Atelier() {
     if (r.status === 401) return load();
     if (!r.ok) return say('Suppression impossible. Réessayez.');
     setRows(rows.filter(x => x.id !== id)); say('Demande supprimée.');
+  }
+
+  async function saveTarifs(t: Tarifs) {
+    const r = await fetch('/api/parametres', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: t }) });
+    if (r.status === 401) { load(); return false; }
+    if (!r.ok) { say('Enregistrement impossible. Le script supabase-devis.sql a-t-il été lancé ?'); return false; }
+    setTarifs(t); setTarifsOk(true); say('Tarifs enregistrés.'); return true;
   }
 
   async function copy(t: string) {
@@ -101,10 +117,15 @@ export default function Atelier() {
                 </p>
               </div>
               <div className={s.row}>
+                <button className={s.btn} onClick={() => setShowTarifs(v => !v)} aria-expanded={showTarifs}><i className="ph ph-currency-circle-dollar"></i>Tarifs</button>
                 <button className={s.btn} onClick={load}><i className="ph ph-arrow-clockwise"></i>Actualiser</button>
                 <button className={s.btn} onClick={logout}><i className="ph ph-sign-out"></i>Se déconnecter</button>
               </div>
             </div>
+            {!tarifsOk && view === 'list' && (
+              <p className={`${s.c5} ${s.warn}`} style={{ marginBottom: 'var(--s200)' }}><i className="ph ph-warning"></i> Les tarifs ne peuvent pas encore être enregistrés : lancez le script supabase-devis.sql dans Supabase.</p>
+            )}
+            {showTarifs && <TarifsPanel tarifs={tarifs} onSave={saveTarifs} onClose={() => setShowTarifs(false)} />}
             <div className={s.tabs} role="group" aria-label="Filtrer par statut">
               {FILTERS.map(([k, l]) => (
                 <button key={k} className={s.tab} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
@@ -152,9 +173,14 @@ export default function Atelier() {
                         </select>
                         {wa && <a className={`${s.btn} ${s.wa}`} href={wa} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo"></i>Répondre sur WhatsApp</a>}
                         {mail && <a className={s.btn} href={`mailto:${r.contact}?subject=${encodeURIComponent('Votre devis ArtDeco')}`}><i className="ph ph-envelope-simple"></i>Répondre par e-mail</a>}
+                        <button className={`${s.btn} ${s.dark}`} onClick={() => setEstimId(estimId === r.id ? null : r.id)} aria-expanded={estimId === r.id}><i className="ph ph-calculator"></i>{r.estimation ? 'Voir le devis' : 'Estimer le devis'}</button>
                         <button className={s.btn} onClick={() => copy(r.message)}><i className="ph ph-copy"></i>Copier</button>
                         <button className={s.btn} onClick={() => setConfirmId(r.id)}><i className="ph ph-trash"></i>Supprimer</button>
                       </div>
+                      {estimId === r.id && (
+                        <EstimationPanel key={r.id} d={r} tarifs={tarifs} say={say}
+                          onSaved={e => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, estimation: e } : x)))} />
+                      )}
                       {confirmId === r.id && (
                         <div className={s.confirm} role="alert">
                           <span className={s.b6}>Supprimer définitivement la demande de {r.nom} ? Elle ne pourra pas être récupérée.</span>

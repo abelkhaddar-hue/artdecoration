@@ -14,8 +14,16 @@ export async function PATCH(req: Request, ctx: Ctx) {
   if (!sameOrigin(req)) return NextResponse.json({ error: 'Origine refusée' }, { status: 403 });
   const id = await idOf(ctx);
   const b = await req.json().catch(() => ({}));
-  if (!id || !STATUTS.includes(b.statut)) return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
-  const r = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ statut: b.statut }) }, true);
+  // Champs modifiables : le statut et/ou l'estimation du devis
+  const patch: Record<string, unknown> = {};
+  if (b.statut !== undefined) { if (!STATUTS.includes(b.statut)) return NextResponse.json({ error: 'Statut invalide' }, { status: 400 }); patch.statut = b.statut; }
+  if (b.estimation !== undefined) {
+    if (b.estimation !== null && (typeof b.estimation !== 'object' || JSON.stringify(b.estimation).length > 20000))
+      return NextResponse.json({ error: 'Estimation invalide' }, { status: 400 });
+    patch.estimation = b.estimation;
+  }
+  if (!id || !Object.keys(patch).length) return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
+  const r = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(patch) }, true);
   if (r.status === 401) return r;
   const rows = r.ok ? await r.json() : [];
   if (!rows.length) return NextResponse.json({ error: 'Mise à jour refusée' }, { status: 403 });

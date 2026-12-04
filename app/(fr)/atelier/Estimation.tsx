@@ -1,0 +1,154 @@
+'use client';
+/* Estimation du devis d'une demande, modifiable ligne par ligne, puis devis PDF téléchargeable */
+import { useState } from 'react';
+import s from './atelier.module.css';
+import { type Estimation, type Ligne, type Tarifs, type Config, estimer, totaux, mad, FINITIONS } from './devis-calcul';
+import { telechargerDevis } from './devis-pdf';
+
+type Demande = { id: number; nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null; estimation?: Estimation | null };
+
+const num = (v: string) => { const n = parseFloat(v.replace(',', '.')); return Number.isFinite(n) ? n : 0; };
+
+export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; say: (t: string) => void }) {
+  const [e, setE] = useState<Estimation>(() => d.estimation ?? estimer(d.id, d.config || {}, d.ville, tarifs));
+  const [busy, setBusy] = useState<'' | 'save' | 'pdf'>('');
+  const T = totaux(e);
+  const tarifsVides = !tarifs.teinte && !tarifs.pose && !Object.values(tarifs.miroir).some(Boolean);
+
+  const setLigne = (i: number, patch: Partial<Ligne>) => setE({ ...e, lignes: e.lignes.map((l, k) => (k === i ? { ...l, ...patch } : l)) });
+
+  async function save() {
+    setBusy('save');
+    try {
+      const r = await fetch(`/api/devis/${d.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) });
+      if (!r.ok) throw new Error();
+      onSaved(e); say('Estimation enregistrée.');
+    } catch { say('Enregistrement impossible. Réessayez.'); }
+    finally { setBusy(''); }
+  }
+
+  async function pdf() {
+    setBusy('pdf');
+    try { await telechargerDevis(e, tarifs, d); say('Devis téléchargé.'); }
+    catch { say('Le PDF n’a pas pu être créé. Réessayez.'); }
+    finally { setBusy(''); }
+  }
+
+  return (
+    <div className={s.estim}>
+      <div className={s.estimHead}>
+        <p className="title-3">Estimation · <span className={s.mono}>{e.numero}</span></p>
+        <button className={s.btn} onClick={() => setE(estimer(d.id, d.config || {}, d.ville, tarifs))}><i className="ph ph-arrow-counter-clockwise"></i>Recalculer depuis les tarifs</button>
+      </div>
+      {tarifsVides && <p className={`${s.c5} ${s.warn}`}><i className="ph ph-warning"></i> Les tarifs ne sont pas encore renseignés : ouvrez « Tarifs » en haut de la page.</p>}
+      {e.incomplet && <p className={`${s.c5} ${s.warn}`}><i className="ph ph-info"></i> Demande ancienne : la répartition miroir et teinte n’est pas connue. Les pièces sont comptées en teinte, ajustez les quantités.</p>}
+
+      <div className={s.tableWrap}>
+        <table className={s.table}>
+          <thead><tr><th>Désignation</th><th>Qté</th><th>Unité</th><th>Prix unit. HT</th><th>Total HT</th><th aria-label="Supprimer"></th></tr></thead>
+          <tbody>
+            {e.lignes.map((l, i) => (
+              <tr key={i}>
+                <td><input className={s.cell} value={l.designation} onChange={ev => setLigne(i, { designation: ev.target.value })} aria-label="Désignation" /></td>
+                <td><input className={`${s.cell} ${s.num}`} inputMode="decimal" value={String(l.qte)} onChange={ev => setLigne(i, { qte: num(ev.target.value) })} aria-label="Quantité" /></td>
+                <td><input className={s.cell} value={l.unite} onChange={ev => setLigne(i, { unite: ev.target.value })} aria-label="Unité" /></td>
+                <td><input className={`${s.cell} ${s.num}`} inputMode="decimal" value={String(l.pu)} onChange={ev => setLigne(i, { pu: num(ev.target.value) })} aria-label="Prix unitaire HT" /></td>
+                <td className={s.num}>{mad(l.qte * l.pu)}</td>
+                <td><button className={s.iconBtn} aria-label="Supprimer la ligne" onClick={() => setE({ ...e, lignes: e.lignes.filter((_, k) => k !== i) })}><i className="ph ph-x"></i></button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <button className={s.btn} style={{ marginTop: 'var(--s100)' }} onClick={() => setE({ ...e, lignes: [...e.lignes, { designation: '', qte: 1, unite: 'forfait', pu: 0 }] })}><i className="ph ph-plus"></i>Ajouter une ligne</button>
+
+      <div className={s.estimFoot}>
+        <div className={s.estimOpts}>
+          <label className={s.c4}>Remise %<input className={s.input} inputMode="decimal" value={String(e.remisePct)} onChange={ev => setE({ ...e, remisePct: num(ev.target.value) })} /></label>
+          <label className={s.c4}>TVA %<input className={s.input} inputMode="decimal" value={String(e.tvaPct)} onChange={ev => setE({ ...e, tvaPct: num(ev.target.value) })} /></label>
+          <label className={s.c4}>Acompte %<input className={s.input} inputMode="decimal" value={String(e.acomptePct)} onChange={ev => setE({ ...e, acomptePct: num(ev.target.value) })} /></label>
+          <label className={s.c4}>Date<input className={s.input} type="date" value={e.date} onChange={ev => setE({ ...e, date: ev.target.value })} /></label>
+          <label className={`${s.c4} ${s.wide}`}>Note sur le devis (facultatif)<textarea className={s.input} rows={2} value={e.notes} onChange={ev => setE({ ...e, notes: ev.target.value })} /></label>
+        </div>
+        <dl className={s.totals}>
+          <dt>Total HT</dt><dd>{mad(T.ht)}</dd>
+          {T.remise > 0 && <><dt>Remise {e.remisePct} %</dt><dd>− {mad(T.remise)}</dd></>}
+          <dt>TVA {e.tvaPct} %</dt><dd>{mad(T.tva)}</dd>
+          <dt className={s.ttc}>Total TTC</dt><dd className={s.ttc}>{mad(T.ttc)}</dd>
+          {e.acomptePct > 0 && <><dt>Acompte {e.acomptePct} %</dt><dd>{mad(T.acompte)}</dd></>}
+        </dl>
+      </div>
+
+      <div className={`${s.row} ${s.actions}`}>
+        <button className={`${s.btn} ${s.dark}`} onClick={pdf} disabled={!!busy}><i className="ph ph-file-pdf"></i>{busy === 'pdf' ? 'Création du PDF…' : 'Télécharger le devis PDF'}</button>
+        <button className={s.btn} onClick={save} disabled={!!busy}><i className="ph ph-floppy-disk"></i>{busy === 'save' ? 'Enregistrement…' : 'Enregistrer l’estimation'}</button>
+      </div>
+    </div>
+  );
+}
+
+/* Grille de tarifs et informations société, partagées par tous les devis */
+export function TarifsPanel({ tarifs, onSave, onClose }: { tarifs: Tarifs; onSave: (t: Tarifs) => Promise<boolean>; onClose: () => void }) {
+  const [t, setT] = useState<Tarifs>(tarifs);
+  const [busy, setBusy] = useState(false);
+  const n = (v: string) => num(v);
+  const F = ({ key, label, value, onChange, unit, type = 'num' }: { key?: string; label: string; value: string | number; onChange: (v: string) => void; unit?: string; type?: 'num' | 'text' }) => (
+    <label key={key ?? label} className={s.c4}>{label}
+      <span className={s.unitWrap}><input className={s.input} inputMode={type === 'num' ? 'decimal' : undefined} value={String(value)} onChange={ev => onChange(ev.target.value)} />{unit && <span className={s.unit}>{unit}</span>}</span>
+    </label>
+  );
+  async function save() { setBusy(true); const ok = await onSave(t); setBusy(false); if (ok) onClose(); }
+
+  return (
+    <section className={`${s.card} ${s.tarifs}`} aria-labelledby="tarifs-title">
+      <div className={s.estimHead}><h2 className={s.h3} id="tarifs-title">Tarifs et informations du devis</h2><button className={s.iconBtn} onClick={onClose} aria-label="Fermer"><i className="ph ph-x"></i></button></div>
+      <p className={`${s.b6} ${s.muted}`}>Montants hors taxes, en dirhams. Ils servent à pré remplir chaque estimation, que vous pouvez ensuite ajuster.</p>
+
+      <h3 className="title-4">Pièces</h3>
+      <div className={s.grid}>
+        {F({ label: 'Pièce teinte', value: t.teinte, unit: 'MAD / pièce', onChange: v => setT({ ...t, teinte: n(v) }) })}
+        {(Object.keys(FINITIONS) as (keyof Tarifs['miroir'])[]).map(k => F({ key: k, label: `Pièce ${FINITIONS[k]}`, value: t.miroir[k], unit: 'MAD / pièce', onChange: v => setT({ ...t, miroir: { ...t.miroir, [k]: n(v) } }) }))}
+        {F({ label: 'Découpe (pièce coupée)', value: t.decoupe, unit: 'MAD / pièce', onChange: v => setT({ ...t, decoupe: n(v) }) })}
+        {F({ label: 'Réserve casse', value: t.cassePct, unit: '%', onChange: v => setT({ ...t, cassePct: n(v) }) })}
+      </div>
+
+      <h3 className="title-4">Pose et livraison</h3>
+      <div className={s.grid}>
+        {F({ label: 'Pose', value: t.pose, unit: 'MAD / m²', onChange: v => setT({ ...t, pose: n(v) }) })}
+        {F({ label: 'Livraison par défaut', value: t.livraisonDefaut, unit: 'MAD', onChange: v => setT({ ...t, livraisonDefaut: n(v) }) })}
+        <label className={`${s.c4} ${s.wide}`}>Livraison par ville (une par ligne, ex. « Casablanca = 300 »)
+          <textarea className={s.input} rows={3} value={t.livraisonVilles} onChange={ev => setT({ ...t, livraisonVilles: ev.target.value })} /></label>
+      </div>
+
+      <h3 className="title-4">Règles commerciales</h3>
+      <div className={s.grid}>
+        {F({ label: 'Remise à partir de', value: t.remiseSeuilM2, unit: 'm²', onChange: v => setT({ ...t, remiseSeuilM2: n(v) }) })}
+        {F({ label: 'Remise', value: t.remisePct, unit: '%', onChange: v => setT({ ...t, remisePct: n(v) }) })}
+        {F({ label: 'Minimum de commande', value: t.minimum, unit: 'MAD HT', onChange: v => setT({ ...t, minimum: n(v) }) })}
+        {F({ label: 'TVA', value: t.tvaPct, unit: '%', onChange: v => setT({ ...t, tvaPct: n(v) }) })}
+        {F({ label: 'Acompte', value: t.acomptePct, unit: '%', onChange: v => setT({ ...t, acomptePct: n(v) }) })}
+        {F({ label: 'Validité du devis', value: t.validiteJours, unit: 'jours', onChange: v => setT({ ...t, validiteJours: n(v) }) })}
+        {F({ label: 'Délai de fabrication et pose', value: t.delai, type: 'text', onChange: v => setT({ ...t, delai: v }) })}
+        <label className={`${s.c4} ${s.wide}`}>Conditions (bas du devis)
+          <textarea className={s.input} rows={3} value={t.conditions} onChange={ev => setT({ ...t, conditions: ev.target.value })} /></label>
+      </div>
+
+      <h3 className="title-4">Société (en-tête et pied du devis)</h3>
+      <div className={s.grid}>
+        {F({ label: 'Raison sociale', value: t.societe.nom, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, nom: v } }) })}
+        {F({ label: 'Adresse', value: t.societe.adresse, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, adresse: v } }) })}
+        {F({ label: 'Ville', value: t.societe.ville, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, ville: v } }) })}
+        {F({ label: 'Téléphone', value: t.societe.tel, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, tel: v } }) })}
+        {F({ label: 'E-mail', value: t.societe.email, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, email: v } }) })}
+        {F({ label: 'ICE', value: t.societe.ice, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, ice: v } }) })}
+        {F({ label: 'RC', value: t.societe.rc, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, rc: v } }) })}
+        {F({ label: 'IF', value: t.societe.if, type: 'text', onChange: v => setT({ ...t, societe: { ...t.societe, if: v } }) })}
+      </div>
+
+      <div className={`${s.row} ${s.actions}`}>
+        <button className={`${s.btn} ${s.dark}`} onClick={save} disabled={busy}><i className="ph ph-floppy-disk"></i>{busy ? 'Enregistrement…' : 'Enregistrer les tarifs'}</button>
+        <button className={s.btn} onClick={onClose}>Annuler</button>
+      </div>
+    </section>
+  );
+}

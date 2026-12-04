@@ -420,3 +420,8 @@ html[dir="rtl"] #qs-W,html[dir="rtl"] #qs-H{direction:ltr;text-align:right}
 html[dir="rtl"] .qs-preview{direction:ltr}
 /* « #design » reste lisible dans le bon sens en darija */
 html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}
+/* Mobile : le simulateur chevauche la moitié basse de la photo pour gagner de la hauteur */
+@media (max-width:900px){
+  .hero{padding-top:200px}
+  .hero .hero-visual{height:400px}
+}

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import s from './atelier.module.css';
 import { EstimationPanel, TarifsPanel } from './Estimation';
+import Statistiques from './Statistiques';
 import { type Tarifs, type Estimation, type Config, avecDefauts } from './devis-calcul';
 
 type Statut = 'nouveau' | 'en cours' | 'traité';
@@ -34,6 +35,7 @@ export default function Atelier() {
   const [tarifsOk, setTarifsOk] = useState(true);
   const [showTarifs, setShowTarifs] = useState(false);
   const [estimId, setEstimId] = useState<number | null>(null);
+  const [rubrique, setRubrique] = useState<'demandes' | 'stats'>('demandes');
 
   const say = (t: string) => { setToast(t); setTimeout(() => setToast(''), 2400); };
 
@@ -126,6 +128,12 @@ export default function Atelier() {
               <p className={`${s.c5} ${s.warn}`} style={{ marginBottom: 'var(--s200)' }}><i className="ph ph-warning"></i> Les tarifs ne peuvent pas encore être enregistrés : lancez le script supabase-devis.sql dans Supabase.</p>
             )}
             {showTarifs && <TarifsPanel tarifs={tarifs} onSave={saveTarifs} onClose={() => setShowTarifs(false)} />}
+            <div className={`${s.tabs} ${s.rubriques}`} role="tablist" aria-label="Rubriques">
+              <button className={s.tab} role="tab" aria-selected={rubrique === 'demandes'} aria-pressed={rubrique === 'demandes'} onClick={() => setRubrique('demandes')}><i className="ph ph-tray"></i> Demandes</button>
+              <button className={s.tab} role="tab" aria-selected={rubrique === 'stats'} aria-pressed={rubrique === 'stats'} onClick={() => setRubrique('stats')}><i className="ph ph-chart-bar"></i> Statistiques</button>
+            </div>
+            {rubrique === 'stats' && view === 'list' && <Statistiques rows={rows} />}
+            {rubrique === 'demandes' && <>
             <div className={s.tabs} role="group" aria-label="Filtrer par statut">
               {FILTERS.map(([k, l]) => (
                 <button key={k} className={s.tab} aria-pressed={filter === k} onClick={() => setFilter(k)}>{l}</button>
@@ -193,6 +201,7 @@ export default function Atelier() {
                 );
               })}
             </div>
+            </>}
           </main>
         )}
       </div>

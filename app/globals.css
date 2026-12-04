@@ -568,3 +568,7 @@ html[lang="ar"] .hero-head .heading-2{line-height:1.3}
 .card .tile.iso svg{display:block;overflow:visible}
 .card:hover .tile.iso{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.card .tile.iso{transition:none}.card:hover .tile.iso{transform:none}}
+/* Icônes isométriques plus grandes */
+.card .tile.iso{width:176px;height:176px}
+.card .tile.iso svg{width:176px;height:176px}
+@media (max-width:900px){.card .tile.iso,.card .tile.iso svg{width:160px;height:160px}}

@@ -425,3 +425,18 @@ html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}
   .hero{padding-top:200px}
   .hero .hero-visual{height:400px}
 }
+/* Mobile : contenus centrés */
+@media (max-width:900px){
+  .quick > .heading-5,.quick > .body-6{text-align:center}
+  .composer-head{text-align:center;justify-items:center}
+  .composer-head p{max-width:520px;margin-inline:auto}
+  .card{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .card p{max-width:420px}
+  .insp-head{flex-direction:column;align-items:center;text-align:center}
+  html[dir="rtl"] #insp-title{text-align:center}
+  .insp-card,html[dir="rtl"] .insp-card{text-align:center}
+  .foot{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .foot .end{justify-content:center}
+  .foot-bottom{flex-direction:column;align-items:center;text-align:center}
+  .foot-bottom nav{justify-content:center;flex-wrap:wrap}
+}

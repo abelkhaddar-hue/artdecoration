@@ -462,3 +462,21 @@ html[dir="rtl"] .hero .hero-video{-webkit-transform:scaleX(-1) translateZ(0);tra
 .card:hover .tile.glass .orb-a,.card:hover .tile.glass .orb-c{transform:translate(6px,4px)}
 .card:hover .tile.glass .orb-b,.card:hover .tile.glass .orb-d{transform:translate(-6px,-4px)}
 @media (prefers-reduced-motion:reduce){.tile.glass .orb{transition:none}}
+/* Simulateur mis en avant : verre dépoli, liseré bronze, badge « en direct », bouton lumineux */
+.hero .quick{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(194,164,110,.35),0 32px 80px rgba(21,19,17,.30),inset 0 1px 0 rgba(255,255,255,.9);gap:var(--s200)}
+.qs-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s75);padding:var(--s50) var(--s100);border-radius:9999px;background:#F6EEDF;color:#7A5C34;letter-spacing:.06em;text-transform:uppercase}
+html[lang="ar"] .qs-badge{letter-spacing:0}
+.qs-dot{width:8px;height:8px;border-radius:9999px;background:#1F7A4D;box-shadow:0 0 0 0 rgba(31,122,77,.5);animation:qsPulse 2s var(--ease) infinite}
+@keyframes qsPulse{0%{box-shadow:0 0 0 0 rgba(31,122,77,.45)}70%{box-shadow:0 0 0 8px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
+.hero .quick .heading-4{text-wrap:balance}
+.hero .qs-preview{background:#F3ECE0;border:1px solid rgba(194,164,110,.25)}
+.hero .qs-cta{min-height:56px;font-size:18px;line-height:28px;box-shadow:0 12px 28px rgba(31,122,77,.35);transition:transform .5s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.hero .qs-cta:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(31,122,77,.45)}
+.hero .qs-cta:active{transform:scale(.98)}
+.hero .qs-cta i{font-size:22px}
+@media (prefers-reduced-motion:reduce){.qs-dot{animation:none}}
+@media (max-width:900px){.qs-badge{align-self:center}}
+.heading-4{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.015em}
+html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
+@media (max-width:900px){.quick > .heading-4{text-align:center}}

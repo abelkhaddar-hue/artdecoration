@@ -45,7 +45,8 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     </div>
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
     <div className="quick reveal" id="simulateur" aria-labelledby="qs-title">
-      <h2 className="heading-5" id="qs-title">{t.qsTitle}</h2>
+      <span className="qs-badge caption-3"><span className="qs-dot" aria-hidden="true"></span>{t.qsBadge}</span>
+      <h2 className="heading-4" id="qs-title">{t.qsTitle}</h2>
       <p className="body-6 muted">{t.qsDesc}</p>
       <div className="qs-dims">
         <div className="field"><label className="caption-5" htmlFor="qs-W">{t.qsW}</label><div className="input"><input id="qs-W" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">{t.cm}</span></div></div>

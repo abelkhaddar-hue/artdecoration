@@ -70,39 +70,46 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <span className="count caption-4 mono muted">(3)</span>
       <p className="body-3 muted">{t.compDesc}</p>
     </div>
+    {/* Matières partagées des icônes isométriques en 3D */}
+    <svg width="0" height="0" style={{position:'absolute'}} aria-hidden="true" focusable="false"><defs>
+      <linearGradient id="iso-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#EFE6DA" /></linearGradient>
+      <linearGradient id="iso-left" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#E3D6C6" /><stop offset="1" stopColor="#CDBDA8" /></linearGradient>
+      <linearGradient id="iso-right" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#D3C6E2" /><stop offset="1" stopColor="#B9AACB" /></linearGradient>
+      <linearGradient id="iso-bronze-l" x1="0" x2="1"><stop offset="0" stopColor="#9C7742" /><stop offset="1" stopColor="#C7A468" /></linearGradient>
+      <linearGradient id="iso-bronze-r" x1="0" x2="1"><stop offset="0" stopColor="#E7CB92" /><stop offset="1" stopColor="#F6E4BB" /></linearGradient>
+      <radialGradient id="iso-bronze-sphere" cx=".35" cy=".3" r=".75"><stop offset="0" stopColor="#FFF3D6" /><stop offset=".35" stopColor="#E2C287" /><stop offset="1" stopColor="#8A6534" /></radialGradient>
+      <radialGradient id="iso-pearl-sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#FFFFFF" /><stop offset=".6" stopColor="#EEE7DC" /><stop offset="1" stopColor="#BDB2A2" /></radialGradient>
+      <radialGradient id="iso-shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor="#3A2A14" stopOpacity=".35" /><stop offset="1" stopColor="#3A2A14" stopOpacity="0" /></radialGradient>
+      <filter id="iso-drop" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" floodColor="#5A4426" floodOpacity=".28" /></filter>
+    </defs></svg>
     <div className="cards">
       <article className="card reveal">
-        <div className="tile glass" aria-hidden="true"><span className="orb orb-a"></span><span className="orb orb-b"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
-          <defs><linearGradient id="g-bronze-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9D3A4" /><stop offset="1" stopColor="#B28A52" /></linearGradient></defs>
-          <rect x="17" y="9" width="14" height="30" rx="7" fill="url(#g-bronze-1)" />
-          <rect x="19" y="11" width="4" height="18" rx="2" fill="#fff" opacity=".45" />
-          <path d="M10 9v30M7.5 12 10 9l2.5 3M7.5 36l2.5 3 2.5-3" stroke="#7A5C34" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          <path d="M17 44h14M20 41.5 17 44l3 2.5M28 41.5 31 44l-3 2.5" stroke="#7A5C34" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        </svg></span></div>
+        <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
+          <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
+          <path d="M52 30v44l8 4V34Z" fill="url(#iso-bronze-l)" /><path d="M60 34v44l8-4V30Z" fill="url(#iso-bronze-r)" /><ellipse cx="60" cy="30" rx="8" ry="4" fill="#F7E6BE" />
+          <path d="M34 60V24M30 28l4-5 4 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M70 92l22-11M88 78l5 2-2 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </svg></div>
         <h3 className="heading-5">{t.c1t}</h3>
         <p className="body-6 muted">{t.c1d}</p>
       </article>
       <article className="card reveal">
-        <div className="tile glass" aria-hidden="true"><span className="orb orb-c"></span><span className="orb orb-d"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
-          <defs><linearGradient id="g-bronze-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#EFD9A9" /><stop offset="1" stopColor="#B08850" /></linearGradient>
-          <linearGradient id="g-tint-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E4DACB" /></linearGradient></defs>
-          <circle cx="19" cy="24" r="12" fill="url(#g-bronze-2)" />
-          <circle cx="29" cy="24" r="12" fill="url(#g-tint-2)" opacity=".85" stroke="#fff" strokeWidth="1.5" />
-          <path d="M13 18a8 8 0 0 1 6-4" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" opacity=".8" />
-        </svg></span></div>
+        <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
+          <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
+          <ellipse cx="50" cy="74" rx="16" ry="7" fill="url(#iso-shadow)" /><circle cx="48" cy="56" r="17" fill="url(#iso-bronze-sphere)" />
+          <ellipse cx="74" cy="78" rx="14" ry="6" fill="url(#iso-shadow)" /><circle cx="72" cy="62" r="15" fill="url(#iso-pearl-sphere)" />
+        </svg></div>
         <h3 className="heading-5">{t.c2t}</h3>
         <p className="body-6 muted">{t.c2d}</p>
       </article>
       <article className="card reveal">
-        <div className="tile glass" aria-hidden="true"><span className="orb orb-a"></span><span className="orb orb-d"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
-          <defs><linearGradient id="g-bronze-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EAD3A2" /><stop offset="1" stopColor="#B18A53" /></linearGradient></defs>
-          <g>
-            <rect x="8" y="6" width="6" height="16" rx="3" fill="url(#g-bronze-3)" /><rect x="8" y="26" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" />
-            <rect x="17" y="12" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" /><rect x="17" y="32" width="6" height="12" rx="3" fill="url(#g-bronze-3)" />
-            <rect x="26" y="6" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" /><rect x="26" y="26" width="6" height="16" rx="3" fill="url(#g-bronze-3)" />
-            <rect x="35" y="12" width="6" height="16" rx="3" fill="url(#g-bronze-3)" /><rect x="35" y="32" width="6" height="12" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" />
-          </g>
-        </svg></span></div>
+        <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
+          <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
+          <path d="M33 46v22l5 3V49Z" fill="url(#iso-bronze-l)" /><path d="M38 49v22l5-3V46Z" fill="url(#iso-bronze-r)" /><ellipse cx="38" cy="46.5" rx="5" ry="2.5" fill="#F7E6BE" />
+          <path d="M47 44v30l5 3V47Z" fill="#D9CFBF" /><path d="M52 47v30l5-3V44Z" fill="#FFFFFF" /><ellipse cx="52" cy="44.5" rx="5" ry="2.5" fill="#FFFFFF" />
+          <path d="M61 40v38l5 3V43Z" fill="url(#iso-bronze-l)" /><path d="M66 43v38l5-3V40Z" fill="url(#iso-bronze-r)" /><ellipse cx="66" cy="40.5" rx="5" ry="2.5" fill="#F7E6BE" />
+          <path d="M75 46v30l5 3V49Z" fill="#D9CFBF" /><path d="M80 49v30l5-3V46Z" fill="#FFFFFF" /><ellipse cx="80" cy="46.5" rx="5" ry="2.5" fill="#FFFFFF" />
+        </svg></div>
         <h3 className="heading-5">{t.c3t}</h3>
         <p className="body-6 muted">{t.c3d}</p>
       </article>

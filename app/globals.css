@@ -414,7 +414,7 @@ html[dir="rtl"] .insp-card{text-align:right}
 html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}
 html[dir="rtl"] :is(.ph-arrow-left,.ph-arrow-right,.ph-sign-in,.ph-sign-out){transform:scaleX(-1)}
 /* Version darija : photo retournée en miroir pour que le mur reste visible à côté du simulateur (à gauche) */
-html[dir="rtl"] .hero .hero-visual img{transform:scaleX(-1)}
+html[dir="rtl"] .hero .hero-visual :is(img,video){transform:scaleX(-1)}
 /* Les mesures et l'aperçu du mur restent en chiffres latins, de gauche à droite */
 html[dir="rtl"] #qs-W,html[dir="rtl"] #qs-H{direction:ltr;text-align:right}
 html[dir="rtl"] .qs-preview{direction:ltr}
@@ -440,3 +440,6 @@ html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}
   .foot-bottom{flex-direction:column;align-items:center;text-align:center}
   .foot-bottom nav{justify-content:center;flex-wrap:wrap}
 }
+/* Vidéo de fond du hero */
+.hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hero .hero-video{display:none}}

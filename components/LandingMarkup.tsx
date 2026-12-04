@@ -27,7 +27,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     <li><a className="heading-2" href="#simulateur">{t.mSim}</a></li>
     <li><a className="heading-2" href="#inspirations">{t.mInsp}</a></li>
   </ul>
-  <div className="menu-login"><a className="btn btn-dark button-md" href="/atelier"><i className="ph ph-sign-in" aria-hidden="true"></i>{t.login}</a></div>
 </nav>
 
 <main id="main">

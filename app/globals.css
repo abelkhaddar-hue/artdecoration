@@ -448,3 +448,17 @@ html[dir="rtl"] #insp-title{unicode-bidi:plaintext;text-align:right}
 .hero .hero-video{z-index:0;-webkit-transform:translateZ(0);transform:translateZ(0)}
 html[dir="rtl"] .hero .hero-video{-webkit-transform:scaleX(-1) translateZ(0);transform:scaleX(-1) translateZ(0)}
 .hero .quick{position:relative;z-index:2;-webkit-transform:translateZ(0);transform:translateZ(0)}
+/* Icônes en verre dépoli (glassmorphism) des trois cartes « Composer » */
+.card .tile.glass{position:relative;isolation:isolate;width:96px;max-width:none;aspect-ratio:1;padding:0;border-radius:24px;background:#EFE8DC;overflow:hidden}
+.tile.glass .orb{position:absolute;border-radius:9999px;filter:blur(14px);z-index:-1;transition:transform .5s var(--ease)}
+.tile.glass .orb-a{width:56px;height:56px;left:-6px;top:-4px;background:#D8B57A}
+.tile.glass .orb-b{width:48px;height:48px;right:-8px;bottom:-6px;background:#C9D4CB}
+.tile.glass .orb-c{width:52px;height:52px;right:-4px;top:-6px;background:#E6C9B8}
+.tile.glass .orb-d{width:50px;height:50px;left:-4px;bottom:-8px;background:#CFC3E0}
+.tile.glass .pane{position:absolute;inset:8px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 24px rgba(21,19,17,.10)}
+.tile.glass svg{filter:drop-shadow(0 2px 4px rgba(120,90,50,.25))}
+.card:hover .tile.glass .orb-a,.card:hover .tile.glass .orb-c{transform:translate(6px,4px)}
+.card:hover .tile.glass .orb-b,.card:hover .tile.glass .orb-d{transform:translate(-6px,-4px)}
+@media (prefers-reduced-motion:reduce){.tile.glass .orb{transition:none}}

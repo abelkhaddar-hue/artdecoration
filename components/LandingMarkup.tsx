@@ -70,17 +70,37 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     </div>
     <div className="cards">
       <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="22" y="6" width="12" height="32" rx="6" fill="#E2DACB" /><path d="M14 6v32M11 6h6M11 38h6" stroke="#C2A46E" strokeWidth="2" strokeLinecap="round" /><path d="M22 44h12M22 42v4M34 42v4" stroke="#C2A46E" strokeWidth="2" strokeLinecap="round" /></svg></div>
+        <div className="tile glass" aria-hidden="true"><span className="orb orb-a"></span><span className="orb orb-b"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
+          <defs><linearGradient id="g-bronze-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9D3A4" /><stop offset="1" stopColor="#B28A52" /></linearGradient></defs>
+          <rect x="17" y="9" width="14" height="30" rx="7" fill="url(#g-bronze-1)" />
+          <rect x="19" y="11" width="4" height="18" rx="2" fill="#fff" opacity=".45" />
+          <path d="M10 9v30M7.5 12 10 9l2.5 3M7.5 36l2.5 3 2.5-3" stroke="#7A5C34" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <path d="M17 44h14M20 41.5 17 44l3 2.5M28 41.5 31 44l-3 2.5" stroke="#7A5C34" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </svg></span></div>
         <h3 className="heading-5">{t.c1t}</h3>
         <p className="body-6 muted">{t.c1d}</p>
       </article>
       <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><rect x="10" y="8" width="10" height="32" rx="5" fill="#C2A46E" /><rect x="28" y="8" width="10" height="32" rx="5" fill="#E2DACB" /></svg></div>
+        <div className="tile glass" aria-hidden="true"><span className="orb orb-c"></span><span className="orb orb-d"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
+          <defs><linearGradient id="g-bronze-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#EFD9A9" /><stop offset="1" stopColor="#B08850" /></linearGradient>
+          <linearGradient id="g-tint-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#E4DACB" /></linearGradient></defs>
+          <circle cx="19" cy="24" r="12" fill="url(#g-bronze-2)" />
+          <circle cx="29" cy="24" r="12" fill="url(#g-tint-2)" opacity=".85" stroke="#fff" strokeWidth="1.5" />
+          <path d="M13 18a8 8 0 0 1 6-4" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" opacity=".8" />
+        </svg></span></div>
         <h3 className="heading-5">{t.c2t}</h3>
         <p className="body-6 muted">{t.c2d}</p>
       </article>
       <article className="card reveal">
-        <div className="tile"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><g><rect x="7" y="6" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="7" y="26" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="17" y="14" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="17" y="34" width="6" height="10" rx="3" fill="#C2A46E" /><rect x="27" y="6" width="6" height="16" rx="3" fill="#E2DACB" /><rect x="27" y="26" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="37" y="14" width="6" height="16" rx="3" fill="#C2A46E" /><rect x="37" y="34" width="6" height="10" rx="3" fill="#E2DACB" /></g></svg></div>
+        <div className="tile glass" aria-hidden="true"><span className="orb orb-a"></span><span className="orb orb-d"></span><span className="pane"><svg viewBox="0 0 48 48" width="52" height="52">
+          <defs><linearGradient id="g-bronze-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#EAD3A2" /><stop offset="1" stopColor="#B18A53" /></linearGradient></defs>
+          <g>
+            <rect x="8" y="6" width="6" height="16" rx="3" fill="url(#g-bronze-3)" /><rect x="8" y="26" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" />
+            <rect x="17" y="12" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" /><rect x="17" y="32" width="6" height="12" rx="3" fill="url(#g-bronze-3)" />
+            <rect x="26" y="6" width="6" height="16" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" /><rect x="26" y="26" width="6" height="16" rx="3" fill="url(#g-bronze-3)" />
+            <rect x="35" y="12" width="6" height="16" rx="3" fill="url(#g-bronze-3)" /><rect x="35" y="32" width="6" height="12" rx="3" fill="#FBF8F2" stroke="#D9CDB9" strokeWidth="1" />
+          </g>
+        </svg></span></div>
         <h3 className="heading-5">{t.c3t}</h3>
         <p className="body-6 muted">{t.c3d}</p>
       </article>

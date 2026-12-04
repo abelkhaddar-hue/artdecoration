@@ -67,7 +67,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   <div className="wrap">
     <div className="composer-head reveal">
       <h2 className="heading-2">{t.compTitle1}<br />{t.compTitle2}</h2>
-      <span className="count caption-4 mono muted">(3)</span>
       <p className="body-3 muted">{t.compDesc}</p>
     </div>
     {/* Matières partagées des icônes isométriques en 3D */}

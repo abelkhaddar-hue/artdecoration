@@ -172,9 +172,12 @@ export default function Atelier() {
                         </div>
                         <span className={`${s.badge} ${c}`}>{l}</span>
                       </div>
-                      <p className={s.b6} style={{ marginTop: 'var(--s100)' }}><i className={`ph ph-${mail ? 'envelope-simple' : 'phone'}`}></i> <span className={s.mono}>{r.contact}</span></p>
-                      {r.note && <p className={`${s.b6} ${s.muted}`} style={{ marginTop: 'var(--s75)' }}>« {r.note} »</p>}
-                      <details className={s.details}><summary>Voir le message complet</summary><pre className={s.pre}>{r.message}</pre></details>
+                      {/* Contact, précisions et message complet sur une seule ligne pour gagner en hauteur */}
+                      <div className={s.infoLine}>
+                        <span className={s.b6}><i className={`ph ph-${mail ? 'envelope-simple' : 'phone'}`}></i> <span className={s.mono}>{r.contact}</span></span>
+                        {r.note && <span className={`${s.b6} ${s.muted} ${s.note}`} title={r.note}>« {r.note} »</span>}
+                        <details className={s.details}><summary>Message complet</summary><pre className={s.pre}>{r.message}</pre></details>
+                      </div>
                       <div className={`${s.row} ${s.actions}`}>
                         <select className={s.select} aria-label="Statut" value={r.statut} onChange={e => setStatut(r.id, e.target.value as Statut)}>
                           {(Object.keys(LBL) as Statut[]).map(k => <option key={k} value={k}>{LBL[k][0]}</option>)}

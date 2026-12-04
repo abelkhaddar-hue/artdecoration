@@ -121,3 +121,16 @@
 .columns{grid-template-columns:28px minmax(0,1fr)}
 .plot,.xAxis{min-width:0}
 @media (max-width:700px){.plot{gap:var(--s50)}.xAxis{gap:var(--s50)}.xAxis span{visibility:hidden}.xAxis span:nth-child(3n+1){visibility:visible;overflow:visible}}
+/* Cartes de demande plus compactes */
+.list{gap:var(--s100)}
+.item{grid-template-columns:88px minmax(0,1fr);gap:var(--s200);padding:var(--s200) var(--s300)}
+.thumb{aspect-ratio:1;padding:var(--s50);border-radius:8px}
+.meta{margin-top:var(--s25)}
+.infoLine{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s50) var(--s300);margin-top:var(--s75)}
+.note{max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.infoLine .details{margin-top:0;flex-basis:auto}
+.infoLine .details[open]{flex-basis:100%}
+.details summary{font-size:14px;line-height:20px;color:var(--muted)}
+.actions{margin-top:var(--s100)}
+.item .btn,.item .select{padding-block:var(--s50)}
+@media (max-width:600px){.item{grid-template-columns:64px minmax(0,1fr);gap:var(--s100);padding:var(--s200)}.thumb{max-width:64px}}

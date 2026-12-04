@@ -489,3 +489,6 @@ html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
   rgba(244,238,229,.86)}
 .hero .quick .input{background:rgba(255,255,255,.72)}
 .hero .qs-preview{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+/* Simulateur : champs de mesure arrondis (pilule) */
+.hero .quick .input{border-radius:9999px;padding-inline:var(--s100)}
+.hero .quick .input input{padding-inline:var(--s100)}

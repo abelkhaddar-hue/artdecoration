@@ -492,3 +492,18 @@ html[lang="ar"] .heading-4{letter-spacing:0;line-height:1.35}
 /* Simulateur : champs de mesure arrondis (pilule) */
 .hero .quick .input{border-radius:9999px;padding-inline:var(--s100)}
 .hero .quick .input input{padding-inline:var(--s100)}
+/* Ordinateur : simulateur en barre horizontale posée en bas du hero, pour laisser la vidéo respirer */
+@media (min-width:901px){
+  .hero{align-items:flex-end;padding-bottom:var(--s400)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-grid .quick{grid-column:1;display:grid;align-items:center;column-gap:var(--s300);row-gap:var(--s50);padding:var(--s300);
+    grid-template-columns:minmax(180px,1.15fr) minmax(240px,1fr) 104px minmax(200px,auto);
+    grid-template-areas:"title dims preview cta" "desc dims preview cta" "desc err sum cta"}
+  .hero .quick .heading-4{grid-area:title;font-size:24px;line-height:32px}
+  .hero .quick > .body-6{grid-area:desc;align-self:start}
+  .hero .quick .qs-dims{grid-area:dims}
+  .hero .quick .qs-err{grid-area:err}
+  .hero .quick .qs-preview{grid-area:preview;height:104px;padding:var(--s75);border-radius:12px}
+  .hero .quick .qs-sum{grid-area:sum;margin:0;white-space:nowrap}
+  .hero .quick .qs-cta{grid-area:cta;margin:0;width:100%;align-self:center}
+}

@@ -55,7 +55,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <div className="qs-preview" id="qs-preview" aria-hidden="true"></div>
       <p className="caption-5 muted qs-sum" id="qs-sum"></p>
       <button type="button" className="btn btn-wa btn-lg button-md qs-cta" id="qs-order"><i className="ph ph-whatsapp-logo"></i>{t.qsOrder}</button>
-      <p className="caption-5 muted qs-note">{t.qsNote}</p>
     </div>
   </div>
 </section>

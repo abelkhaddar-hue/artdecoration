@@ -690,3 +690,7 @@ body.atelier-sim #configurateur .reveal{opacity:1;transform:none}
 @media (min-width:1025px){
   body.admin .stage{position:sticky;top:var(--s200);align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:var(--s50)}
 }
+/* Chiffres sous le rendu : grille de 3 colonnes, cartes compactes */
+div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s75);margin-top:var(--s200)}
+#stats .stat{padding:var(--s75) var(--s100);display:flex;flex-direction:column;gap:2px}
+#stats .stat b{font-size:18px;line-height:24px}

@@ -636,3 +636,12 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 @media (prefers-reduced-motion:reduce){.qs-caret,.qs-shape,.qs-motif{transition:none}}
 /* Les options ne doivent jamais élargir la barre du simulateur */
 .hero .quick .qs-more{contain:inline-size;min-width:0;width:100%}
+/* Simulateur : filtres de familles et vignettes des alternances */
+.qs-fams{display:flex;gap:var(--s50);overflow-x:auto;padding-bottom:var(--s25);scrollbar-width:none}
+.qs-fams::-webkit-scrollbar{display:none}
+.qs-fams .chip{flex:none;white-space:nowrap}
+.qs-mini{display:block;width:52px;height:52px;border-radius:6px;background:#F3ECE0}
+.qs-mini svg{width:100%;height:100%;display:block}
+.qs-motifs{scroll-snap-type:x proximity}
+.qs-motif{scroll-snap-align:start}
+@media (min-width:901px){.qs-opts .qs-opt:last-child{grid-column:1/-1}}

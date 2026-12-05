@@ -577,3 +577,17 @@ html[lang="ar"] .hero-head .heading-2{line-height:1.3}
 /* Darija : le bouton menu est à gauche, la barre garde 8 px de ce côté comme en français */
 html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 @media (max-width:900px){html[dir="rtl"] .nav{padding-left:var(--s75);padding-right:var(--s200)}}
+/* Animation des pictos isométriques au survol (ou au focus clavier) de leur carte */
+.tile.iso :is(.ico-pillar,.ico-bar){transform-box:fill-box;transform-origin:50% 100%;transition:transform .6s var(--ease)}
+.tile.iso :is(.ico-arrow-v,.ico-arrow-h,.ico-ball-a,.ico-ball-b){transform-box:fill-box;transition:transform .6s var(--ease)}
+.card:is(:hover,:focus-within) .ico-pillar{transform:scaleY(1.18)}
+.card:is(:hover,:focus-within) .ico-arrow-v{transform:translateY(-6px)}
+.card:is(:hover,:focus-within) .ico-arrow-h{transform:translate(4px,-2px)}
+.card:is(:hover,:focus-within) .ico-ball-a{transform:translate(10px,4px)}
+.card:is(:hover,:focus-within) .ico-ball-b{transform:translate(-10px,-5px)}
+.card:is(:hover,:focus-within) .ico-bar{animation:icoWave .9s var(--ease) both}
+.card:is(:hover,:focus-within) .ico-bar-2{animation-delay:.08s}
+.card:is(:hover,:focus-within) .ico-bar-3{animation-delay:.16s}
+.card:is(:hover,:focus-within) .ico-bar-4{animation-delay:.24s}
+@keyframes icoWave{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.tile.iso *{transition:none!important;animation:none!important;transform:none!important}}

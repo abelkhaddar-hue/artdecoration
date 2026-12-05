@@ -85,9 +85,9 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <article className="card reveal">
         <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
           <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
-          <path d="M52 30v44l8 4V34Z" fill="url(#iso-bronze-l)" /><path d="M60 34v44l8-4V30Z" fill="url(#iso-bronze-r)" /><ellipse cx="60" cy="30" rx="8" ry="4" fill="#F7E6BE" />
-          <path d="M34 60V24M30 28l4-5 4 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M70 92l22-11M88 78l5 2-2 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <g className="ico-pillar"><path d="M52 30v44l8 4V34Z" fill="url(#iso-bronze-l)" /><path d="M60 34v44l8-4V30Z" fill="url(#iso-bronze-r)" /><ellipse cx="60" cy="30" rx="8" ry="4" fill="#F7E6BE" /></g>
+          <path className="ico-arrow-v" d="M34 60V24M30 28l4-5 4 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="ico-arrow-h" d="M70 92l22-11M88 78l5 2-2 5" stroke="#7A5C34" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg></div>
         <h3 className="heading-5">{t.c1t}</h3>
         <p className="body-6 muted">{t.c1d}</p>
@@ -95,8 +95,8 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <article className="card reveal">
         <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
           <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
-          <ellipse cx="50" cy="74" rx="16" ry="7" fill="url(#iso-shadow)" /><circle cx="48" cy="56" r="17" fill="url(#iso-bronze-sphere)" />
-          <ellipse cx="74" cy="78" rx="14" ry="6" fill="url(#iso-shadow)" /><circle cx="72" cy="62" r="15" fill="url(#iso-pearl-sphere)" />
+          <ellipse cx="50" cy="74" rx="16" ry="7" fill="url(#iso-shadow)" /><circle className="ico-ball-a" cx="48" cy="56" r="17" fill="url(#iso-bronze-sphere)" />
+          <ellipse cx="74" cy="78" rx="14" ry="6" fill="url(#iso-shadow)" /><circle className="ico-ball-b" cx="72" cy="62" r="15" fill="url(#iso-pearl-sphere)" />
         </svg></div>
         <h3 className="heading-5">{t.c2t}</h3>
         <p className="body-6 muted">{t.c2d}</p>
@@ -104,10 +104,10 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <article className="card reveal">
         <div className="tile iso" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120">
           <g filter="url(#iso-drop)"><path d="M60 50 104 72 60 94 16 72Z" fill="url(#iso-top)" /><path d="M16 72v10l44 22V94Z" fill="url(#iso-left)" /><path d="M104 72v10L60 104V94Z" fill="url(#iso-right)" /></g>
-          <path d="M33 46v22l5 3V49Z" fill="url(#iso-bronze-l)" /><path d="M38 49v22l5-3V46Z" fill="url(#iso-bronze-r)" /><ellipse cx="38" cy="46.5" rx="5" ry="2.5" fill="#F7E6BE" />
-          <path d="M47 44v30l5 3V47Z" fill="#D9CFBF" /><path d="M52 47v30l5-3V44Z" fill="#FFFFFF" /><ellipse cx="52" cy="44.5" rx="5" ry="2.5" fill="#FFFFFF" />
-          <path d="M61 40v38l5 3V43Z" fill="url(#iso-bronze-l)" /><path d="M66 43v38l5-3V40Z" fill="url(#iso-bronze-r)" /><ellipse cx="66" cy="40.5" rx="5" ry="2.5" fill="#F7E6BE" />
-          <path d="M75 46v30l5 3V49Z" fill="#D9CFBF" /><path d="M80 49v30l5-3V46Z" fill="#FFFFFF" /><ellipse cx="80" cy="46.5" rx="5" ry="2.5" fill="#FFFFFF" />
+          <g className="ico-bar ico-bar-1"><path d="M33 46v22l5 3V49Z" fill="url(#iso-bronze-l)" /><path d="M38 49v22l5-3V46Z" fill="url(#iso-bronze-r)" /><ellipse cx="38" cy="46.5" rx="5" ry="2.5" fill="#F7E6BE" /></g>
+          <g className="ico-bar ico-bar-2"><path d="M47 44v30l5 3V47Z" fill="#D9CFBF" /><path d="M52 47v30l5-3V44Z" fill="#FFFFFF" /><ellipse cx="52" cy="44.5" rx="5" ry="2.5" fill="#FFFFFF" /></g>
+          <g className="ico-bar ico-bar-3"><path d="M61 40v38l5 3V43Z" fill="url(#iso-bronze-l)" /><path d="M66 43v38l5-3V40Z" fill="url(#iso-bronze-r)" /><ellipse cx="66" cy="40.5" rx="5" ry="2.5" fill="#F7E6BE" /></g>
+          <g className="ico-bar ico-bar-4"><path d="M75 46v30l5 3V49Z" fill="#D9CFBF" /><path d="M80 49v30l5-3V46Z" fill="#FFFFFF" /><ellipse cx="80" cy="46.5" rx="5" ry="2.5" fill="#FFFFFF" /></g>
         </svg></div>
         <h3 className="heading-5">{t.c3t}</h3>
         <p className="body-6 muted">{t.c3d}</p>

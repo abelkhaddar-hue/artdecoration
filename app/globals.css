@@ -591,3 +591,12 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 .card:is(:hover,:focus-within) .ico-bar-4{animation-delay:.24s}
 @keyframes icoWave{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.tile.iso *{transition:none!important;animation:none!important;transform:none!important}}
+/* Séparateur entre le titre « Composer » et son texte */
+.composer-head{align-items:center}
+.composer-head p{position:relative;padding-inline-start:var(--s400)}
+.composer-head p::before{content:"";position:absolute;inset-inline-start:0;top:4px;bottom:4px;width:2px;border-radius:2px;background:#C2A46E}
+@media (max-width:900px){
+  .composer-head p{padding-inline-start:0;padding-top:var(--s300)}
+  .composer-head p::before{top:0;bottom:auto;inset-inline-start:50%;width:48px;height:2px;transform:translateX(-50%)}
+  html[dir="rtl"] .composer-head p::before{transform:translateX(50%)}
+}

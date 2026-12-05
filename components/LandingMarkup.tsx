@@ -246,6 +246,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
             <button type="button" className="btn btn-soft button-xsm" id="t-random" data-mir><i className="ph ph-shuffle"></i>Tirage libre</button>
             <button type="button" className="btn btn-soft button-xsm" id="t-undo" data-mir disabled><i className="ph ph-arrow-counter-clockwise"></i>Annuler retouches</button>
             <button type="button" className="btn btn-soft button-xsm" id="t-svg" data-admin><i className="ph ph-download-simple"></i>Plan SVG</button>
+            <button type="button" className="btn btn-soft button-xsm" id="t-fiche" data-admin><i className="ph ph-file-pdf"></i>Fiche technique</button>
           </div>
         </div>
 

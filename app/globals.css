@@ -602,3 +602,5 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 }
 /* Le séparateur prend toute la hauteur du titre */
 @media (min-width:901px){.composer-head{align-items:stretch}.composer-head p{display:flex;align-items:center}.composer-head p::before{top:0;bottom:0}}
+/* Titre « Composer » à sa largeur naturelle, le texte occupe le reste */
+@media (min-width:901px){.composer-head{grid-template-columns:max-content minmax(0,640px);column-gap:var(--s600)}}

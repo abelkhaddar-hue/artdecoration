@@ -55,7 +55,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
         <div className="field"><label className="caption-5" htmlFor="qs-H">{t.qsH}</label><div className="input"><input id="qs-H" type="number" inputMode="numeric" min="20" max="2000" step="1" /><span className="u">{t.cm}</span></div></div>
       </div>
       <p className="caption-5 qs-err" id="qs-err" role="alert" hidden></p>
-      <div className="qs-preview" id="qs-preview" aria-hidden="true"></div>
+      <div className="qs-preview" id="qs-preview"><div id="qs-wall-svg" aria-hidden="true"></div><button type="button" className="qs-zoom" id="qs-zoom" aria-label={t.zoom} title={t.zoom}><i className="ph ph-arrows-out" aria-hidden="true"></i></button></div>
       <p className="caption-5 muted qs-sum" id="qs-sum"></p>
       {/* Options facultatives, repliées par défaut : couleur, miroir, forme, motif */}
       <details className="qs-more" id="qs-more">
@@ -302,6 +302,18 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     </div>
   </div>
 </footer>
+
+{/* Mur agrandi */}
+<dialog id="wall-zoom" aria-labelledby="wz-title">
+  <div className="modal wz-modal">
+    <div className="modal-head">
+      <h2 className="heading-6" id="wz-title">{t.zoomTitle}</h2>
+      <button className="close" data-close aria-label={t.close}><i className="ph ph-x"></i></button>
+    </div>
+    <p className="caption-5 muted" id="wz-sum"></p>
+    <div className="wz-body" id="wz-body"></div>
+  </div>
+</dialog>
 
 {/* Quote dialog */}
 <dialog id="quote" aria-labelledby="q-title">

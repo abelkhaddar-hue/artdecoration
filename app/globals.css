@@ -666,3 +666,15 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
   .hero .quick .qs-more{padding-top:var(--s50)}
   .hero .quick .qs-more summary{padding-block:var(--s50)}
 }
+/* Aperçu : bouton pour agrandir le mur */
+.qs-preview{position:relative}
+.qs-preview.is-empty{display:none}
+#qs-wall-svg{display:contents}
+.qs-zoom{position:absolute;top:6px;right:6px;z-index:1;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85);color:var(--text);display:grid;place-items:center;font-size:16px;cursor:pointer;box-shadow:0 1px 3px rgba(21,19,17,.12);transition:transform .3s var(--ease),background-color .3s var(--ease)}
+.qs-zoom:hover{background:#fff;transform:scale(1.08)}
+.qs-zoom:active{transform:scale(.96)}
+.qs-zoom:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.wz-modal{width:min(720px,calc(100vw - 32px));display:flex;flex-direction:column;gap:var(--s100)}
+.wz-body{height:min(70vh,640px);border-radius:12px;background:var(--sunk);padding:var(--s200);display:flex;align-items:center;justify-content:center;direction:ltr}
+.wz-body svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.qs-zoom{transition:none}}

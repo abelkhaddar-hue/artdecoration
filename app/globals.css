@@ -660,3 +660,9 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 .qs-more summary:hover{background:rgba(194,164,110,.16)}
 .qs-more[open] summary{background:transparent}
 .qs-more[open] summary:hover{background:rgba(194,164,110,.16)}
+/* Ordinateur : barre du simulateur plus compacte en hauteur */
+@media (min-width:901px){
+  .hero-grid .quick{padding:var(--s200) var(--s300) var(--s75)}
+  .hero .quick .qs-more{padding-top:var(--s50)}
+  .hero .quick .qs-more summary{padding-block:var(--s50)}
+}

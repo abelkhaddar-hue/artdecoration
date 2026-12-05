@@ -645,7 +645,6 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 .qs-motifs{scroll-snap-type:x proximity}
 .qs-motif{scroll-snap-align:start}
 @media (min-width:901px){.qs-opts .qs-opt:last-child{grid-column:1/-1}}
-/* Formes : une seule ligne qui défile à l'horizontale, sur toute la largeur */
-.qs-shapes{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity}
-.qs-shape{width:72px;scroll-snap-align:start}
-@media (min-width:901px){.qs-opts .qs-opt:nth-child(3){grid-column:1/-1}}
+/* Formes : toutes visibles, sur plusieurs lignes */
+.qs-shapes{flex-wrap:wrap;overflow:visible}
+.qs-shape{width:72px}

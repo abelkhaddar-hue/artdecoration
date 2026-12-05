@@ -694,3 +694,7 @@ body.atelier-sim #configurateur .reveal{opacity:1;transform:none}
 div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s75);margin-top:var(--s200)}
 #stats .stat{padding:var(--s75) var(--s100);display:flex;flex-direction:column;gap:2px}
 #stats .stat b{font-size:18px;line-height:24px}
+/* Simulateur atelier : la barre d'outils reste en haut quand la colonne du rendu défile */
+@media (min-width:1025px){
+  body.admin .stage-top{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:var(--s50) var(--s100);margin-bottom:calc(-1 * var(--s100))}
+}

@@ -57,6 +57,16 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <p className="caption-5 qs-err" id="qs-err" role="alert" hidden></p>
       <div className="qs-preview" id="qs-preview" aria-hidden="true"></div>
       <p className="caption-5 muted qs-sum" id="qs-sum"></p>
+      {/* Options facultatives, repliées par défaut : couleur, miroir, forme, motif */}
+      <details className="qs-more" id="qs-more">
+        <summary className="caption-4"><i className="ph ph-sliders-horizontal" aria-hidden="true"></i>{t.moreOpts}<i className="ph ph-caret-down qs-caret" aria-hidden="true"></i></summary>
+        <div className="qs-opts">
+          <div className="qs-opt"><span className="caption-4">{t.optWall} <span className="muted" id="qs-lbl-wall"></span></span><div className="swatches" id="qs-wall" role="group" aria-label={t.optWall}></div></div>
+          <div className="qs-opt"><span className="caption-4">{t.optMirror} <span className="muted" id="qs-lbl-mirror"></span></span><div className="swatches" id="qs-mirror" role="group" aria-label={t.optMirror}></div></div>
+          <div className="qs-opt"><span className="caption-4">{t.optShape}</span><div className="qs-shapes" id="qs-shapes" role="group" aria-label={t.optShape}></div></div>
+          <div className="qs-opt"><span className="caption-4">{t.optMotif} <span className="muted mono" id="qs-lbl-motif"></span></span><div className="qs-motifs" id="qs-motifs" role="group" aria-label={t.optMotif}></div></div>
+        </div>
+      </details>
       <button type="button" className="btn btn-wa btn-lg button-md qs-cta" id="qs-order"><i className="ph ph-whatsapp-logo"></i>{t.qsOrder}</button>
     </div>
   </div>

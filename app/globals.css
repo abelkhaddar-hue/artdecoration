@@ -606,3 +606,33 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 @media (min-width:901px){.composer-head{grid-template-columns:max-content minmax(0,640px);column-gap:var(--s600)}}
 /* Logo ARTDECO en gras */
 .brand{font-weight:700}
+/* Simulateur : options facultatives repliées */
+.qs-more{border-top:1px solid rgba(194,164,110,.3);padding-top:var(--s100)}
+.qs-more summary{list-style:none;display:flex;align-items:center;gap:var(--s75);cursor:pointer;color:var(--muted);padding:var(--s50) 0;border-radius:8px;transition:color .3s var(--ease)}
+.qs-more summary::-webkit-details-marker{display:none}
+.qs-more summary:hover{color:var(--text)}
+.qs-more summary:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.qs-caret{margin-inline-start:auto;transition:transform .5s var(--ease)}
+.qs-more[open] .qs-caret{transform:rotate(180deg)}
+.qs-opts{display:grid;grid-template-columns:1fr;gap:var(--s200);padding-top:var(--s100)}
+.qs-opt{display:flex;flex-direction:column;gap:var(--s75);min-width:0}
+.qs-opt .swatches{margin-top:0}
+.quick .qs-opt .sw{width:28px;height:28px}
+.qs-shapes,.qs-motifs{display:flex;gap:var(--s75);overflow-x:auto;padding-bottom:var(--s50);scrollbar-width:thin}
+.qs-shape,.qs-motif{flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--s25);border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);border-radius:10px;padding:var(--s50);cursor:pointer;transition:border-color .3s var(--ease),transform .5s var(--ease)}
+.qs-shape:hover,.qs-motif:hover{transform:translateY(-1px)}
+.qs-shape[aria-pressed="true"],.qs-motif[aria-pressed="true"]{border-color:var(--text)}
+.qs-shape:focus-visible,.qs-motif:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.qs-shape{width:76px}
+.qs-shape svg{width:24px;height:40px}
+.qs-shape span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:68px}
+.qs-motif{width:64px}
+.qs-motif svg{width:52px;height:52px;display:block}
+@media (min-width:901px){
+  .hero-grid .quick{grid-template-areas:"dims preview cta" "err sum cta" "more more more"}
+  .hero .quick .qs-more{grid-area:more}
+  .qs-opts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s400)}
+}
+@media (prefers-reduced-motion:reduce){.qs-caret,.qs-shape,.qs-motif{transition:none}}
+/* Les options ne doivent jamais élargir la barre du simulateur */
+.hero .quick .qs-more{contain:inline-size;min-width:0;width:100%}

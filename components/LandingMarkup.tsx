@@ -234,7 +234,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 
       <div className="stage">
         <div className="stage-top">
-          <div><span className="code" id="code">P2-01</span> <span className="caption-5 muted mono" id="notation"></span></div>
+          <div hidden><span className="code" id="code">P2-01</span> <span className="caption-5 muted mono" id="notation"></span></div>
           <div className="tools">
             <div className="view-tabs" role="group" aria-label="Type d'aperçu" id="view-tabs" hidden>
               <button type="button" className="button-xsm" data-v="3d" aria-pressed="true"><i className="ph ph-cube"></i>Rendu 3D</button>

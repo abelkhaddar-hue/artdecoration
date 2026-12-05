@@ -2,7 +2,7 @@
 /* Estimation du devis d'une demande, modifiable ligne par ligne, puis devis PDF téléchargeable */
 import { useState } from 'react';
 import s from './atelier.module.css';
-import { type Estimation, type Ligne, type Tarifs, type Config, estimer, totaux, mad, FINITIONS } from './devis-calcul';
+import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, mad, FINITIONS, coutsUnitaires, coutRevient } from './devis-calcul';
 import { telechargerDevis } from './devis-pdf';
 
 type Demande = { id: number; nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null; estimation?: Estimation | null };
@@ -78,6 +78,20 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
           {e.acomptePct > 0 && <><dt>Acompte {e.acomptePct} %</dt><dd>{mad(T.acompte)}</dd></>}
         </dl>
       </div>
+      {(() => {
+        // Coût de revient et marge : visibles seulement dans l'atelier, jamais sur le devis PDF
+        const c = coutRevient(d.config || {}, tarifs);
+        if (!c.total) return null;
+        const marge = T.htNet - c.total, pct = T.htNet ? Math.round((marge / T.htNet) * 100) : 0;
+        return (
+          <div className={s.marge} aria-label="Coût de revient et marge">
+            <div><span className={`${s.c5} ${s.muted}`}>Coût fournisseur</span><b>{mad(c.total)}</b>
+              <span className={`${s.c5} ${s.muted}`}>{c.nt} teinte × {mad(c.u.teinte)}{c.nm ? ` + ${c.nm} miroir × ${mad(c.u.miroir)}` : ''}</span></div>
+            <div><span className={`${s.c5} ${s.muted}`}>Marge brute (HT)</span><b className={marge < 0 ? s.neg : undefined}>{mad(marge)}</b>
+              <span className={`${s.c5} ${s.muted}`}>{pct} % du total HT{T.remise > 0 ? ', après remise' : ''} · frais de pose et livraison non déduits</span></div>
+          </div>
+        );
+      })()}
 
       <div className={`${s.row} ${s.actions}`}>
         <button className={`${s.btn} ${s.dark}`} onClick={pdf} disabled={!!busy}><i className="ph ph-file-pdf"></i>{busy === 'pdf' ? 'Création du PDF…' : 'Télécharger le devis PDF'}</button>
@@ -111,6 +125,33 @@ export function TarifsPanel({ tarifs, onSave, onClose }: { tarifs: Tarifs; onSav
         {F({ label: 'Découpe (pièce coupée)', value: t.decoupe, unit: 'MAD / pièce', onChange: v => setT({ ...t, decoupe: n(v) }) })}
         {F({ label: 'Réserve casse', value: t.cassePct, unit: '%', onChange: v => setT({ ...t, cassePct: n(v) }) })}
       </div>
+
+      <h3 className="title-4">Prix fournisseur (coût de revient, jamais affiché sur le devis)</h3>
+      {(() => {
+        const f = t.fournisseur, u = coutsUnitaires(f);
+        const setF = (k: keyof Fournisseur) => (v: string) => setT({ ...t, fournisseur: { ...f, [k]: n(v) } });
+        return (<>
+          <div className={s.grid}>
+            {F({ label: 'Panneau HDF brut (366 × 200 cm)', value: f.panneauPrix, unit: 'MAD', onChange: setF('panneauPrix') })}
+            {F({ label: 'Transport du panneau', value: f.panneauTransport, unit: 'MAD', onChange: setF('panneauTransport') })}
+            {F({ label: 'Pièces tirées d\'un panneau', value: f.panneauPieces, unit: 'pièces', onChange: setF('panneauPieces') })}
+            {F({ label: 'Découpe CNC (prix du lot)', value: f.cncLot, unit: 'MAD', onChange: setF('cncLot') })}
+            {F({ label: 'Pièces par lot CNC', value: f.cncPieces, unit: 'pièces', onChange: setF('cncPieces') })}
+            {F({ label: 'Traitement HDF teinte (prix du lot)', value: f.traitementLot, unit: 'MAD', onChange: setF('traitementLot') })}
+            {F({ label: 'Pièces par lot de traitement', value: f.traitementPieces, unit: 'pièces', onChange: setF('traitementPieces') })}
+            {F({ label: 'Miroir (prix du lot)', value: f.miroirLot, unit: 'MAD', onChange: setF('miroirLot') })}
+            {F({ label: 'Pièces miroir par lot', value: f.miroirPieces, unit: 'pièces', onChange: setF('miroirPieces') })}
+          </div>
+          <div className={s.marge}>
+            <div><span className={`${s.c5} ${s.muted}`}>Coût d&apos;une pièce teinte</span><b>{mad(u.teinte)}</b>
+              <span className={`${s.c5} ${s.muted}`}>HDF {mad(u.panneau)} + CNC {mad(u.cnc)} + traitement {mad(u.traitement)}</span>
+              {t.teinte > 0 && <span className={`${s.c5} ${s.muted}`}>Vendue {mad(t.teinte)} · marge {mad(t.teinte - u.teinte)}</span>}</div>
+            <div><span className={`${s.c5} ${s.muted}`}>Coût d&apos;une pièce miroir</span><b>{mad(u.miroir)}</b>
+              <span className={`${s.c5} ${s.muted}`}>{mad(f.miroirLot)} ÷ {f.miroirPieces} pièces</span>
+              {t.miroir.bronze > 0 && <span className={`${s.c5} ${s.muted}`}>Vendue {mad(t.miroir.bronze)} (bronze) · marge {mad(t.miroir.bronze - u.miroir)}</span>}</div>
+          </div>
+        </>);
+      })()}
 
       <h3 className="title-4">Pose et livraison</h3>
       <div className={s.grid}>

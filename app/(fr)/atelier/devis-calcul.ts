@@ -17,13 +17,39 @@ export type Tarifs = {
   validiteJours: number;
   delai: string;
   conditions: string;
+  fournisseur: Fournisseur;                                         // prix d'achat, pour le coût de revient (jamais sur le devis)
 };
+
+/** Prix fournisseur (HT, MAD) : servent à calculer le coût de revient et la marge de chaque devis. */
+export type Fournisseur = {
+  panneauPrix: number; panneauTransport: number; panneauPieces: number;   // panneau HDF brut 366 × 200 cm
+  cncLot: number; cncPieces: number;                                       // découpe CNC d'un lot
+  traitementLot: number; traitementPieces: number;                         // traitement HDF teinte d'un lot
+  miroirLot: number; miroirPieces: number;                                 // achat miroir d'un lot
+};
+
+export const FOURNISSEUR_DEFAUT: Fournisseur = {
+  panneauPrix: 400, panneauTransport: 50, panneauPieces: 56,
+  cncLot: 500, cncPieces: 56,
+  traitementLot: 1700, traitementPieces: 56,
+  miroirLot: 2500, miroirPieces: 51,
+};
+
+const par = (prix: number, n: number) => (n > 0 ? prix / n : 0);
+/** Coût d'achat d'une pièce teinte et d'une pièce miroir. */
+export function coutsUnitaires(f: Fournisseur) {
+  const panneau = par(f.panneauPrix + f.panneauTransport, f.panneauPieces);
+  const cnc = par(f.cncLot, f.cncPieces);
+  const traitement = par(f.traitementLot, f.traitementPieces);
+  return { panneau, cnc, traitement, teinte: panneau + cnc + traitement, miroir: par(f.miroirLot, f.miroirPieces) };
+}
 
 export const TARIFS_VIDES: Tarifs = {
   societe: { nom: 'ArtDeco', adresse: '', ville: '', tel: '+212 6 70 46 65 38', email: '', ice: '', rc: '', if: '' },
   teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, decoupe: 0, pose: 0,
   livraisonDefaut: 0, livraisonVilles: '', cassePct: 0, remiseSeuilM2: 0, remisePct: 0, minimum: 0,
   tvaPct: 20, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',
+  fournisseur: FOURNISSEUR_DEFAUT,
 };
 
 export function avecDefauts(t: Partial<Tarifs> | null | undefined): Tarifs {
@@ -31,6 +57,7 @@ export function avecDefauts(t: Partial<Tarifs> | null | undefined): Tarifs {
     ...TARIFS_VIDES, ...(t || {}),
     societe: { ...TARIFS_VIDES.societe, ...(t?.societe || {}) },
     miroir: { ...TARIFS_VIDES.miroir, ...(t?.miroir || {}) },
+    fournisseur: { ...FOURNISSEUR_DEFAUT, ...(t?.fournisseur || {}) },
   };
 }
 
@@ -106,4 +133,13 @@ export function totaux(e: Estimation) {
 /** Montant lisible, ex. « 12 450,00 MAD » (espaces simples, compatibles avec le PDF). */
 export function mad(n: number) {
   return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[  ]/g, ' ') + ' MAD';
+}
+
+/** Coût de revient fournisseur d'une demande : pièces à fabriquer × coût d'achat unitaire. */
+export function coutRevient(cfg: Config, t: Tarifs) {
+  const u = coutsUnitaires(t.fournisseur);
+  const incomplet = cfg.miroirs === undefined;
+  const nm = incomplet ? 0 : cfg.miroirs || 0;
+  const nt = incomplet ? cfg.pieces || 0 : cfg.teintes || 0;
+  return { nm, nt, u, total: r2(nm * u.miroir + nt * u.teinte) };
 }

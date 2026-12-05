@@ -600,3 +600,5 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
   .composer-head p::before{top:0;bottom:auto;inset-inline-start:50%;width:48px;height:2px;transform:translateX(-50%)}
   html[dir="rtl"] .composer-head p::before{transform:translateX(50%)}
 }
+/* Le séparateur prend toute la hauteur du titre */
+@media (min-width:901px){.composer-head{align-items:stretch}.composer-head p{display:flex;align-items:center}.composer-head p::before{top:0;bottom:0}}

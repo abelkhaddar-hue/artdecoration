@@ -129,7 +129,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 {/* TAGLINE */}
 
 {/* CONFIGURATEUR */}
-{/* Configurateur avancé : réservé à l'espace admin (/fr?admin) */}
+{/* Configurateur avancé : affiché seulement dans l'atelier (/atelier/simulateur, connexion 2FA) */}
 <section className="config" id="configurateur" aria-labelledby="cfg-title" data-admin>
   <div className="wrap">
     <div className="config-head reveal">
@@ -142,8 +142,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 
     <div className="admin-bar" role="status">
       <span className="body-5"><i className="ph ph-lock-key" aria-hidden="true"></i> Espace admin · tous les réglages atelier sont visibles. Le client ne les voit pas.</span>
-      <span style={{display:'inline-flex',gap:'var(--s300)',flexWrap:'wrap'}}><a className="caption-4" href="/atelier"><i className="ph ph-tray" aria-hidden="true"></i>Demandes de devis</a>
-      <a className="caption-4" href="#" id="admin-exit"><i className="ph ph-sign-out" aria-hidden="true"></i>Quitter l'espace admin</a></span>
     </div>
     <div className="config-grid">
       <form className="panel" id="cfg" noValidate>

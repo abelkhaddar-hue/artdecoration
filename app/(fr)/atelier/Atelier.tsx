@@ -36,6 +36,8 @@ export default function Atelier() {
   const [showTarifs, setShowTarifs] = useState(false);
   const [estimId, setEstimId] = useState<number | null>(null);
   const [rubrique, setRubrique] = useState<'demandes' | 'stats'>('demandes');
+  // Ouverture directe des statistiques depuis le simulateur (/atelier?r=stats)
+  useEffect(() => { if (new URLSearchParams(location.search).get('r') === 'stats') setRubrique('stats'); }, []);
 
   const say = (t: string) => { setToast(t); setTimeout(() => setToast(''), 2400); };
 
@@ -96,7 +98,7 @@ export default function Atelier() {
   return (
     <div className={s.page}>
       <div className={s.wrap}>
-        <Link className={s.back} href="/fr?admin"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;espace admin</Link>
+        <Link className={s.back} href="/"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour au site</Link>
 
         {view === 'login' && <LoginForm onDone={load} />}
         {view === 'mfa' && <MfaForm step={mfaStep} onDone={load} onCancel={logout} />}
@@ -131,6 +133,7 @@ export default function Atelier() {
             <div className={`${s.tabs} ${s.rubriques}`} role="tablist" aria-label="Rubriques">
               <button className={s.tab} role="tab" aria-selected={rubrique === 'demandes'} aria-pressed={rubrique === 'demandes'} onClick={() => setRubrique('demandes')}><i className="ph ph-tray"></i> Demandes</button>
               <button className={s.tab} role="tab" aria-selected={rubrique === 'stats'} aria-pressed={rubrique === 'stats'} onClick={() => setRubrique('stats')}><i className="ph ph-chart-bar"></i> Statistiques</button>
+              <Link className={s.tab} href="/atelier/simulateur" style={{ textDecoration: 'none' }}><i className="ph ph-sliders-horizontal"></i> Simulateur</Link>
             </div>
             {rubrique === 'stats' && view === 'list' && <Statistiques rows={rows} />}
             {rubrique === 'demandes' && <>

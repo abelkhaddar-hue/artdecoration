@@ -682,3 +682,7 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 .wz-modal{width:min(960px,calc(100vw - 32px))}
 .wz-body{height:auto;max-height:70vh;padding:0;overflow:hidden;margin-inline:auto;background:#F3F0E7}
 .wz-body svg{display:block}
+/* Simulateur atelier : seule la section du configurateur est affichée */
+body.atelier-sim .skip,body.atelier-sim header.nav,body.atelier-sim nav.menu,body.atelier-sim footer,body.atelier-sim main > section:not(#configurateur){display:none!important}
+body.atelier-sim #configurateur{padding-top:var(--s400)}
+body.atelier-sim #configurateur .reveal{opacity:1;transform:none}

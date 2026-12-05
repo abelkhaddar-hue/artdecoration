@@ -134,3 +134,8 @@
 .actions{margin-top:var(--s100)}
 .item .btn,.item .select{padding-block:var(--s50)}
 @media (max-width:600px){.item{grid-template-columns:64px minmax(0,1fr);gap:var(--s100);padding:var(--s200)}.thumb{max-width:64px}}
+/* Barre du simulateur atelier (page /atelier/simulateur) */
+.simBar{background:var(--bg);border-bottom:1px solid var(--border)}
+.simBarIn{max-width:1200px;margin:0 auto;padding:var(--s200);display:flex;align-items:center;justify-content:space-between;gap:var(--s200);flex-wrap:wrap}
+.simBarIn .rubriques{margin-bottom:0}
+.simBarIn a.tab{text-decoration:none}

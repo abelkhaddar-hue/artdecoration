@@ -649,3 +649,7 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 .qs-shapes{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity}
 .qs-shape{width:72px;scroll-snap-align:start}
 @media (min-width:901px){.qs-opts .qs-opt:nth-child(3){grid-column:1/-1}}
+/* Couleurs du mur et miroirs : une seule ligne (défile si l'écran est trop étroit) */
+.quick .qs-opt .swatches{flex-wrap:nowrap;gap:var(--s75);overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+.quick .qs-opt .swatches::-webkit-scrollbar{display:none}
+.quick .qs-opt .sw{flex:none}

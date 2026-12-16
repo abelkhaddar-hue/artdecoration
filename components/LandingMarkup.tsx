@@ -39,7 +39,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <img src="/hero.webp" alt={t.heroAlt} width="1447" height="1087" fetchPriority="high" />
       {/* Vidéo d'ambiance en boucle, muette ; la photo reste affichée pendant le chargement et si le visiteur réduit les animations */}
       <video className="hero-video" poster="/hero.webp" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-        <source src="/hero-720.mp4" type="video/mp4" media="(max-width: 900px)" />
         <source src="/hero.mp4" type="video/mp4" />
       </video>
     </div>

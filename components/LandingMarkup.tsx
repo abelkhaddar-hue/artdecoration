@@ -129,18 +129,8 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <section className="box-push" id="box" aria-labelledby="box-title">
   <div className="wrap">
     <div className="box-card reveal">
-      <div className="box-visual" role="img" aria-label={t.boxAlt}>
-        <svg viewBox="0 0 320 240" aria-hidden="true">
-          <defs>
-            <linearGradient id="box-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E9DFD0" /><stop offset="1" stopColor="#D9CBB6" /></linearGradient>
-            <filter id="box-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#5A4426" floodOpacity=".22" /></filter>
-          </defs>
-          <rect x="36" y="44" width="248" height="168" rx="18" fill="#C9B79C" />
-          <rect x="46" y="54" width="228" height="148" rx="12" fill="url(#box-in)" />
-          {[['#F3F0E7',72],['#EFE6D6',112],['#D3D9C2',152],['#EBD7D0',192],['#D3DCDC',232]].map(([c,x]) => (
-            <rect key={x as number} x={(x as number)-14} y="66" width="28" height="124" rx="14" fill={c as string} stroke="rgba(21,19,17,.08)" filter="url(#box-sh)" />
-          ))}
-        </svg>
+      <div className="box-visual">
+        <img src="/inspirations/insp-22.jpg" alt={t.boxAlt} width="330" height="440" loading="lazy" decoding="async" />
         <span className="box-badge caption-3">{t.boxPrice}</span>
       </div>
       <div className="box-text">

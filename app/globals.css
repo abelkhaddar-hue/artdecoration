@@ -698,3 +698,21 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
 @media (min-width:1025px){
   body.admin .stage-top{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:var(--s50) var(--s100);margin-bottom:calc(-1 * var(--s100))}
 }
+/* Push produit : box 5 pièces teintées */
+.box-push{padding:0 0 var(--s900)}
+.box-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s600);align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:32px;padding:var(--s600)}
+.box-visual{position:relative;background:#F3ECE0;border-radius:24px;aspect-ratio:4/3;display:grid;place-items:center;padding:var(--s300)}
+.box-visual svg{width:100%;height:auto;max-width:420px}
+.box-badge{position:absolute;top:var(--s200);inset-inline-end:var(--s200);background:var(--text);color:var(--bg);padding:var(--s50) var(--s100);border-radius:9999px}
+.box-text{display:flex;flex-direction:column;gap:var(--s200);align-items:flex-start}
+.box-text .heading-3{text-wrap:balance}
+.box-price{font-size:36px;line-height:40px;font-weight:600;color:#9C7742}
+.box-price .num{unicode-bidi:isolate}
+.box-points{list-style:none;display:flex;flex-direction:column;gap:var(--s75)}
+.box-points li{display:flex;align-items:center;gap:var(--s75)}
+.box-points i{color:#9C7742;font-size:20px}
+.box-cta{margin-top:var(--s100)}
+@media (max-width:900px){
+  .box-card{grid-template-columns:1fr;gap:var(--s300);padding:var(--s300);border-radius:24px}
+  .box-cta{width:100%}
+}

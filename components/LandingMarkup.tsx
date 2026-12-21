@@ -10,12 +10,12 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 
 <header className="nav" aria-label={t.navAria}>
   <div className="social">
-    {/* TODO : remplacer par les vrais comptes Pieces of Art */}
+    {/* TODO : remplacer par les vrais comptes BeART */}
     <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>
     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
   </div>
-  <a className="brand" href="#top" aria-label={t.homeAria}>PIECES OF ART</a>
+  <a className="brand" href="#top" aria-label={t.homeAria}>BeART</a>
   <a className="lang-link caption-3" href={t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
   <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>
 </header>
@@ -313,7 +313,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <footer>
   <div className="wrap">
     <div className="foot">
-      <span className="logo">Pieces of Art</span>
+      <span className="logo">BeART</span>
       <div className="soc">
         <a className="icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
         <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>

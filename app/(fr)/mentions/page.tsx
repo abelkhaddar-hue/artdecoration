@@ -3,15 +3,15 @@ import Link from 'next/link';
 import s from './mentions.module.css';
 
 export const metadata: Metadata = {
-  title: 'Mentions légales et confidentialité · Pieces of Art',
-  description: 'Éditeur, hébergement, propriété intellectuelle et protection des données personnelles du site Pieces of Art.',
+  title: 'Mentions légales et confidentialité · BeART',
+  description: 'Éditeur, hébergement, propriété intellectuelle et protection des données personnelles du site BeART.',
   robots: { index: true, follow: true },
   alternates: { canonical: '/mentions' },
 };
 
 const UPDATED = '4 décembre 2026';
 
-/* Information à fournir par Pieces of Art : affichée en surbrillance tant qu'elle n'est pas remplie */
+/* Information à fournir par BeART : affichée en surbrillance tant qu'elle n'est pas remplie */
 function Todo({ children }: { children: string }) {
   return <span className={s.todo} title="Information à compléter">{children}</span>;
 }
@@ -48,7 +48,7 @@ export default function Mentions() {
           <h1 className="heading-3">Mentions légales et confidentialité</h1>
           <p className="body-6 muted" style={{ marginTop: 'var(--s100)' }}>Dernière mise à jour : {UPDATED}</p>
           <p className="body-3 muted" style={{ marginTop: 'var(--s300)' }}>
-            Cette page présente qui édite le site Pieces of Art, où il est hébergé et comment nous traitons les informations que vous nous confiez lorsque vous demandez un devis.
+            Cette page présente qui édite le site BeART, où il est hébergé et comment nous traitons les informations que vous nous confiez lorsque vous demandez un devis.
           </p>
 
           <section id="editeur">
@@ -80,13 +80,13 @@ export default function Mentions() {
 
           <section id="simulateur">
             <h2 className="heading-6">4. Simulateur et devis</h2>
-            <p>Le simulateur calcule une composition à partir des dimensions que vous saisissez. Le nombre de pièces, l&apos;aperçu et les teintes affichées sont <strong>indicatifs</strong>. Seul le devis établi par l&apos;atelier, après vérification des mesures et choix des couleurs avec vous, engage Pieces of Art.</p>
+            <p>Le simulateur calcule une composition à partir des dimensions que vous saisissez. Le nombre de pièces, l&apos;aperçu et les teintes affichées sont <strong>indicatifs</strong>. Seul le devis établi par l&apos;atelier, après vérification des mesures et choix des couleurs avec vous, engage BeART.</p>
             <p>Les références de couleurs NCS sont données à titre indicatif et doivent être confirmées sur nuancier physique.</p>
           </section>
 
           <section id="confidentialite">
             <h2 className="heading-6">5. Données personnelles</h2>
-            <p>Pieces of Art traite vos données dans le respect de la <strong>loi marocaine n° 09-08</strong> relative à la protection des personnes physiques à l&apos;égard du traitement des données à caractère personnel.</p>
+            <p>BeART traite vos données dans le respect de la <strong>loi marocaine n° 09-08</strong> relative à la protection des personnes physiques à l&apos;égard du traitement des données à caractère personnel.</p>
 
             <h3 className="title-3">Responsable du traitement</h3>
             <p><Todo>{'{{raison_sociale}}'}</Todo>, <Todo>{'{{adresse}}'}</Todo>. Traitement déclaré auprès de la CNDP sous le numéro <Todo>{'{{numero_declaration_cndp}}'}</Todo>.</p>
@@ -105,7 +105,7 @@ export default function Mentions() {
             <p>Pour établir votre devis, vous recontacter à ce sujet et préparer la fabrication si vous commandez. Vos données ne sont ni vendues, ni louées, ni utilisées pour de la publicité.</p>
 
             <h3 className="title-3">Qui y a accès</h3>
-            <p>Seule l&apos;équipe de l&apos;atelier Pieces of Art, depuis un espace protégé par mot de passe et double vérification. Nos prestataires techniques (Vercel pour l&apos;hébergement, Supabase pour la base de données, Cloudflare pour la protection anti robots) n&apos;agissent que pour notre compte.</p>
+            <p>Seule l&apos;équipe de l&apos;atelier BeART, depuis un espace protégé par mot de passe et double vérification. Nos prestataires techniques (Vercel pour l&apos;hébergement, Supabase pour la base de données, Cloudflare pour la protection anti robots) n&apos;agissent que pour notre compte.</p>
             <p>Lorsque vous cliquez sur « Commander sur WhatsApp », le message est envoyé par l&apos;application WhatsApp (Meta), selon ses propres conditions.</p>
 
             <h3 className="title-3">Transferts hors du Maroc</h3>
@@ -124,7 +124,7 @@ export default function Mentions() {
             <p>Le site n&apos;utilise <strong>aucun cookie publicitaire ni de mesure d&apos;audience</strong>.</p>
             <ul>
               <li><strong>Protection anti robots</strong> : le formulaire de devis utilise Cloudflare Turnstile pour vérifier qu&apos;il est rempli par une personne.</li>
-              <li><strong>Espace atelier</strong> : un cookie technique garde la session de l&apos;équipe Pieces of Art connectée. Il ne concerne pas les visiteurs.</li>
+              <li><strong>Espace atelier</strong> : un cookie technique garde la session de l&apos;équipe BeART connectée. Il ne concerne pas les visiteurs.</li>
             </ul>
           </section>
 

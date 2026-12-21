@@ -6,7 +6,7 @@ import ArtDecoEngine from '@/components/ArtDecoEngine';
 import { rest } from '@/lib/supabase';
 import s from '../atelier.module.css';
 
-export const metadata: Metadata = { title: 'Simulateur atelier · Pieces of Art', robots: { index: false } };
+export const metadata: Metadata = { title: 'Simulateur atelier · BeART', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
 /* Simulateur complet de l'atelier : réservé à l'administrateur connecté avec la double vérification (2FA). */

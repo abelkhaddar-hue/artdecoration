@@ -783,3 +783,11 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 .foot .logo{display:inline-flex;align-items:center;gap:var(--s100);font-weight:700}
 .foot .logo .brand-mark{height:38px}
 html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
+/* Logo BeART (monogramme B) : « Be » fin, « ART » gras */
+.brand-word{font-weight:400;letter-spacing:-.01em}
+.brand-word b{font-weight:700}
+.brand .brand-mark{height:24px}
+/* Logo BeART (image) : le fond blanc de l'image disparaît sur les fonds clairs */
+.logo-img{display:block;width:auto;mix-blend-mode:multiply}
+.brand .logo-img{height:26px}
+.foot .logo .logo-img{height:44px}

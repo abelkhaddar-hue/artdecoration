@@ -15,7 +15,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
     <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
   </div>
-  <a className="brand" href="#top" aria-label={t.homeAria}><svg className="brand-mark" viewBox="0 0 411 519" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="83" width="66" height="352" rx="33" /><rect x="86" y="0" width="66" height="249" rx="33" /><rect x="86" y="270" width="66" height="249" rx="33" /><rect x="173" y="83" width="66" height="352" rx="33" /><rect x="259" y="0" width="66" height="249" rx="33" /><rect x="259" y="270" width="66" height="249" rx="33" /><rect x="345" y="83" width="66" height="352" rx="33" /></g></svg><span>BeART</span></a>
+  <a className="brand" href="#top" aria-label={t.homeAria}><img className="logo-img" src="/logo-beart.png" alt="BeART" width="680" height="225" /></a>
   <a className="lang-link caption-3" href={t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
   <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>
 </header>
@@ -313,7 +313,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <footer>
   <div className="wrap">
     <div className="foot">
-      <span className="logo"><svg className="brand-mark" viewBox="0 0 411 519" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="0" y="83" width="66" height="352" rx="33" /><rect x="86" y="0" width="66" height="249" rx="33" /><rect x="86" y="270" width="66" height="249" rx="33" /><rect x="173" y="83" width="66" height="352" rx="33" /><rect x="259" y="0" width="66" height="249" rx="33" /><rect x="259" y="270" width="66" height="249" rx="33" /><rect x="345" y="83" width="66" height="352" rx="33" /></g></svg><span>BeART</span></span>
+      <span className="logo"><img className="logo-img" src="/logo-beart.png" alt="BeART" width="680" height="225" /></span>
       <div className="soc">
         <a className="icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
         <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>

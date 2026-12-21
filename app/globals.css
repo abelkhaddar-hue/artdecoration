@@ -762,3 +762,8 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 @media (min-width:901px){
   .hero .hero-visual{inset:0 0 calc(var(--s400) + 86px) 0;height:auto}
 }
+/* Ordinateur : l'ombre du simulateur déborde librement sous le hero (la vidéo reste coupée par son propre cadre) */
+@media (min-width:901px){
+  .hero{overflow:visible;z-index:1}
+  .hero .hero-visual{overflow:hidden}
+}

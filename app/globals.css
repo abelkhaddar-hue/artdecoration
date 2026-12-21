@@ -723,6 +723,6 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
 @media (min-width:901px){
   .box-card{padding:var(--s300);gap:var(--s500);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
   .box-visual{aspect-ratio:3/2;border-radius:16px}
-  .box-visual img{object-position:center 60%}
+  .box-visual img{object-position:center center}
   .box-text{gap:var(--s100)}
 }

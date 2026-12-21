@@ -10,7 +10,7 @@ type D = { id: number; created_at: string; ville: string; statut: Statut; config
 const BRONZE = '#B28A52';
 // Statuts : couleurs validées (daltonisme, contraste) et toujours accompagnées d'un libellé
 const STATUTS: [Statut, string, string][] = [['nouveau', 'Nouvelles', '#D19A2E'], ['en cours', 'En cours', '#3D7CC0'], ['traité', 'Traitées', '#2F9A62']];
-const FORMES: Record<string, string> = { pilule: 'Pilule', arche: 'Arche', archeInv: 'Arche inversée', ovale: 'Ovale', rect: 'Rectangle arrondi', module: 'Module', geo: 'Géométrique' };
+const FORMES: Record<string, string> = { pilule: 'Pilule', arche: 'Arche', archeInv: 'Arche inversée', ovale: 'Ovale', rect: 'Rectangle arrondi', module: 'Module', geo: 'Géométrique', hexa: 'Hexagone', losange: 'Losange', poisson: 'Écaille de poisson' };
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
 const lundi = (d: Date) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };

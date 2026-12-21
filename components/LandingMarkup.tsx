@@ -9,12 +9,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <a className="skip" href="#main">{t.skip}</a>
 
 <header className="nav" aria-label={t.navAria}>
-  <div className="social">
-    {/* TODO : remplacer par les vrais comptes BeART */}
-    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>
-    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
-    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
-  </div>
   <a className="brand" href="#top" aria-label={t.homeAria}><img className="logo-mark" src="/logo-mark.svg" alt="" width="448" height="598" /></a>
   <a className="lang-link caption-3" href={t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
   <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>

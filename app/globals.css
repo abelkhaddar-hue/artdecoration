@@ -777,3 +777,9 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 }
 .box-card > .box-visual,.box-card > .box-text{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.box-snow{display:none}}
+/* Logo BeART : pictogramme pilules + nom, sans espacement de lettres */
+.brand{display:inline-flex;align-items:center;gap:var(--s75);letter-spacing:0;font-size:18px;line-height:24px;font-weight:700;color:var(--text)}
+.brand-mark{height:22px;width:auto;flex:none}
+.foot .logo{display:inline-flex;align-items:center;gap:var(--s100);font-weight:700}
+.foot .logo .brand-mark{height:38px}
+html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}

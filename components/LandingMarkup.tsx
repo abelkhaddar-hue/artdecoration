@@ -130,7 +130,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   <div className="wrap">
     <div className="box-card reveal">
       <div className="box-visual">
-        <img src="/inspirations/insp-22.jpg" alt={t.boxAlt} width="330" height="440" loading="lazy" decoding="async" />
+        <img src="/box.jpg" alt={t.boxAlt} width="1200" height="1200" loading="lazy" decoding="async" />
         <span className="box-badge caption-3">{t.boxPrice}</span>
       </div>
       <div className="box-text">

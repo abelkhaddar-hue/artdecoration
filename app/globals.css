@@ -718,4 +718,4 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
 }
 /* Box : photo de réalisation */
 .box-visual{padding:0;overflow:hidden;aspect-ratio:1/1}
-.box-visual img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.box-visual img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}

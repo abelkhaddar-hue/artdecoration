@@ -140,7 +140,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
         <p className="body-3 muted">{t.boxDesc}</p>
         <ul className="box-points body-5">
           <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP1}</li>
-          <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP2}</li>
           <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP3}</li>
         </ul>
         <a className="btn btn-wa button-md box-cta" href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}?text=${encodeURIComponent(t.boxMsg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.boxCta}</a>

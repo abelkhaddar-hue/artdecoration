@@ -45,7 +45,7 @@ export function coutsUnitaires(f: Fournisseur) {
 }
 
 export const TARIFS_VIDES: Tarifs = {
-  societe: { nom: 'ArtDeco', adresse: '', ville: '', tel: '+212 6 70 46 65 38', email: '', ice: '', rc: '', if: '' },
+  societe: { nom: 'Pieces of Art', adresse: '', ville: '', tel: '+212 6 70 46 65 38', email: '', ice: '', rc: '', if: '' },
   teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, decoupe: 0, pose: 0,
   livraisonDefaut: 0, livraisonVilles: '', cassePct: 0, remiseSeuilM2: 0, remisePct: 0, minimum: 0,
   tvaPct: 20, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',

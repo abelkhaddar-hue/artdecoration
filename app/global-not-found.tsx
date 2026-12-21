@@ -3,7 +3,7 @@ import '@phosphor-icons/web/regular';
 import './globals.css';
 import { manrope, geistMono } from '@/lib/fonts';
 
-export const metadata: Metadata = { title: 'Page introuvable · ArtDeco', robots: { index: false } };
+export const metadata: Metadata = { title: 'Page introuvable · Pieces of Art', robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

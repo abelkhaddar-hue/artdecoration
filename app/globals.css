@@ -758,3 +758,7 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 .box-push{padding-bottom:0}
 /* Ordinateur : hero moins haut, la section suivante apparaît plus tôt */
 @media (min-width:901px){.hero{min-height:min(78svh,760px)}}
+/* Ordinateur : la photo/vidéo s'arrête au milieu du simulateur, qui chevauche le bas du hero */
+@media (min-width:901px){
+  .hero .hero-visual{inset:0 0 calc(var(--s400) + 86px) 0;height:auto}
+}

@@ -746,3 +746,6 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 /* Box : prix posé sur la photo */
 .box-pricetag{position:absolute;bottom:var(--s100);inset-inline-end:var(--s100);background:#FBF9F5;color:#9C7742;font-size:24px;line-height:32px;font-weight:700;padding:var(--s50) var(--s200);border-radius:9999px;box-shadow:0 6px 16px rgba(90,68,38,.25)}
 .box-pricetag .num{unicode-bidi:isolate}
+/* Box : ancien prix barré + prix de l'offre */
+.box-pricetag{display:inline-flex;align-items:baseline;gap:var(--s75)}
+.box-old{font-size:16px;line-height:24px;font-weight:500;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}

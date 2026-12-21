@@ -132,7 +132,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <div className="box-visual">
         <img src="/box.jpg" alt={t.boxAlt} width="1200" height="1200" loading="lazy" decoding="async" />
         <span className="box-offer caption-3"><i className="ph ph-seal-percent" aria-hidden="true"></i>{t.boxOffer}</span>
-        <span className="box-pricetag"><span className="num">{t.boxPrice}</span></span>
+        <span className="box-pricetag"><s className="box-old num" aria-label={t.boxOldLbl}>{t.boxOld}</s><span className="num">{t.boxPrice}</span></span>
       </div>
       <div className="box-text">
         <p className="box-tag caption-3"><i className="ph ph-sparkle" aria-hidden="true"></i>{t.boxOffer}</p>

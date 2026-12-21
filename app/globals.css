@@ -732,3 +732,5 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
   .box-visual{aspect-ratio:1/1}
   .box-visual img{object-fit:contain;object-position:center}
 }
+/* Box : image moins haute */
+@media (min-width:901px){.box-card{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}

@@ -133,7 +133,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
         <img src="/box.jpg" alt={t.boxAlt} width="1200" height="1200" loading="lazy" decoding="async" />
       </div>
       <div className="box-text">
-        <p className="eyebrow">{t.boxEyebrow}</p>
         <h2 className="heading-3" id="box-title">{t.boxTitle}</h2>
         <p className="body-3 muted">{t.boxDesc}</p>
         <ul className="box-points body-5">

@@ -767,3 +767,13 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
   .hero{overflow:visible;z-index:1}
   .hero .hero-visual{overflow:hidden}
 }
+/* Box : neige de fin d'année */
+.box-snow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.box-snow span{position:absolute;top:-12px;border-radius:9999px;background:#fff;box-shadow:0 0 0 1px rgba(201,164,106,.25),0 1px 6px rgba(156,119,66,.45);animation:box-snow linear infinite}
+@keyframes box-snow{
+  0%{transform:translate3d(0,-12px,0)}
+  50%{transform:translate3d(14px,180px,0)}
+  100%{transform:translate3d(-6px,380px,0)}
+}
+.box-card > .box-visual,.box-card > .box-text{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.box-snow{display:none}}

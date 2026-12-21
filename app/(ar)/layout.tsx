@@ -7,7 +7,7 @@ import { manrope, geistMono, arabic } from '@/lib/fonts';
 export const metadata: Metadata = {
   title: 'BeART · تلبيس الحيوط على القياس، اطلب على واتساب',
   description: 'صاوب الحيط ديالك بقطع المرايا والصباغة على القياس. دخل العرض والعلو، شوف النتيجة دغيا، واطلب على واتساب.',
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/icon.png' },
   alternates: { canonical: '/', languages: { ar: '/', fr: '/fr', 'x-default': '/' } },
   openGraph: {
     type: 'website',

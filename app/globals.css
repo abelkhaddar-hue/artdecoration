@@ -726,3 +726,9 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
   .box-visual img{object-position:center center}
   .box-text{gap:var(--s100)}
 }
+/* Box : photo entière (carrée, sans recadrage), colonne image plus étroite pour garder un encart bas */
+@media (min-width:901px){
+  .box-card{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+  .box-visual{aspect-ratio:1/1}
+  .box-visual img{object-fit:contain;object-position:center}
+}

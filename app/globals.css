@@ -734,3 +734,11 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
 }
 /* Box : image moins haute */
 @media (min-width:901px){.box-card{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+/* Box présentée comme une offre spéciale : fond bronze clair, bordure bronze, pastille sur la photo */
+.box-card{background:#F7EFE2;border:1.5px solid #C9A46A;position:relative;overflow:hidden}
+.box-visual{position:relative}
+.box-offer{position:absolute;top:var(--s100);inset-inline-start:var(--s100);display:inline-flex;align-items:center;gap:var(--s50);background:#9C7742;color:#fff;padding:var(--s50) var(--s100);border-radius:9999px;box-shadow:0 4px 12px rgba(90,68,38,.3)}
+.box-offer i{font-size:16px}
+.box-tag{display:inline-flex;align-items:center;gap:var(--s50);color:#9C7742;text-transform:uppercase;letter-spacing:.08em}
+html[dir="rtl"] .box-tag{letter-spacing:0}
+.box-cta{box-shadow:0 8px 20px rgba(31,122,77,.28)}

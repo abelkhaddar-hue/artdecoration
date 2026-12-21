@@ -136,6 +136,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <div className="box-text">
         <p className="box-tag caption-3"><i className="ph ph-sparkle" aria-hidden="true"></i>{t.boxOffer}</p>
         <h2 className="heading-3" id="box-title">{t.boxTitle}</h2>
+        <p className="box-price"><span className="num">{t.boxPrice}</span></p>
         <p className="body-3 muted">{t.boxDesc}</p>
         <ul className="box-points body-5">
           <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP1}</li>

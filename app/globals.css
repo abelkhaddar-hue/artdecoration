@@ -794,6 +794,6 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 /* Menu : symbole B seul ; bas de page : logo complet (SVG) */
 .logo-mark{display:block;height:30px;width:auto}
 .foot .logo .logo-img{height:48px;mix-blend-mode:normal}
-/* Menu : symbole du logo placé à droite, après le bouton menu */
-.nav .brand{order:10}
-.nav{padding-inline-end:var(--s200)}
+/* Menu : symbole du logo placé à gauche, en premier */
+.nav .brand{order:-1}
+.nav{padding-inline-start:var(--s200)}

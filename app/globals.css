@@ -791,3 +791,6 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 .logo-img{display:block;width:auto;mix-blend-mode:multiply}
 .brand .logo-img{height:26px}
 .foot .logo .logo-img{height:44px}
+/* Menu : symbole B seul ; bas de page : logo complet (SVG) */
+.logo-mark{display:block;height:30px;width:auto}
+.foot .logo .logo-img{height:48px;mix-blend-mode:normal}

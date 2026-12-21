@@ -749,3 +749,8 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 /* Box : ancien prix barré + prix de l'offre */
 .box-pricetag{display:inline-flex;align-items:baseline;gap:var(--s75)}
 .box-old{font-size:16px;line-height:24px;font-weight:500;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+/* Box : photo au format 16:9 */
+.box-visual{aspect-ratio:16/9}
+.box-visual img{object-fit:cover;object-position:center 60%}
+@media (min-width:901px){.box-card{grid-template-columns:minmax(0,480px) minmax(0,1fr)}.box-visual{aspect-ratio:16/9}}
+.box-visual img{position:absolute;inset:0;width:100%;height:100%}

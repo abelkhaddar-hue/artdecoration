@@ -743,3 +743,6 @@ div#stats.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:v
 html[dir="rtl"] .box-tag{letter-spacing:0}
 .box-cta{box-shadow:0 8px 20px rgba(31,122,77,.28)}
 .box-price{font-size:36px;line-height:40px;font-weight:700;color:#9C7742;margin-block:var(--s25) var(--s50)}
+/* Box : prix posé sur la photo */
+.box-pricetag{position:absolute;bottom:var(--s100);inset-inline-end:var(--s100);background:#FBF9F5;color:#9C7742;font-size:24px;line-height:32px;font-weight:700;padding:var(--s50) var(--s200);border-radius:9999px;box-shadow:0 6px 16px rgba(90,68,38,.25)}
+.box-pricetag .num{unicode-bidi:isolate}

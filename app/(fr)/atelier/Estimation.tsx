@@ -54,11 +54,24 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
         return;
       }
       if (!r.ok) { say('Envoi impossible. Reconnectez vous puis réessayez.'); return; }
-      // Mode sans API : PDF téléchargé + discussion WhatsApp ouverte
+      const debut = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC`;
+      const fin = `L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
+      // Lien privé vers le PDF : la discussion s'ouvre dans WhatsApp Web (le compte connecté dans le navigateur envoie)
+      if (j.mode === 'web' && j.url) {
+        onSaved(e);
+        const texte = `${debut} :\n${j.url}\n\n${fin}`;
+        const mobile = matchMedia('(pointer: coarse)').matches;
+        const url = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
+        window.open(url, 'whatsapp');
+        say('Discussion ouverte dans WhatsApp avec le message et le lien du devis : appuyez sur Envoyer.');
+        return;
+      }
+      if (j.raison) say(`${j.raison}. Le PDF est téléchargé à la place.`);
+      // Mode de secours : PDF téléchargé + discussion WhatsApp ouverte
       await telechargerDevis(e, tarifs, d);
-      const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC (PDF ci-joint). L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
-      say('PDF téléchargé : joignez-le dans la discussion WhatsApp qui vient de s’ouvrir.');
+      const texte = `${debut} (PDF ci-joint). ${fin}`;
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, 'whatsapp');
+      if (!j.raison) say('PDF téléchargé : joignez-le dans la discussion WhatsApp qui vient de s’ouvrir.');
     } catch { say('Envoi impossible. Réessayez.'); }
     finally { setBusy(''); }
   }

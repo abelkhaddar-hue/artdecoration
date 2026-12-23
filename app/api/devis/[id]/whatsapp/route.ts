@@ -23,7 +23,14 @@ export async function POST(req: Request, ctx: Ctx) {
   if (rd.status === 401) return rd;
   const rows = rd.ok ? await rd.json() : [];
   if (!rows.length) return NextResponse.json({ error: 'Demande introuvable' }, { status: 404 });
-  if (!whatsappActif()) return NextResponse.json({ mode: 'manuel' });
+  // Sans API Meta : on enregistre le devis avec un lien privé vers son PDF ; l'atelier l'envoie depuis WhatsApp Web
+  if (!whatsappActif()) {
+    const lien = crypto.randomUUID();
+    const up = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ estimation: e, lien }) }, true);
+    if (!up.ok) return NextResponse.json({ mode: 'manuel', raison: 'lien indisponible (script supabase-whatsapp.sql à lancer)' });
+    const origin = new URL(req.url).origin;
+    return NextResponse.json({ mode: 'web', url: `${origin}/d/${lien}` });
+  }
 
   const rp = await rest('parametres?id=eq.1&select=data', {}, true);
   const tarifs = avecDefauts(rp.ok ? (await rp.json())[0]?.data : null);

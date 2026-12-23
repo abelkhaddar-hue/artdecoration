@@ -2,13 +2,19 @@
 
 Dans l'atelier, chaque estimation a un bouton **« Envoyer le devis sur WhatsApp »**. Rien ne part tout seul : le devis est envoyé seulement quand vous cliquez.
 
-**Sans configuration (fonctionne déjà)** : le clic télécharge le PDF et ouvre la discussion WhatsApp du client, avec le message déjà écrit. Il reste à joindre le PDF et à appuyer sur Envoyer.
+**Avec WhatsApp Web (recommandé, gratuit)** : ouvrez https://web.whatsapp.com dans le navigateur, connecté au compte WhatsApp Business de l'atelier. Le clic ouvre la discussion du client dans WhatsApp Web, avec le message et un **lien privé vers le devis PDF** déjà écrits. Il reste à appuyer sur Entrée. Le message part depuis le compte connecté dans WhatsApp Web. Prérequis : lancer une fois `supabase-whatsapp.sql` (étape 1).
+
+> Le site ne peut pas lire quel numéro est connecté dans WhatsApp Web, ni appuyer sur « Envoyer » à votre place : WhatsApp l'interdit. Le dernier clic reste donc le vôtre.
+
+Sans le script Supabase, le clic télécharge le PDF et ouvre la discussion avec le message : il faut alors joindre le PDF à la main.
 
 **Avec l'API WhatsApp de Meta (facultatif)** : le clic envoie directement le PDF et le message au client, sans quitter l'atelier. Pour l'activer, suivez les étapes ci-dessous.
 
 ## 1. Supabase (2 minutes)
 
-Supabase › SQL Editor › New query › coller le contenu de `supabase-whatsapp.sql` › Run. L'atelier pourra ainsi afficher « Devis envoyé sur WhatsApp » sur chaque demande.
+Supabase › SQL Editor › New query › coller le contenu de `supabase-whatsapp.sql` › Run. Ce script crée le lien privé vers le PDF, utilisé avec WhatsApp Web comme avec l'API.
+
+Les étapes 2 à 4 ne concernent que l'envoi 100 % direct par l'API de Meta, qui est facultatif.
 
 ## 2. Meta : WhatsApp Business Platform
 

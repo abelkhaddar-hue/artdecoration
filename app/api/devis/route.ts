@@ -1,9 +1,8 @@
 /* API des demandes de devis
    POST : un visiteur envoie sa demande (public)
    GET  : l'atelier liste les demandes (connexion requise) */
-import { NextResponse, after } from 'next/server';
+import { NextResponse } from 'next/server';
 import { configured, rest } from '@/lib/supabase';
-import { whatsappActif, envoyerDevisWhatsapp } from '@/lib/whatsapp';
 
 const str = (v: unknown, min: number, max: number) =>
   typeof v === 'string' && v.trim().length >= min && v.trim().length <= max ? v.trim() : null;
@@ -31,9 +30,6 @@ async function humanCheck(token: unknown, ip: string) {
     return j.success === true;
   } catch { return false; }
 }
-
-// Laisse le temps d'envoyer le devis sur WhatsApp après la réponse
-export const maxDuration = 30;
 
 export async function POST(req: Request) {
   if (!configured()) return NextResponse.json({ error: 'Serveur non configuré' }, { status: 503 });
@@ -63,20 +59,6 @@ export async function POST(req: Request) {
   const apercu = typeof b.apercu === 'string' && b.apercu.startsWith('<svg') && b.apercu.length <= 200000 ? b.apercu : null;
   const motif = typeof b.motif === 'string' ? b.motif.slice(0, 40) : null;
   const config = b.config && typeof b.config === 'object' ? b.config : null;
-
-  // Envoi automatique du devis sur WhatsApp : la demande est enregistrée avec son numéro, puis le devis part après la réponse
-  if (whatsappActif()) {
-    const ins = await rest('rpc/devis_inserer', {
-      method: 'POST',
-      body: JSON.stringify({ p_nom: nom, p_ville: ville, p_contact: contact, p_note: note, p_message: message, p_motif: motif, p_config: config, p_apercu: apercu }),
-    });
-    const id = ins.ok ? Number(await ins.json()) : NaN;
-    if (Number.isFinite(id) && id > 0) {
-      after(() => envoyerDevisWhatsapp({ id, nom, ville, contact, motif, config: config as never }));
-      return NextResponse.json({ ok: true }, { status: 201 });
-    }
-    console.error('[devis] enregistrement avec numéro impossible (supabase-whatsapp.sql lancé ?)', ins.status);
-  }
 
   const r = await rest('devis', {
     method: 'POST',

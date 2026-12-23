@@ -183,7 +183,7 @@ export default function Atelier() {
                         {r.whatsapp && (
                           <span className={`${s.c5} ${s.waAuto} ${s['wa_' + r.whatsapp.etat]}`} title={r.whatsapp.raison || ''}>
                             <i className={`ph ph-${r.whatsapp.etat === 'envoye' ? 'check-circle' : r.whatsapp.etat === 'erreur' ? 'warning' : 'info'}`}></i>
-                            {r.whatsapp.etat === 'envoye' ? 'Devis envoyé automatiquement sur WhatsApp' : r.whatsapp.etat === 'erreur' ? `Envoi WhatsApp échoué : ${r.whatsapp.raison}` : `Pas d’envoi automatique : ${r.whatsapp.raison}`}
+                            {r.whatsapp.etat === 'envoye' ? `Devis envoyé sur WhatsApp le ${new Date(r.whatsapp.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : r.whatsapp.etat === 'erreur' ? `Envoi WhatsApp échoué : ${r.whatsapp.raison}` : `WhatsApp : ${r.whatsapp.raison}`}
                           </span>
                         )}
                         <details className={s.details}><summary>Message complet</summary><pre className={s.pre}>{r.message}</pre></details>
@@ -200,7 +200,8 @@ export default function Atelier() {
                       </div>
                       {estimId === r.id && (
                         <EstimationPanel key={r.id} d={r} tarifs={tarifs} say={say}
-                          onSaved={e => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, estimation: e } : x)))} />
+                          onSaved={e => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, estimation: e } : x)))}
+                          onWhatsapp={w => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, whatsapp: w } : x)))} />
                       )}
                       {confirmId === r.id && (
                         <div className={s.confirm} role="alert">

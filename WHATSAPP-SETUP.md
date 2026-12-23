@@ -1,10 +1,14 @@
-# Envoi automatique du devis sur WhatsApp : mise en route
+# Envoi du devis sur WhatsApp depuis l'atelier
 
-Dès qu'un client envoie une demande depuis le site, BeART calcule le devis avec la grille de tarifs, crée le PDF et l'envoie au client sur WhatsApp. L'envoi ne démarre qu'une fois les étapes ci-dessous terminées. En attendant, le site fonctionne comme avant.
+Dans l'atelier, chaque estimation a un bouton **« Envoyer le devis sur WhatsApp »**. Rien ne part tout seul : le devis est envoyé seulement quand vous cliquez.
+
+**Sans configuration (fonctionne déjà)** : le clic télécharge le PDF et ouvre la discussion WhatsApp du client, avec le message déjà écrit. Il reste à joindre le PDF et à appuyer sur Envoyer.
+
+**Avec l'API WhatsApp de Meta (facultatif)** : le clic envoie directement le PDF et le message au client, sans quitter l'atelier. Pour l'activer, suivez les étapes ci-dessous.
 
 ## 1. Supabase (2 minutes)
 
-Supabase › SQL Editor › New query › coller le contenu de `supabase-whatsapp.sql` › Run.
+Supabase › SQL Editor › New query › coller le contenu de `supabase-whatsapp.sql` › Run. L'atelier pourra ainsi afficher « Devis envoyé sur WhatsApp » sur chaque demande.
 
 ## 2. Meta : WhatsApp Business Platform
 
@@ -55,11 +59,11 @@ Ensuite : Deployments › ⋯ › **Redeploy**.
 ## 5. Vérifier
 
 - Dans **Atelier › Tarifs**, les prix doivent être remplis. Si le total est à 0, aucun devis n'est envoyé.
-- Faites une demande test depuis le site avec votre propre numéro.
-- Dans l'atelier, chaque demande indique « Devis envoyé automatiquement sur WhatsApp », ou la raison du non-envoi (contact par e-mail, tarifs vides, refus de Meta…).
+- Faites une demande test depuis le site avec votre propre numéro, ouvrez l'estimation dans l'atelier et cliquez sur « Envoyer le devis sur WhatsApp ».
+- La demande indique alors « Devis envoyé sur WhatsApp », ou la raison de l'échec (contact par e-mail, devis à 0, refus de Meta…).
 
 ## Bon à savoir
 
-- Le devis envoyé est l'estimation automatique, **sans relecture**. Gardez une grille de tarifs à jour.
-- Si le client a laissé une adresse e-mail au lieu d'un numéro, rien n'est envoyé : répondez depuis l'atelier.
+- C'est l'estimation affichée à l'écran qui part, avec vos éventuelles corrections.
+- Si le client a laissé une adresse e-mail au lieu d'un numéro, le bouton vous le signale : répondez par e-mail.
 - Les numéros marocains `06…`, `07…`, `05…` sont convertis automatiquement en `+212…`.

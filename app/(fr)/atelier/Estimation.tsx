@@ -9,9 +9,19 @@ type Demande = { id: number; nom: string; ville: string; contact: string; motif:
 
 const num = (v: string) => { const n = parseFloat(v.replace(',', '.')); return Number.isFinite(n) ? n : 0; };
 
-export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; say: (t: string) => void }) {
+type WaStatut = { etat: 'envoye' | 'ignore' | 'erreur'; raison?: string; total_ttc?: number; at: string };
+
+// Numéro WhatsApp du client (06… → +212…), ou null si le contact est un e-mail
+function numeroClient(c: string) {
+  if (c.includes('@')) return null;
+  const d = c.replace(/\D/g, '');
+  if (d.length < 8) return null;
+  return d.startsWith('00') ? d.slice(2) : /^0[5-7]\d{8}$/.test(d) ? '212' + d.slice(1) : d;
+}
+
+export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; onWhatsapp?: (w: WaStatut) => void; say: (t: string) => void }) {
   const [e, setE] = useState<Estimation>(() => d.estimation ?? estimer(d.id, d.config || {}, d.ville, tarifs));
-  const [busy, setBusy] = useState<'' | 'save' | 'pdf'>('');
+  const [busy, setBusy] = useState<'' | 'save' | 'pdf' | 'wa'>('');
   const T = totaux(e);
   const tarifsVides = !tarifs.teinte && !tarifs.pose && !Object.values(tarifs.miroir).some(Boolean);
 
@@ -24,6 +34,32 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
       if (!r.ok) throw new Error();
       onSaved(e); say('Estimation enregistrée.');
     } catch { say('Enregistrement impossible. Réessayez.'); }
+    finally { setBusy(''); }
+  }
+
+  // Envoi du devis au client sur WhatsApp : directement par l'API si elle est configurée,
+  // sinon le PDF est téléchargé et la discussion WhatsApp s'ouvre avec le message prêt (joindre le PDF)
+  async function whatsapp() {
+    const num = numeroClient(d.contact);
+    if (!num) { say('Le client a laissé un e-mail, pas de numéro WhatsApp.'); return; }
+    if (!(T.ttc > 0)) { say('Le devis est à 0 : complétez les lignes avant de l’envoyer.'); return; }
+    setBusy('wa');
+    try {
+      const r = await fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.mode === 'api') {
+        if (j.statut) onWhatsapp?.(j.statut);
+        if (j.ok) { onSaved(e); say(`Devis envoyé sur WhatsApp au +${j.numero}.`); }
+        else say(`Envoi impossible : ${j.raison || 'réessayez'}.`);
+        return;
+      }
+      if (!r.ok) { say('Envoi impossible. Reconnectez vous puis réessayez.'); return; }
+      // Mode sans API : PDF téléchargé + discussion WhatsApp ouverte
+      await telechargerDevis(e, tarifs, d);
+      const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC (PDF ci-joint). L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, '_blank', 'noopener');
+      say('PDF téléchargé : joignez-le dans la discussion WhatsApp qui vient de s’ouvrir.');
+    } catch { say('Envoi impossible. Réessayez.'); }
     finally { setBusy(''); }
   }
 
@@ -94,6 +130,7 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
       })()}
 
       <div className={`${s.row} ${s.actions}`}>
+        <button className={`${s.btn} ${s.waBtn}`} onClick={whatsapp} disabled={!!busy}><i className="ph ph-whatsapp-logo"></i>{busy === 'wa' ? 'Envoi…' : 'Envoyer le devis sur WhatsApp'}</button>
         <button className={`${s.btn} ${s.dark}`} onClick={pdf} disabled={!!busy}><i className="ph ph-file-pdf"></i>{busy === 'pdf' ? 'Création du PDF…' : 'Télécharger le devis PDF'}</button>
         <button className={s.btn} onClick={save} disabled={!!busy}><i className="ph ph-floppy-disk"></i>{busy === 'save' ? 'Enregistrement…' : 'Enregistrer l’estimation'}</button>
       </div>

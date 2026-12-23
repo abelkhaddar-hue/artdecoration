@@ -130,11 +130,6 @@ export async function telechargerDevis(e: Estimation, t: Tarifs, c: Client, aper
   doc.save(nomFichierDevis(e, c));
 }
 
-/** Devis PDF en octets, pour l'envoi automatique sur WhatsApp (côté serveur). */
-export async function devisPdfOctets(e: Estimation, t: Tarifs, c: Client): Promise<ArrayBuffer> {
-  const doc = await construireDevis(e, t, { ...c, apercu: null });
-  return doc.output('arraybuffer');
-}
 
 /** Devis PDF prêt à partager (navigateur) : utilisé pour l'envoyer en pièce jointe sur WhatsApp. */
 export async function devisPdfFichier(e: Estimation, t: Tarifs, c: Client): Promise<File> {

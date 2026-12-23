@@ -1,6 +1,6 @@
 'use client';
 /* Estimation du devis d'une demande, modifiable ligne par ligne, puis devis PDF téléchargeable */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import s from './atelier.module.css';
 import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, mad, FINITIONS, coutsUnitaires, coutRevient } from './devis-calcul';
 import { telechargerDevis, devisPdfFichier } from './devis-pdf';
@@ -8,8 +8,6 @@ import { telechargerDevis, devisPdfFichier } from './devis-pdf';
 type Demande = { id: number; nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null; estimation?: Estimation | null };
 
 const num = (v: string) => { const n = parseFloat(v.replace(',', '.')); return Number.isFinite(n) ? n : 0; };
-
-type WaStatut = { etat: 'envoye' | 'ignore' | 'erreur'; raison?: string; total_ttc?: number; at: string };
 
 // Numéro WhatsApp du client (06… → +212…), ou null si le contact est un e-mail
 function numeroClient(c: string) {
@@ -19,7 +17,7 @@ function numeroClient(c: string) {
   return d.startsWith('00') ? d.slice(2) : /^0[5-7]\d{8}$/.test(d) ? '212' + d.slice(1) : d;
 }
 
-export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; onWhatsapp?: (w: WaStatut) => void; say: (t: string) => void }) {
+export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; say: (t: string) => void }) {
   const [e, setE] = useState<Estimation>(() => d.estimation ?? estimer(d.id, d.config || {}, d.ville, tarifs));
   const [busy, setBusy] = useState<'' | 'save' | 'pdf' | 'wa'>('');
   const T = totaux(e);
@@ -37,13 +35,9 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
     finally { setBusy(''); }
   }
 
-  // Envoi du devis PDF (en pièce jointe) au client sur WhatsApp :
-  // - API Meta configurée : le PDF part directement, sans quitter l'atelier ;
-  // - sinon, sur téléphone (et navigateurs compatibles) : feuille de partage avec le PDF → choisir WhatsApp ;
-  // - sinon : le PDF est téléchargé et la discussion WhatsApp Web s'ouvre avec le message prêt (glisser le PDF dedans).
-  const [api, setApi] = useState(false);
+  // Aide à l'envoi manuel du devis sur WhatsApp : le PDF est préparé (partage sur téléphone, téléchargement sur ordinateur)
+  // et la discussion du client s'ouvre avec le message prêt. L'atelier joint le PDF et envoie lui-même.
   const [envoi, setEnvoi] = useState<{ wa: string; texte: string } | null>(null);
-  useEffect(() => { fetch(`/api/devis/${d.id}/whatsapp`).then(r => r.json()).then(j => setApi(!!j.api)).catch(() => {}); }, [d.id]);
 
   async function whatsapp() {
     const num = numeroClient(d.contact);
@@ -52,34 +46,24 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
     const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC (PDF ci-joint). L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
     setBusy('wa'); setEnvoi(null);
     try {
-      if (api) {
-        const r = await fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) });
-        const j = await r.json().catch(() => ({}));
-        if (j.statut) onWhatsapp?.(j.statut);
-        if (j.ok) { onSaved(e); say(`Devis PDF envoyé sur WhatsApp au +${j.numero}.`); }
-        else say(`Envoi impossible : ${j.raison || 'réessayez'}.`);
-        return;
-      }
-      const essai = new File([''], 'devis.pdf', { type: 'application/pdf' });
-      const partage = typeof navigator.canShare === 'function' && navigator.canShare({ files: [essai] }) && matchMedia('(pointer: coarse)').matches;
       const mobile = matchMedia('(pointer: coarse)').matches;
+      const essai = new File([''], 'devis.pdf', { type: 'application/pdf' });
+      const partage = mobile && typeof navigator.canShare === 'function' && navigator.canShare({ files: [essai] });
       const wa = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
       // La discussion est ouverte dès le clic (sinon le navigateur la bloque)
       const fen = partage ? null : window.open(wa, 'whatsapp');
       navigator.clipboard?.writeText(texte).catch(() => {});
       const fichier = await devisPdfFichier(e, tarifs, d);
-      fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) }).then(() => onSaved(e)).catch(() => {});
       if (partage) {
         try { await navigator.share({ files: [fichier], text: texte }); say('Choisissez WhatsApp puis le client : le PDF est joint.'); return; }
         catch (err) { if ((err as Error)?.name === 'AbortError') return; }
       }
-      // Téléchargement du PDF à glisser dans la discussion
       const a = document.createElement('a'); a.href = URL.createObjectURL(fichier); a.download = fichier.name; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       if (!fen) window.open(wa, 'whatsapp');
       setEnvoi({ wa, texte });
       say('PDF téléchargé : glissez-le dans la discussion WhatsApp, puis Entrée.');
-    } catch { say('Envoi impossible. Réessayez.'); }
+    } catch { say('Préparation impossible. Réessayez.'); }
     finally { setBusy(''); }
   }
 

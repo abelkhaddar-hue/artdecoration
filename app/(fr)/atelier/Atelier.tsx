@@ -13,7 +13,6 @@ type Devis = {
   id: number; created_at: string; nom: string; ville: string; contact: string; note: string | null;
   message: string; motif: string | null; config: Config | null;
   apercu: string | null; statut: Statut; estimation?: Estimation | null;
-  whatsapp?: { etat: 'envoye' | 'ignore' | 'erreur'; raison?: string; total_ttc?: number; at: string } | null;
 };
 const LBL: Record<Statut, [string, string]> = { nouveau: ['Nouvelle', s.nouveau], 'en cours': ['En cours', s.encours], traité: ['Traitée', s.traite] };
 const FILTERS: [string, string][] = [['all', 'Toutes'], ['nouveau', 'Nouvelles'], ['en cours', 'En cours'], ['traité', 'Traitées']];
@@ -180,12 +179,6 @@ export default function Atelier() {
                       <div className={s.infoLine}>
                         <span className={s.b6}><i className={`ph ph-${mail ? 'envelope-simple' : 'phone'}`}></i> <span className={s.mono}>{r.contact}</span></span>
                         {r.note && <span className={`${s.b6} ${s.muted} ${s.note}`} title={r.note}>« {r.note} »</span>}
-                        {r.whatsapp && (
-                          <span className={`${s.c5} ${s.waAuto} ${s['wa_' + r.whatsapp.etat]}`} title={r.whatsapp.raison || ''}>
-                            <i className={`ph ph-${r.whatsapp.etat === 'envoye' ? 'check-circle' : r.whatsapp.etat === 'erreur' ? 'warning' : 'info'}`}></i>
-                            {r.whatsapp.etat === 'envoye' ? `Devis envoyé sur WhatsApp le ${new Date(r.whatsapp.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}` : r.whatsapp.etat === 'erreur' ? `Envoi WhatsApp échoué : ${r.whatsapp.raison}` : `WhatsApp : ${r.whatsapp.raison}`}
-                          </span>
-                        )}
                         <details className={s.details}><summary>Message complet</summary><pre className={s.pre}>{r.message}</pre></details>
                       </div>
                       <div className={`${s.row} ${s.actions}`}>
@@ -200,8 +193,7 @@ export default function Atelier() {
                       </div>
                       {estimId === r.id && (
                         <EstimationPanel key={r.id} d={r} tarifs={tarifs} say={say}
-                          onSaved={e => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, estimation: e } : x)))}
-                          onWhatsapp={w => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, whatsapp: w } : x)))} />
+                          onSaved={e => setRows(rs => rs.map(x => (x.id === r.id ? { ...x, estimation: e } : x)))} />
                       )}
                       {confirmId === r.id && (
                         <div className={s.confirm} role="alert">

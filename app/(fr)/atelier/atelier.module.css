@@ -144,11 +144,6 @@
 .marge > div{background:var(--sunk);border-radius:12px;padding:var(--s100) var(--s200);display:flex;flex-direction:column;gap:2px}
 .marge b{font-size:18px;line-height:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .neg{color:#B3261E}
-/* Statut de l'envoi automatique du devis sur WhatsApp */
-.waAuto{display:inline-flex;align-items:center;gap:var(--s50);padding:2px var(--s75);border-radius:9999px;background:var(--sunk)}
-.wa_envoye{color:#1F7A4D;background:#E6F2EA}
-.wa_erreur{color:#B3261E;background:#FBEAE8}
-.wa_ignore{color:var(--muted)}
 .waBtn{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
 .waBtn:hover{background:#18633E}
 .waEnvoi{margin-top:var(--s200);padding:var(--s200);border-radius:12px;background:#E6F2EA;display:flex;flex-direction:column;gap:var(--s100)}

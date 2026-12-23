@@ -1,6 +1,6 @@
 /* Envoi du devis d'une demande sur WhatsApp, au clic de l'atelier (connexion requise).
    Réponse { mode: 'api' } si le PDF est parti par l'API WhatsApp, { mode: 'manuel' } si l'API n'est pas configurée :
-   l'atelier télécharge alors le PDF et ouvre la discussion WhatsApp avec le message prêt. */
+   l'atelier partage alors le PDF depuis le navigateur (feuille de partage, ou téléchargement + discussion ouverte). */
 import { NextResponse } from 'next/server';
 import { rest, sameOrigin } from '@/lib/supabase';
 import { avecDefauts, type Estimation } from '@/app/(fr)/atelier/devis-calcul';
@@ -8,6 +8,11 @@ import { whatsappActif, envoyerDevisPdf } from '@/lib/whatsapp';
 
 type Ctx = { params: Promise<{ id: string }> };
 export const maxDuration = 30;
+
+/** L'atelier demande si l'envoi direct par l'API WhatsApp est configuré. */
+export async function GET() {
+  return NextResponse.json({ api: whatsappActif() });
+}
 
 export async function POST(req: Request, ctx: Ctx) {
   if (!sameOrigin(req)) return NextResponse.json({ error: 'Origine refusée' }, { status: 403 });
@@ -23,14 +28,10 @@ export async function POST(req: Request, ctx: Ctx) {
   if (rd.status === 401) return rd;
   const rows = rd.ok ? await rd.json() : [];
   if (!rows.length) return NextResponse.json({ error: 'Demande introuvable' }, { status: 404 });
-  // Sans API Meta : on enregistre le devis avec un lien privé vers son PDF ; l'atelier l'envoie depuis WhatsApp Web
+  // Sans API Meta : on garde l'estimation envoyée ; le PDF est partagé depuis le navigateur de l'atelier
   if (!whatsappActif()) {
-    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    const lien = typeof b.lien === 'string' && UUID.test(b.lien) ? b.lien : crypto.randomUUID();
-    const up = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ estimation: e, lien }) }, true);
-    if (!up.ok) return NextResponse.json({ mode: 'manuel', raison: 'lien indisponible (script supabase-whatsapp.sql à lancer)' });
-    const origin = new URL(req.url).origin;
-    return NextResponse.json({ mode: 'web', url: `${origin}/d/${lien}` });
+    await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ estimation: e }) }, true);
+    return NextResponse.json({ mode: 'manuel' });
   }
 
   const rp = await rest('parametres?id=eq.1&select=data', {}, true);

@@ -135,3 +135,9 @@ export async function devisPdfOctets(e: Estimation, t: Tarifs, c: Client): Promi
   const doc = await construireDevis(e, t, { ...c, apercu: null });
   return doc.output('arraybuffer');
 }
+
+/** Devis PDF prêt à partager (navigateur) : utilisé pour l'envoyer en pièce jointe sur WhatsApp. */
+export async function devisPdfFichier(e: Estimation, t: Tarifs, c: Client): Promise<File> {
+  const doc = await construireDevis(e, t, c);
+  return new File([doc.output('blob')], nomFichierDevis(e, c), { type: 'application/pdf' });
+}

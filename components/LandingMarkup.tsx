@@ -1,6 +1,7 @@
 /* Contenu de la page d'accueil (rendu côté serveur).
    Les zones dynamiques (configurateur, aperçus, 3D, devis) sont remplies par lib/artdeco-engine.js. */
 import { DICT, type Lang } from '@/lib/i18n';
+import { WHATSAPP_NUMBER } from '@/lib/contact';
 
 export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   const t = DICT[lang];
@@ -143,7 +144,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
           <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP3}</li>
           <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP4}</li>
         </ul>
-        <a className="btn btn-wa button-md box-cta" href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}?text=${encodeURIComponent(t.boxMsg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.boxCta}</a>
+        <a className="btn btn-wa button-md box-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.boxMsg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.boxCta}</a>
       </div>
     </div>
   </div>

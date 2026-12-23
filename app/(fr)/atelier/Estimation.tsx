@@ -45,11 +45,18 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
     const num = numeroClient(d.contact);
     if (!num) { say('Le client a laissé un e-mail, pas de numéro WhatsApp.'); return; }
     if (!(T.ttc > 0)) { say('Le devis est à 0 : complétez les lignes avant de l’envoyer.'); return; }
+    // Le lien privé est créé ici, pour que le message soit prêt dès le clic : la discussion s'ouvre tout de suite
+    // (sans blocage du navigateur) et le message est aussi copié, prêt à coller si WhatsApp Web ne le reprend pas.
+    const lien = crypto.randomUUID();
+    const url = `${location.origin}/d/${lien}`;
+    const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC :\n${url}\n\nL’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
     const mobile = matchMedia('(pointer: coarse)').matches;
-    const fen = window.open('about:blank', 'whatsapp');
+    const wa = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
+    navigator.clipboard?.writeText(texte).catch(() => {});
+    const fen = window.open(wa, 'whatsapp');
     setBusy('wa'); setEnvoi(null);
     try {
-      const r = await fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) });
+      const r = await fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e, lien }) });
       const j = await r.json().catch(() => ({}));
       if (j.mode === 'api') {
         fen?.close();
@@ -58,25 +65,15 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
         else say(`Envoi impossible : ${j.raison || 'réessayez'}.`);
         return;
       }
-      if (!r.ok) { fen?.close(); say('Envoi impossible. Reconnectez vous puis réessayez.'); return; }
-      const debut = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC`;
-      const fin = `L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
       if (j.mode === 'web' && j.url) {
         onSaved(e);
-        const texte = `${debut} :\n${j.url}\n\n${fin}`;
-        const wa = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
         setEnvoi({ lien: j.url, wa, texte });
-        if (fen) { fen.location.href = wa; say('Discussion ouverte dans WhatsApp avec le message et le lien du devis : appuyez sur Entrée.'); }
-        else say('Lien du devis créé : cliquez sur « Ouvrir la discussion WhatsApp » ci-dessous.');
+        say('Message prêt dans WhatsApp (et copié) : s’il n’apparaît pas, collez-le avec Cmd+V puis Entrée.');
         return;
       }
-      // Secours (lien privé indisponible) : PDF téléchargé + discussion ouverte, PDF à joindre à la main
-      await telechargerDevis(e, tarifs, d);
-      const texte = `${debut} (PDF ci-joint). ${fin}`;
-      const wa = `https://wa.me/${num}?text=${encodeURIComponent(texte)}`;
-      if (fen) fen.location.href = wa; else window.open(wa, 'whatsapp');
-      say(j.raison ? `${j.raison}. PDF téléchargé : joignez-le dans WhatsApp.` : 'PDF téléchargé : joignez-le dans la discussion WhatsApp.');
-    } catch { fen?.close(); say('Envoi impossible. Réessayez.'); }
+      fen?.close();
+      say(r.ok ? `Lien du devis impossible : ${j.raison || 'réessayez'}.` : 'Envoi impossible. Reconnectez vous puis réessayez.');
+    } catch { say('Envoi impossible. Réessayez.'); }
     finally { setBusy(''); }
   }
 

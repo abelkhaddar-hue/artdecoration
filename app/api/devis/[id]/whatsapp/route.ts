@@ -25,7 +25,8 @@ export async function POST(req: Request, ctx: Ctx) {
   if (!rows.length) return NextResponse.json({ error: 'Demande introuvable' }, { status: 404 });
   // Sans API Meta : on enregistre le devis avec un lien privé vers son PDF ; l'atelier l'envoie depuis WhatsApp Web
   if (!whatsappActif()) {
-    const lien = crypto.randomUUID();
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const lien = typeof b.lien === 'string' && UUID.test(b.lien) ? b.lien : crypto.randomUUID();
     const up = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ estimation: e, lien }) }, true);
     if (!up.ok) return NextResponse.json({ mode: 'manuel', raison: 'lien indisponible (script supabase-whatsapp.sql à lancer)' });
     const origin = new URL(req.url).origin;

@@ -23,7 +23,8 @@ async function svgEnPng(svg: string, w: number, h: number): Promise<string | nul
   } catch { return null; }
 }
 
-export async function telechargerDevis(e: Estimation, t: Tarifs, c: Client, apercu = false): Promise<string | void> {
+/** Construit le devis PDF (navigateur ou serveur). Sur le serveur, passer apercu: null (pas de dessin du mur). */
+async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   const { jsPDF } = await import('jspdf');
   const { default: autoTable } = await import('jspdf-autotable');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -118,6 +119,19 @@ export async function telechargerDevis(e: Estimation, t: Tarifs, c: Client, aper
     doc.text(`${i} / ${n}`, R, 289, { align: 'right' });
   }
 
+  return doc;
+}
+
+export const nomFichierDevis = (e: Estimation, c: { nom: string }) => `${e.numero}-${txt(c.nom).replace(/[^\w-]+/g, '-')}.pdf`;
+
+export async function telechargerDevis(e: Estimation, t: Tarifs, c: Client, apercu = false): Promise<string | void> {
+  const doc = await construireDevis(e, t, c);
   if (apercu) return doc.output('datauristring'); // aperçu sans téléchargement (tests)
-  doc.save(`${e.numero}-${txt(c.nom).replace(/[^\w-]+/g, '-')}.pdf`);
+  doc.save(nomFichierDevis(e, c));
+}
+
+/** Devis PDF en octets, pour l'envoi automatique sur WhatsApp (côté serveur). */
+export async function devisPdfOctets(e: Estimation, t: Tarifs, c: Client): Promise<ArrayBuffer> {
+  const doc = await construireDevis(e, t, { ...c, apercu: null });
+  return doc.output('arraybuffer');
 }

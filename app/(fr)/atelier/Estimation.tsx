@@ -37,42 +37,46 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
     finally { setBusy(''); }
   }
 
-  // Envoi du devis au client sur WhatsApp : directement par l'API si elle est configurée,
-  // sinon le PDF est téléchargé et la discussion WhatsApp s'ouvre avec le message prêt (joindre le PDF)
+  // Envoi du devis au client sur WhatsApp : directement par l'API Meta si elle est configurée ; sinon la discussion
+  // s'ouvre dans WhatsApp Web avec le message et un lien privé vers le PDF (le compte connecté dans le navigateur envoie).
+  // La fenêtre est ouverte dès le clic (sinon le navigateur la bloque), puis dirigée vers la discussion.
+  const [envoi, setEnvoi] = useState<{ lien: string; wa: string; texte: string } | null>(null);
   async function whatsapp() {
     const num = numeroClient(d.contact);
     if (!num) { say('Le client a laissé un e-mail, pas de numéro WhatsApp.'); return; }
     if (!(T.ttc > 0)) { say('Le devis est à 0 : complétez les lignes avant de l’envoyer.'); return; }
-    setBusy('wa');
+    const mobile = matchMedia('(pointer: coarse)').matches;
+    const fen = window.open('about:blank', 'whatsapp');
+    setBusy('wa'); setEnvoi(null);
     try {
       const r = await fetch(`/api/devis/${d.id}/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estimation: e }) });
       const j = await r.json().catch(() => ({}));
       if (j.mode === 'api') {
+        fen?.close();
         if (j.statut) onWhatsapp?.(j.statut);
         if (j.ok) { onSaved(e); say(`Devis envoyé sur WhatsApp au +${j.numero}.`); }
         else say(`Envoi impossible : ${j.raison || 'réessayez'}.`);
         return;
       }
-      if (!r.ok) { say('Envoi impossible. Reconnectez vous puis réessayez.'); return; }
+      if (!r.ok) { fen?.close(); say('Envoi impossible. Reconnectez vous puis réessayez.'); return; }
       const debut = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC`;
       const fin = `L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
-      // Lien privé vers le PDF : la discussion s'ouvre dans WhatsApp Web (le compte connecté dans le navigateur envoie)
       if (j.mode === 'web' && j.url) {
         onSaved(e);
         const texte = `${debut} :\n${j.url}\n\n${fin}`;
-        const mobile = matchMedia('(pointer: coarse)').matches;
-        const url = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
-        window.open(url, 'whatsapp');
-        say('Discussion ouverte dans WhatsApp avec le message et le lien du devis : appuyez sur Envoyer.');
+        const wa = mobile ? `https://wa.me/${num}?text=${encodeURIComponent(texte)}` : `https://web.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(texte)}`;
+        setEnvoi({ lien: j.url, wa, texte });
+        if (fen) { fen.location.href = wa; say('Discussion ouverte dans WhatsApp avec le message et le lien du devis : appuyez sur Entrée.'); }
+        else say('Lien du devis créé : cliquez sur « Ouvrir la discussion WhatsApp » ci-dessous.');
         return;
       }
-      if (j.raison) say(`${j.raison}. Le PDF est téléchargé à la place.`);
-      // Mode de secours : PDF téléchargé + discussion WhatsApp ouverte
+      // Secours (lien privé indisponible) : PDF téléchargé + discussion ouverte, PDF à joindre à la main
       await telechargerDevis(e, tarifs, d);
       const texte = `${debut} (PDF ci-joint). ${fin}`;
-      window.open(`https://wa.me/${num}?text=${encodeURIComponent(texte)}`, 'whatsapp');
-      if (!j.raison) say('PDF téléchargé : joignez-le dans la discussion WhatsApp qui vient de s’ouvrir.');
-    } catch { say('Envoi impossible. Réessayez.'); }
+      const wa = `https://wa.me/${num}?text=${encodeURIComponent(texte)}`;
+      if (fen) fen.location.href = wa; else window.open(wa, 'whatsapp');
+      say(j.raison ? `${j.raison}. PDF téléchargé : joignez-le dans WhatsApp.` : 'PDF téléchargé : joignez-le dans la discussion WhatsApp.');
+    } catch { fen?.close(); say('Envoi impossible. Réessayez.'); }
     finally { setBusy(''); }
   }
 
@@ -147,6 +151,15 @@ export function EstimationPanel({ d, tarifs, onSaved, onWhatsapp, say }: { d: De
         <button className={`${s.btn} ${s.dark}`} onClick={pdf} disabled={!!busy}><i className="ph ph-file-pdf"></i>{busy === 'pdf' ? 'Création du PDF…' : 'Télécharger le devis PDF'}</button>
         <button className={s.btn} onClick={save} disabled={!!busy}><i className="ph ph-floppy-disk"></i>{busy === 'save' ? 'Enregistrement…' : 'Enregistrer l’estimation'}</button>
       </div>
+      {envoi && (
+        <div className={s.waEnvoi} role="status">
+          <p className={s.c5}><i className="ph ph-link"></i> Lien du devis : <a href={envoi.lien} target="_blank" rel="noopener">{envoi.lien}</a></p>
+          <div className={s.row}>
+            <a className={`${s.btn} ${s.waBtn}`} href={envoi.wa} target="whatsapp" rel="noopener"><i className="ph ph-whatsapp-logo"></i>Ouvrir la discussion WhatsApp</a>
+            <button className={s.btn} onClick={async () => { try { await navigator.clipboard.writeText(envoi.texte); say('Message copié.'); } catch { say('Copie impossible.'); } }}><i className="ph ph-copy"></i>Copier le message</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

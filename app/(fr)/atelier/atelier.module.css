@@ -151,3 +151,5 @@
 .wa_ignore{color:var(--muted)}
 .waBtn{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
 .waBtn:hover{background:#18633E}
+.waEnvoi{margin-top:var(--s200);padding:var(--s200);border-radius:12px;background:#E6F2EA;display:flex;flex-direction:column;gap:var(--s100)}
+.waEnvoi a:not(.btn){color:#1F7A4D;word-break:break-all}

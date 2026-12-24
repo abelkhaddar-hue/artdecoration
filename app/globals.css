@@ -797,3 +797,6 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 /* Menu : symbole du logo placé à gauche, en premier */
 .nav .brand{order:-1}
 .nav{padding-inline-start:var(--s200)}
+
+/* Pied de page (ordinateur) : symbole collé au bord (à droite en darija, à gauche en français) */
+@media (min-width:901px){.foot .logo{justify-self:start}}

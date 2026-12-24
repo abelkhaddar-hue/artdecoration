@@ -604,7 +604,7 @@ html[dir="rtl"] .nav{padding:var(--s75) var(--s300) var(--s75) var(--s75)}
 @media (min-width:901px){.composer-head{align-items:stretch}.composer-head p{display:flex;align-items:center}.composer-head p::before{top:0;bottom:0}}
 /* Titre « Composer » à sa largeur naturelle, le texte occupe le reste */
 @media (min-width:901px){.composer-head{grid-template-columns:max-content minmax(0,640px);column-gap:var(--s600)}}
-/* Logo BeART en gras */
+/* Logo Be Interior en gras */
 .brand{font-weight:700}
 /* Simulateur : options facultatives repliées */
 .qs-more{border-top:1px solid rgba(194,164,110,.3);padding-top:var(--s100)}
@@ -777,17 +777,17 @@ html[dir="rtl"] .box-tag{letter-spacing:0}
 }
 .box-card > .box-visual,.box-card > .box-text{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.box-snow{display:none}}
-/* Logo BeART : pictogramme pilules + nom, sans espacement de lettres */
+/* Logo Be Interior : pictogramme pilules + nom, sans espacement de lettres */
 .brand{display:inline-flex;align-items:center;gap:var(--s75);letter-spacing:0;font-size:18px;line-height:24px;font-weight:700;color:var(--text)}
 .brand-mark{height:22px;width:auto;flex:none}
 .foot .logo{display:inline-flex;align-items:center;gap:var(--s100);font-weight:700}
 .foot .logo .brand-mark{height:38px}
 html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
-/* Logo BeART (monogramme B) : « Be » fin, « ART » gras */
+/* Logo Be Interior (monogramme B) : « Be » fin, « ART » gras */
 .brand-word{font-weight:400;letter-spacing:-.01em}
 .brand-word b{font-weight:700}
 .brand .brand-mark{height:24px}
-/* Logo BeART (image) : le fond blanc de l'image disparaît sur les fonds clairs */
+/* Logo Be Interior (image) : le fond blanc de l'image disparaît sur les fonds clairs */
 .logo-img{display:block;width:auto;mix-blend-mode:multiply}
 .brand .logo-img{height:26px}
 .foot .logo .logo-img{height:44px}

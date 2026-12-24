@@ -33,7 +33,7 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
 
   // En-tête société
   doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(...ink);
-  doc.text(txt(so.nom || 'BeART'), L, 22);
+  doc.text(txt(so.nom || 'Be Interior'), L, 22);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...muted);
   const coord = [so.adresse, so.ville, so.tel && `Tél. ${so.tel}`, so.email].filter(Boolean).map(x => txt(String(x)));
   coord.forEach((l, i) => doc.text(l, L, 28 + i * 4.5));

@@ -5,14 +5,14 @@ import { manrope, geistMono, arabic } from '@/lib/fonts';
 
 // Version darija marocaine : écriture arabe, lecture de droite à gauche
 export const metadata: Metadata = {
-  title: 'BeART · تلبيس الحيوط على القياس، اطلب على واتساب',
+  title: 'Be Interior · تلبيس الحيوط على القياس، اطلب على واتساب',
   description: 'صاوب الحيط ديالك بقطع المرايا والصباغة على القياس. دخل العرض والعلو، شوف النتيجة دغيا، واطلب على واتساب.',
   icons: { icon: '/icon.svg' },
   alternates: { canonical: '/', languages: { ar: '/', fr: '/fr', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     locale: 'ar_MA',
-    title: 'BeART · صاوب الحيط ديالك',
+    title: 'Be Interior · صاوب الحيط ديالك',
     description: 'تلبيس الحيوط على القياس بقطع المرايا والصباغة. اطلب على واتساب.',
     images: ['/og-artdeco.jpg'],
   },

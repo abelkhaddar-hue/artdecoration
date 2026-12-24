@@ -186,7 +186,7 @@ export default function Atelier() {
                           {(Object.keys(LBL) as Statut[]).map(k => <option key={k} value={k}>{LBL[k][0]}</option>)}
                         </select>
                         {wa && <a className={`${s.btn} ${s.wa}`} href={wa} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo"></i>Répondre sur WhatsApp</a>}
-                        {mail && <a className={s.btn} href={`mailto:${r.contact}?subject=${encodeURIComponent('Votre devis BeART')}`}><i className="ph ph-envelope-simple"></i>Répondre par e-mail</a>}
+                        {mail && <a className={s.btn} href={`mailto:${r.contact}?subject=${encodeURIComponent('Votre devis Be Interior')}`}><i className="ph ph-envelope-simple"></i>Répondre par e-mail</a>}
                         <button className={`${s.btn} ${s.dark}`} onClick={() => setEstimId(estimId === r.id ? null : r.id)} aria-expanded={estimId === r.id}><i className="ph ph-calculator"></i>{r.estimation ? 'Voir le devis' : 'Estimer le devis'}</button>
                         <button className={s.btn} onClick={() => copy(r.message)}><i className="ph ph-copy"></i>Copier</button>
                         <button className={s.btn} onClick={() => setConfirmId(r.id)}><i className="ph ph-trash"></i>Supprimer</button>

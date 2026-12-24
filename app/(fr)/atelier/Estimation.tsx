@@ -43,7 +43,7 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
     const num = numeroClient(d.contact);
     if (!num) { say('Le client a laissé un e-mail, pas de numéro WhatsApp.'); return; }
     if (!(T.ttc > 0)) { say('Le devis est à 0 : complétez les lignes avant de l’envoyer.'); return; }
-    const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis BeART n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC (PDF ci-joint). L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
+    const texte = `Bonjour ${d.nom}, merci pour votre demande. Voici votre devis Be Interior n° ${e.numero}, d’un montant de ${mad(T.ttc)} TTC (PDF ci-joint). L’atelier reste à votre disposition pour toute question ou pour valider la commande.`;
     setBusy('wa'); setEnvoi(null);
     try {
       const mobile = matchMedia('(pointer: coarse)').matches;

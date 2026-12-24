@@ -308,7 +308,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 <footer>
   <div className="wrap">
     <div className="foot">
-      <span className="logo"><img className="logo-img" src="/logo-mark.svg" alt="BeART" width="448" height="598" /></span>
+      <span className="logo"><img className="logo-img" src="/logo-mark.svg" alt="Be Interior" width="448" height="598" /></span>
       <div className="soc">
         <a className="icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
         <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>

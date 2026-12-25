@@ -817,3 +817,7 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 }
 .srv-visual{position:relative;overflow:hidden}
 .srv-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%}
+/* Ordre : services puis offre Box en dessous */
+.srv-push{padding-top:0}
+.box-push{padding-top:var(--s800)}
+@media (max-width:900px){.srv-push{padding-top:0}.box-push{padding-top:var(--s600)}}

@@ -21,10 +21,14 @@ export default function SiteNav({ lang, current = 'home', langHref }: { lang: La
           <li><a className="heading-3" href={anchor('#composer')}>{t.mComposer}</a></li>
           <li><a className="heading-3" href={anchor('#simulateur')}>{t.mSim}</a></li>
           <li><a className="heading-3" href={anchor('#inspirations')}>{t.mInsp}</a></li>
-          <li className="menu-group caption-3 muted" aria-hidden="true">{CAT_TXT[lang].menuGroup}</li>
-          {CATEGORIES.map(c => (
-            <li key={c.slug}><a className="heading-3" href={catHref(lang, c.slug)} aria-current={current === c.slug ? 'page' : undefined}>{c[lang].menu}</a></li>
-          ))}
+          <li className="menu-cats">
+            <p className="menu-group caption-3 muted">{CAT_TXT[lang].menuGroup}</p>
+            <ul>
+              {CATEGORIES.map(c => (
+                <li key={c.slug}><a className="heading-6" href={catHref(lang, c.slug)} aria-current={current === c.slug ? 'page' : undefined}>{c[lang].menu}</a></li>
+              ))}
+            </ul>
+          </li>
         </ul>
       </nav>
     </>

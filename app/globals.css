@@ -861,3 +861,8 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
   .cat-grid{grid-template-columns:1fr}
 }
 @media (min-width:601px) and (max-width:900px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Menu : 8 catégories mobilier en grille compacte sous les liens principaux */
+.menu .menu-cats{margin-top:var(--s200)}
+.menu .menu-cats ul{display:grid;grid-template-columns:repeat(4,max-content);gap:var(--s100) var(--s400);margin-top:var(--s100)}
+.menu .menu-cats a.heading-6::after{margin-left:var(--s100)}
+@media (max-width:900px){.menu .menu-cats ul{grid-template-columns:repeat(2,max-content);gap:var(--s75) var(--s300)}}

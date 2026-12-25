@@ -1,4 +1,4 @@
-/* Pages mobilier (Canapé, Fauteuil, Salon, Chambre à coucher) : textes FR et darija, et produits.
+/* Pages mobilier (Salons, Canapés et fauteuils, Tables, Chaises, Chambre, Meubles, Déco, Jardin) : textes FR et darija, et produits.
    Pour ajouter un produit : mettre la photo dans public/mobilier/ puis l'ajouter dans « produits » de la catégorie.
    Tant qu'une catégorie n'a aucun produit, sa page affiche un bloc « modèles bientôt en ligne » avec le bouton devis. */
 import type { Lang } from '@/lib/i18n';
@@ -15,27 +15,51 @@ export type Categorie = { slug: string; icon: string; img?: string; fr: Txt; ar:
 
 export const CATEGORIES: Categorie[] = [
   {
-    slug: 'canape', icon: 'ph-couch', img: '/services/ameublement.jpg',
-    fr: { menu: 'Canapé', titre: 'Canapés sur mesure', intro: 'Canapés droits, d’angle ou arrondis, fabriqués à vos dimensions dans la matière et la couleur de votre choix.', msg: 'Bonjour, je souhaite un devis pour un canapé sur mesure.' },
-    ar: { menu: 'كنابيات', titre: 'كنابيات على القياس', intro: 'كنابيات مستقيمة، ديال الركنة ولا مدورة، مصنوعة على القياس ديالك بالثوب واللون لي بغيتي.', msg: 'السلام، بغيت عرض الثمن ديال كنبة على القياس.' },
+    slug: 'salons', icon: 'ph-couch', img: '/services/tableaux.jpg',
+    fr: { menu: 'Salons', titre: 'Salons sur mesure', intro: 'Salons d’angle, salons en U et salons marocains, dessinés pour la taille exacte de votre pièce.', msg: 'Bonjour, je souhaite un devis pour un salon sur mesure.' },
+    ar: { menu: 'صالونات', titre: 'صالونات على القياس', intro: 'صالونات ديال الركنة، على شكل U ولا مغربية، مرسومين على القياس ديال البيت ديالك.', msg: 'السلام، بغيت عرض الثمن ديال صالون على القياس.' },
     produits: [],
   },
   {
-    slug: 'fauteuil', icon: 'ph-armchair',
-    fr: { menu: 'Fauteuil', titre: 'Fauteuils sur mesure', intro: 'Fauteuils d’appoint, bergères ou fauteuils club, assortis à votre canapé et à votre décor.', msg: 'Bonjour, je souhaite un devis pour un fauteuil sur mesure.' },
-    ar: { menu: 'فوتويات', titre: 'فوتويات على القياس', intro: 'فوتويات صغار، بيرجير ولا كلوب، كيمشيو مع الكنبة والديكور ديالك.', msg: 'السلام، بغيت عرض الثمن ديال فوتوي على القياس.' },
+    slug: 'canapes-fauteuils', icon: 'ph-armchair', img: '/services/ameublement.jpg',
+    fr: { menu: 'Canapés et fauteuils', titre: 'Canapés et fauteuils', intro: 'Canapés, fauteuils, poufs et banquettes, dans la matière et la couleur qui vont avec votre décor.', msg: 'Bonjour, je souhaite un devis pour un canapé ou un fauteuil sur mesure.' },
+    ar: { menu: 'كنابيات وفوتويات', titre: 'كنابيات وفوتويات', intro: 'كنابيات، فوتويات، بوفات وبنكات، بالثوب واللون لي كيمشيو مع الديكور ديالك.', msg: 'السلام، بغيت عرض الثمن ديال كنبة ولا فوتوي على القياس.' },
     produits: [],
   },
   {
-    slug: 'salon', icon: 'ph-lamp', img: '/services/tableaux.jpg',
-    fr: { menu: 'Salon', titre: 'Salons sur mesure', intro: 'Salons marocains et salons modernes, pensés pour la taille de votre pièce, des banquettes aux coussins.', msg: 'Bonjour, je souhaite un devis pour un salon sur mesure.' },
-    ar: { menu: 'صالونات', titre: 'صالونات على القياس', intro: 'صالونات مغربية وعصرية، على قد البيت ديالك، من السداري حتى للمخدات.', msg: 'السلام، بغيت عرض الثمن ديال صالون على القياس.' },
+    slug: 'tables', icon: 'ph-fork-knife',
+    fr: { menu: 'Tables', titre: 'Tables sur mesure', intro: 'Tables basses, tables de salle à manger et tables d’appoint, aux dimensions de votre espace.', msg: 'Bonjour, je souhaite un devis pour une table sur mesure.' },
+    ar: { menu: 'طوابل', titre: 'طوابل على القياس', intro: 'طوابل صغار ديال الصالون، طوابل ديال الماكلة وطوابل جانبية، على قد البلاصة ديالك.', msg: 'السلام، بغيت عرض الثمن ديال طابلة على القياس.' },
     produits: [],
   },
   {
-    slug: 'chambre-a-coucher', icon: 'ph-bed',
-    fr: { menu: 'Chambre à coucher', titre: 'Chambres à coucher', intro: 'Lits, têtes de lit, tables de chevet et rangements fabriqués sur mesure, assortis à votre habillage mural.', msg: 'Bonjour, je souhaite un devis pour une chambre à coucher sur mesure.' },
-    ar: { menu: 'بيوت النعاس', titre: 'بيوت النعاس', intro: 'ناموسيات، رؤوس الناموسية، طوابل صغار وخزاين مصنوعين على القياس، كيمشيو مع تلبيس الحيط.', msg: 'السلام، بغيت عرض الثمن ديال بيت النعاس على القياس.' },
+    slug: 'chaises', icon: 'ph-chair',
+    fr: { menu: 'Chaises', titre: 'Chaises', intro: 'Chaises de salle à manger assorties à votre table, en bois, tissu ou velours.', msg: 'Bonjour, je souhaite un devis pour des chaises.' },
+    ar: { menu: 'كراسي', titre: 'كراسي', intro: 'كراسي ديال الماكلة كيمشيو مع الطابلة ديالك، بالخشب، الثوب ولا القطيفة.', msg: 'السلام، بغيت عرض الثمن ديال الكراسي.' },
+    produits: [],
+  },
+  {
+    slug: 'chambre', icon: 'ph-bed',
+    fr: { menu: 'Chambre', titre: 'Chambre à coucher', intro: 'Lits, têtes de lit, commodes et tables de chevet fabriqués sur mesure, assortis à votre habillage mural.', msg: 'Bonjour, je souhaite un devis pour une chambre à coucher sur mesure.' },
+    ar: { menu: 'بيت النعاس', titre: 'بيت النعاس', intro: 'ناموسيات، رؤوس الناموسية، كومودات وطوابل صغار مصنوعين على القياس، كيمشيو مع تلبيس الحيط.', msg: 'السلام، بغيت عرض الثمن ديال بيت النعاس على القياس.' },
+    produits: [],
+  },
+  {
+    slug: 'meubles', icon: 'ph-books',
+    fr: { menu: 'Meubles', titre: 'Meubles de rangement', intro: 'Consoles, buffets et bibliothèques qui structurent une pièce et prolongent votre mur décoratif.', msg: 'Bonjour, je souhaite un devis pour un meuble sur mesure.' },
+    ar: { menu: 'أثاث', titre: 'أثاث ديال الترتيب', intro: 'كونسولات، بوفيات ومكتبات كيعطيو شكل للبيت وكيكملو الحيط ديالك.', msg: 'السلام، بغيت عرض الثمن ديال أثاث على القياس.' },
+    produits: [],
+  },
+  {
+    slug: 'deco', icon: 'ph-flower-tulip',
+    fr: { menu: 'Déco', titre: 'Décoration', intro: 'Miroirs, tableaux et objets choisis pour finir votre intérieur.', msg: 'Bonjour, je souhaite un devis pour un objet de décoration.' },
+    ar: { menu: 'ديكور', titre: 'ديكور', intro: 'مرايات، لوحات وحوايج مختارين باش تكمل الديكور ديال الدار.', msg: 'السلام، بغيت عرض الثمن ديال حاجة ديال الديكور.' },
+    produits: [],
+  },
+  {
+    slug: 'jardin', icon: 'ph-tree',
+    fr: { menu: 'Jardin', titre: 'Jardin et terrasse', intro: 'Ensembles d’extérieur, tables et transats pour profiter de votre terrasse ou de votre jardin.', msg: 'Bonjour, je souhaite un devis pour du mobilier de jardin.' },
+    ar: { menu: 'جردة', titre: 'الجردة والتراس', intro: 'طقومات برا، طوابل وكراسي ديال الشمس باش تستافد من التراس ولا الجردة ديالك.', msg: 'السلام، بغيت عرض الثمن ديال أثاث الجردة.' },
     produits: [],
   },
 ];

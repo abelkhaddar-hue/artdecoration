@@ -1,0 +1,32 @@
+/* En-tête et menu communs à l'accueil et aux pages mobilier.
+   Sur l'accueil le menu est ouvert/fermé par lib/artdeco-engine.js, ailleurs par MenuToggle. */
+import { DICT, type Lang } from '@/lib/i18n';
+import { CATEGORIES, catHref, homeOf, CAT_TXT } from '@/lib/catalogue';
+
+export default function SiteNav({ lang, current = 'home', langHref }: { lang: Lang; current?: string; langHref?: string }) {
+  const t = DICT[lang];
+  const home = homeOf(lang);
+  const anchor = (h: string) => (current === 'home' ? h : `${home}${h}`);
+  return (
+    <>
+      <header className="nav" aria-label={t.navAria}>
+        <a className="brand" href={current === 'home' ? '#top' : home} aria-label={t.homeAria}><img className="logo-mark" src="/logo-mark.svg" alt="" width="448" height="598" /></a>
+        <a className="lang-link caption-3" href={langHref || t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
+        <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>
+      </header>
+
+      <nav className="menu" id="menu" aria-label="Menu" aria-hidden="true">
+        <ul>
+          <li><a className="heading-3" href={anchor('#top')} aria-current={current === 'home' ? 'page' : undefined}>{t.mHome}</a></li>
+          <li><a className="heading-3" href={anchor('#composer')}>{t.mComposer}</a></li>
+          <li><a className="heading-3" href={anchor('#simulateur')}>{t.mSim}</a></li>
+          <li><a className="heading-3" href={anchor('#inspirations')}>{t.mInsp}</a></li>
+          <li className="menu-group caption-3 muted" aria-hidden="true">{CAT_TXT[lang].menuGroup}</li>
+          {CATEGORIES.map(c => (
+            <li key={c.slug}><a className="heading-3" href={catHref(lang, c.slug)} aria-current={current === c.slug ? 'page' : undefined}>{c[lang].menu}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </>
+  );
+}

@@ -3,6 +3,8 @@
 import { DICT, type Lang } from '@/lib/i18n';
 import { WHATSAPP_NUMBER } from '@/lib/contact';
 import InstaGrid from '@/components/InstaGrid';
+import SiteNav from '@/components/SiteNav';
+import SiteFooter from '@/components/SiteFooter';
 
 export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   const t = DICT[lang];
@@ -10,20 +12,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     <>
 <a className="skip" href="#main">{t.skip}</a>
 
-<header className="nav" aria-label={t.navAria}>
-  <a className="brand" href="#top" aria-label={t.homeAria}><img className="logo-mark" src="/logo-mark.svg" alt="" width="448" height="598" /></a>
-  <a className="lang-link caption-3" href={t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
-  <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>
-</header>
-
-<nav className="menu" id="menu" aria-label="Menu" aria-hidden="true">
-  <ul>
-    <li><a className="heading-2" href="#top" aria-current="page">{t.mHome}</a></li>
-    <li><a className="heading-2" href="#composer">{t.mComposer}</a></li>
-    <li><a className="heading-2" href="#simulateur">{t.mSim}</a></li>
-    <li><a className="heading-2" href="#inspirations">{t.mInsp}</a></li>
-  </ul>
-</nav>
+<SiteNav lang={lang} />
 
 <main id="main">
 
@@ -338,26 +327,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
 
 </main>
 
-<footer>
-  <div className="wrap">
-    <div className="foot">
-      <span className="logo"><img className="logo-img" src="/logo-mark.svg" alt="Be Interior" width="448" height="598" /></span>
-      <div className="soc">
-        <a className="icon-link" href="https://www.instagram.com/beinterior.art/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
-        <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>
-        <a className="icon-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
-      </div>
-      <div className="end">
-        <span className="body-5">{t.ready}</span>
-        <a className="btn btn-ghost button-sm" href="#simulateur">{t.talk}</a>
-      </div>
-    </div>
-    <div className="foot-bottom">
-      <span className="caption-5 muted">{t.rights}</span>
-      <nav aria-label={t.legalAria}><a className="caption-5" href="/mentions">{t.legal}</a><a className="caption-5" href="/mentions#confidentialite">{t.privacy}</a><a className="caption-5 foot-login" href="/atelier"><i className="ph ph-sign-in" aria-hidden="true"></i>{t.loginShort}</a></nav>
-    </div>
-  </div>
-</footer>
+<SiteFooter lang={lang} onHome />
 
 {/* Mur agrandi */}
 <dialog id="wall-zoom" aria-labelledby="wz-title">

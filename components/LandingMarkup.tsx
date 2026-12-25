@@ -159,12 +159,14 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     </div>
     <div className="srv-grid">
       {[
-        { k: 'art', icon: 'ph-frame-corners', title: t.srvArtTitle, desc: t.srvArtDesc, p1: t.srvArtP1, p2: t.srvArtP2, msg: t.srvArtMsg },
-        { k: 'fur', icon: 'ph-armchair', title: t.srvFurTitle, desc: t.srvFurDesc, p1: t.srvFurP1, p2: t.srvFurP2, msg: t.srvFurMsg },
+        { k: 'art', icon: 'ph-frame-corners', img: '/services/tableaux.jpg', pos: 'center 38%', alt: t.srvArtAlt, title: t.srvArtTitle, desc: t.srvArtDesc, p1: t.srvArtP1, p2: t.srvArtP2, msg: t.srvArtMsg },
+        { k: 'fur', icon: 'ph-armchair', img: '/services/ameublement.jpg', pos: 'center 65%', alt: t.srvFurAlt, title: t.srvFurTitle, desc: t.srvFurDesc, p1: t.srvFurP1, p2: t.srvFurP2, msg: t.srvFurMsg },
       ].map(x => (
         <article className="srv-card reveal" key={x.k}>
-          {/* Visuel provisoire (icône) en attendant les photos des réalisations */}
-          <div className="srv-visual" aria-hidden="true"><i className={`ph ${x.icon}`}></i></div>
+          {/* Photo du service, ou icône provisoire en attendant la photo */}
+          {x.img
+            ? <div className="srv-visual"><img src={x.img} alt={x.alt} width="1400" height="1400" style={{ objectPosition: x.pos }} loading="lazy" decoding="async" /></div>
+            : <div className="srv-visual" aria-hidden="true"><i className={`ph ${x.icon}`}></i></div>}
           <div className="srv-text">
             <h3 className="heading-5">{x.title}</h3>
             <p className="body-6 muted">{x.desc}</p>

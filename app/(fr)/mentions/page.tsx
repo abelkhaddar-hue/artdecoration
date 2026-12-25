@@ -32,8 +32,8 @@ export default function Mentions() {
   return (
     <div className={s.page}>
       <header className={s.top}>
-        <Link className={s.back} href="/fr"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;accueil</Link>
-        <Link className={s.back} href="/" hrefLang="ar" lang="ar">العربية</Link>
+        <Link className={s.back} href="/"><i className="ph ph-arrow-left" aria-hidden="true"></i>Retour à l&apos;accueil</Link>
+        <Link className={s.back} href="/ar" hrefLang="ar" lang="ar">العربية</Link>
       </header>
 
       <div className={s.layout}>
@@ -143,7 +143,7 @@ export default function Mentions() {
             <p>Une question sur ces mentions ou sur vos données ?</p>
             <div className={s.ctas}>
               <a className="btn btn-wa button-md" href="https://wa.me/212645607364" target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo"></i>Écrire sur WhatsApp</a>
-              <Link className="btn btn-soft button-md" href="/fr"><i className="ph ph-arrow-left"></i>Retour à l&apos;accueil</Link>
+              <Link className="btn btn-soft button-md" href="/"><i className="ph ph-arrow-left"></i>Retour à l&apos;accueil</Link>
             </div>
           </section>
         </main>

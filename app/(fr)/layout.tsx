@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Be Interior · Habillage mural sur mesure, devis par WhatsApp',
   description: 'Composez votre mur en pièces miroir et teinte : dimensions, finitions, alternances. Envoyez votre composition par WhatsApp et recevez un devis.',
   icons: { icon: '/icon.svg' },
-  alternates: { canonical: '/fr', languages: { ar: '/', fr: '/fr', 'x-default': '/' } },
+  alternates: { canonical: '/', languages: { ar: '/ar', fr: '/', 'x-default': '/' } },
   openGraph: {
     type: 'website',
     locale: 'fr_FR',

@@ -2,6 +2,7 @@
    Les zones dynamiques (configurateur, aperçus, 3D, devis) sont remplies par lib/artdeco-engine.js. */
 import { DICT, type Lang } from '@/lib/i18n';
 import { WHATSAPP_NUMBER } from '@/lib/contact';
+import InstaGrid from '@/components/InstaGrid';
 
 export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   const t = DICT[lang];
@@ -331,7 +332,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <h2 className="heading-5" id="insp-title">#design</h2>
       <a className="caption-3" href="https://www.instagram.com/beinterior.art/" target="_blank" rel="noopener"><i className="ph ph-instagram-logo" style={{fontSize:'18px'}}></i>{t.insta}</a>
     </div>
-    <div className="grid4" id="insp-grid"></div>
+    <InstaGrid label={t.instaPost} />
   </div>
 </section>
 

@@ -821,3 +821,4 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 .srv-push{padding-top:0}
 .box-push{padding-top:var(--s800)}
 @media (max-width:900px){.srv-push{padding-top:0}.box-push{padding-top:var(--s600)}}
+a.insp-card{display:block;text-decoration:none;color:inherit}

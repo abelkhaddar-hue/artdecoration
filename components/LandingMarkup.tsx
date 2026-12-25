@@ -150,6 +150,36 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   </div>
 </section>
 
+{/* PUSH SERVICES : tableaux décoratifs et ameublement sur mesure */}
+<section className="srv-push" id="services" aria-labelledby="srv-title">
+  <div className="wrap">
+    <div className="srv-head reveal">
+      <p className="box-tag caption-3"><i className="ph ph-sparkle" aria-hidden="true"></i>{t.srvEyebrow}</p>
+      <h2 className="heading-3" id="srv-title">{t.srvTitle}</h2>
+    </div>
+    <div className="srv-grid">
+      {[
+        { k: 'art', icon: 'ph-frame-corners', title: t.srvArtTitle, desc: t.srvArtDesc, p1: t.srvArtP1, p2: t.srvArtP2, msg: t.srvArtMsg },
+        { k: 'fur', icon: 'ph-armchair', title: t.srvFurTitle, desc: t.srvFurDesc, p1: t.srvFurP1, p2: t.srvFurP2, msg: t.srvFurMsg },
+      ].map(x => (
+        <article className="srv-card reveal" key={x.k}>
+          {/* Visuel provisoire (icône) en attendant les photos des réalisations */}
+          <div className="srv-visual" aria-hidden="true"><i className={`ph ${x.icon}`}></i></div>
+          <div className="srv-text">
+            <h3 className="heading-5">{x.title}</h3>
+            <p className="body-6 muted">{x.desc}</p>
+            <ul className="box-points body-5">
+              <li><i className="ph ph-check-circle" aria-hidden="true"></i>{x.p1}</li>
+              <li><i className="ph ph-check-circle" aria-hidden="true"></i>{x.p2}</li>
+            </ul>
+            <a className="btn btn-wa button-md srv-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(x.msg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.srvCta}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
 {/* TAGLINE */}
 
 {/* CONFIGURATEUR */}

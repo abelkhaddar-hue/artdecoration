@@ -800,3 +800,18 @@ html[dir="rtl"] .brand,html[dir="rtl"] .foot .logo{direction:ltr}
 
 /* Pied de page (ordinateur) : symbole collé au bord (à droite en darija, à gauche en français) */
 @media (min-width:901px){.foot .logo{justify-self:start}}
+
+/* Push services : tableaux décoratifs et ameublement sur mesure */
+.srv-push{padding:var(--s800) 0 0}
+.srv-head{display:flex;flex-direction:column;gap:var(--s100);margin-bottom:var(--s400)}
+.srv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s300)}
+.srv-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:var(--s100);overflow:hidden}
+.srv-visual{aspect-ratio:16/9;border-radius:16px;background:#F7EFE2;display:grid;place-items:center;color:#9C7742;font-size:80px}
+.srv-text{display:flex;flex-direction:column;gap:var(--s100);padding:var(--s300) var(--s200) var(--s200);flex:1}
+.srv-cta{margin-top:auto;align-self:flex-start;box-shadow:0 8px 20px rgba(31,122,77,.28)}
+.srv-text .box-points{margin-bottom:var(--s200)}
+@media (max-width:900px){
+  .srv-push{padding-top:var(--s600)}
+  .srv-grid{grid-template-columns:1fr}
+  .srv-cta{align-self:stretch}
+}

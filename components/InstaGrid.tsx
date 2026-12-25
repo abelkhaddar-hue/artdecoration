@@ -16,7 +16,10 @@ async function lirePosts(): Promise<Post[]> {
     if (!r.ok) return [];
     const j = await r.json();
     const posts: Post[] = Array.isArray(j) ? j : Array.isArray(j?.posts) ? j.posts : [];
-    return posts.slice(0, 4);
+    // Vidéos (reels) d'abord, puis photos et galeries, chaque groupe du plus récent au plus ancien
+    const videos = posts.filter(p => p.mediaType === 'VIDEO');
+    const autres = posts.filter(p => p.mediaType !== 'VIDEO');
+    return [...videos, ...autres].slice(0, 4);
   } catch {
     return [];
   }
@@ -32,7 +35,10 @@ export default async function InstaGrid({ label }: { label: string }) {
         const alt = (p.prunedCaption || p.caption || label).slice(0, 120);
         return (
           <a key={p.id} className="insp-card reveal" href={p.permalink || 'https://www.instagram.com/beinterior.art/'} target="_blank" rel="noopener" aria-label={`${label} : ${alt}`}>
-            <div className="im"><img src={src} alt={alt} loading="lazy" decoding="async" /></div>
+            <div className="im"><img src={src} alt={alt} loading="lazy" decoding="async" />
+              {p.mediaType === 'VIDEO' && <span className="insp-play" aria-hidden="true"><i className="ph ph-play"></i></span>}
+              {p.mediaType === 'CAROUSEL_ALBUM' && <span className="insp-play" aria-hidden="true"><i className="ph ph-copy"></i></span>}
+            </div>
           </a>
         );
       })}

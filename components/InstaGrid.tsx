@@ -1,6 +1,6 @@
 /* Grille #design : les 4 derniers posts Instagram de @beinterior.art, via le flux Behold (behold.so).
    Lien du flux dans la variable BEHOLD_FEED_URL (Vercel). Sans flux ou en cas d'erreur, la grille reste vide
-   et lib/artdeco-engine.js y met les 4 photos d'inspiration habituelles. Le flux est relu au plus une fois par heure. */
+   et lib/artdeco-engine.js y met les 4 photos d'inspiration habituelles. Le flux est relu au plus toutes les 10 minutes. */
 
 type Size = { mediaUrl?: string };
 type Post = {
@@ -12,7 +12,9 @@ async function lirePosts(): Promise<Post[]> {
   const url = process.env.BEHOLD_FEED_URL;
   if (!url) return [];
   try {
-    const r = await fetch(url, { next: { revalidate: 3600 } });
+    // FLUX_VERSION : changer ce numéro force le site à relire tout de suite les posts (vide le cache)
+    const FLUX_VERSION = 2;
+    const r = await fetch(`${url}${url.includes('?') ? '&' : '?'}v=${FLUX_VERSION}`, { next: { revalidate: 600 } });
     if (!r.ok) return [];
     const j = await r.json();
     const posts: Post[] = Array.isArray(j) ? j : Array.isArray(j?.posts) ? j.posts : [];

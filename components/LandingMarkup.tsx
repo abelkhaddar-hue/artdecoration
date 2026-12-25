@@ -329,7 +329,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   <div className="wrap">
     <div className="insp-head reveal">
       <h2 className="heading-5" id="insp-title">#design</h2>
-      <a className="caption-3" href="https://www.instagram.com/" target="_blank" rel="noopener"><i className="ph ph-instagram-logo" style={{fontSize:'18px'}}></i>{t.insta}</a>
+      <a className="caption-3" href="https://www.instagram.com/beinterior.art/" target="_blank" rel="noopener"><i className="ph ph-instagram-logo" style={{fontSize:'18px'}}></i>{t.insta}</a>
     </div>
     <div className="grid4" id="insp-grid"></div>
   </div>
@@ -342,7 +342,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     <div className="foot">
       <span className="logo"><img className="logo-img" src="/logo-mark.svg" alt="Be Interior" width="448" height="598" /></span>
       <div className="soc">
-        <a className="icon-link" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
+        <a className="icon-link" href="https://www.instagram.com/beinterior.art/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
         <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>
         <a className="icon-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
       </div>

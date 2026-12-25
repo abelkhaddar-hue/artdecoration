@@ -8,7 +8,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${turnstile}${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  "img-src 'self' blob: data: https://behold.pictures", // photos des posts Instagram (flux Behold)
   "font-src 'self'",
   `connect-src 'self' ${turnstile}`,
   `frame-src ${turnstile}`,

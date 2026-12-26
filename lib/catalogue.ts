@@ -29,7 +29,7 @@ export const CATEGORIES: Categorie[] = [
     produits: MOB['canapes-fauteuils'],
   },
   {
-    slug: 'chambre', icon: 'ph-bed', img: '/services/chambre.jpg', imgPos: 'center 58%',
+    slug: 'chambre', icon: 'ph-bed', img: '/services/chambre.jpg', imgPos: 'center 60%',
     fr: { menu: 'Chambre', titre: 'Chambre à coucher', intro: 'Lits, têtes de lit, commodes et tables de chevet fabriqués sur mesure, assortis à votre habillage mural.', msg: 'Bonjour, je souhaite un devis pour une chambre à coucher sur mesure.' },
     ar: { menu: 'بيت النعاس', titre: 'بيت النعاس', intro: 'ناموسيات، رؤوس الناموسية، كومودات وطوابل صغار مصنوعين على القياس، كيمشيو مع تلبيس الحيط.', msg: 'السلام، بغيت عرض الثمن ديال بيت النعاس على القياس.' },
     produits: MOB['chambre'],

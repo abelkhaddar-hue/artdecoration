@@ -49,7 +49,7 @@ export const CAT_TXT = {
     soonTitle: 'Nos modèles arrivent bientôt',
     soonText: 'En attendant, décrivez votre projet : dimensions, style, couleurs. L’atelier vous répond sur WhatsApp avec un devis.',
     onQuote: 'Prix sur devis', modelMsg: (n: string) => `Bonjour, je souhaite un devis pour le modèle ${n}.`,
-    home: 'Accueil', credit: 'Modèles Sketch Design, distribués par Be Interior.',
+    home: 'Accueil',
   },
   ar: {
     eyebrow: 'أثاث على القياس', cta: 'طلب عرض الثمن', ctaShort: 'عرض الثمن', menuGroup: 'الأثاث',
@@ -57,7 +57,7 @@ export const CAT_TXT = {
     soonTitle: 'الموديلات ديالنا جايين قريب',
     soonText: 'دابا، وصف لينا المشروع ديالك: القياسات، الستيل والألوان. الورشة كتجاوبك على واتساب بعرض الثمن.',
     onQuote: 'الثمن حسب الطلب', modelMsg: (n: string) => `السلام، بغيت عرض الثمن ديال الموديل ${n}.`,
-    home: 'الرئيسية', credit: 'موديلات Sketch Design، كتوزعهم Be Interior.',
+    home: 'الرئيسية',
   },
 } satisfies Record<Lang, unknown>;
 

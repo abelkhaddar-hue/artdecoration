@@ -31,8 +31,8 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                 <li><i className="ph ph-check-circle" aria-hidden="true"></i>{T.p2}</li>
                 <li><i className="ph ph-check-circle" aria-hidden="true"></i>{T.p3}</li>
               </ul>
-              <a className="btn btn-wa button-md cat-cta" href={wa(c.msg)} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
             </div>
+            <a className="btn btn-wa button-md cat-cta" href={wa(c.msg)} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
           </div>
         </section>
 

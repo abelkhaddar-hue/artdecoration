@@ -885,3 +885,7 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 .cat-page:has(.cat-hero.has-bg) .cat-list{margin-top:0}
 @media (max-width:900px){.cat-hero.has-bg{min-height:640px;padding:128px 0 var(--s600)}}
 .cat-hero.has-bg>.wrap{width:100%}
+.cat-hero-grid.no-img{row-gap:var(--s300)}
+.cat-hero.has-bg .cat-hero-grid{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s600);align-items:end}
+.cat-hero.has-bg .cat-cta{align-self:end}
+@media (max-width:900px){.cat-hero.has-bg .cat-hero-grid{grid-template-columns:1fr}.cat-hero.has-bg .cat-cta{align-self:stretch}}

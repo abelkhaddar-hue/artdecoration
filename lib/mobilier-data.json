@@ -2,673 +2,673 @@
  "salons": [
   {
    "ref": "SAL-001",
-   "nom": "Tamuda",
+   "nom": "Nova",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-001.jpg",
    "dims": "297 × 210 cm",
-   "nomAr": "تامودا"
+   "nomAr": "نوفا"
   },
   {
    "ref": "SAL-002",
-   "nom": "Mogador",
+   "nom": "Aurèle",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-002.jpg",
    "dims": "360 × 360 cm",
-   "nomAr": "موكادور"
+   "nomAr": "أوريل"
   },
   {
    "ref": "SAL-003",
-   "nom": "Atlas",
+   "nom": "Halo",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-003.jpg",
    "dims": "350 × 350 cm",
-   "nomAr": "أطلس"
+   "nomAr": "هالو"
   },
   {
    "ref": "SAL-004",
-   "nom": "Agafay GM Méridienne",
+   "nom": "Linea GM Méridienne",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-004.jpg",
    "dims": "445 × 230 cm",
-   "nomAr": "أكفاي GM ميريديان"
+   "nomAr": "لينيا GM ميريديان"
   },
   {
    "ref": "SAL-005",
-   "nom": "Agafay MM",
+   "nom": "Linea MM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-005.jpg",
    "dims": "325 × 325 cm",
-   "nomAr": "أكفاي MM"
+   "nomAr": "لينيا MM"
   },
   {
    "ref": "SAL-006",
-   "nom": "Zagora GM",
+   "nom": "Terra GM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-006.jpg",
    "dims": "440 × 360 cm",
-   "nomAr": "زاكورة GM"
+   "nomAr": "تيرا GM"
   },
   {
    "ref": "SAL-007",
-   "nom": "Zagora PM",
+   "nom": "Terra PM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-007.jpg",
    "dims": "370 × 190 cm",
-   "nomAr": "زاكورة PM"
+   "nomAr": "تيرا PM"
   },
   {
    "ref": "SAL-008",
-   "nom": "Ifrane GM",
+   "nom": "Nuvo GM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-008.jpg",
    "dims": "450 × 247 cm",
-   "nomAr": "إفران GM"
+   "nomAr": "نوفو GM"
   },
   {
    "ref": "SAL-009",
-   "nom": "Ifrane PM",
+   "nom": "Nuvo PM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-009.jpg",
    "dims": "360 × 225 cm",
-   "nomAr": "إفران PM"
+   "nomAr": "نوفو PM"
   },
   {
    "ref": "SAL-010",
-   "nom": "Tafraout",
+   "nom": "Arlo",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-010.jpg",
    "dims": "260 × 280 cm",
-   "nomAr": "تافراوت"
+   "nomAr": "آرلو"
   },
   {
    "ref": "SAL-011",
-   "nom": "Volubilis",
+   "nom": "Vela",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-011.jpg",
    "dims": "330 × 330 cm",
-   "nomAr": "وليلي"
+   "nomAr": "فيلا"
   },
   {
    "ref": "SAL-012",
-   "nom": "Saïdia",
+   "nom": "Ellis",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-012.jpg",
    "dims": "400 × 260 × 140 cm",
-   "nomAr": "السعيدية"
+   "nomAr": "إليس"
   },
   {
    "ref": "SAL-013",
-   "nom": "Oualidia",
+   "nom": "Rivo",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-013.jpg",
    "dims": "310 × 330 cm",
-   "nomAr": "الواليدية"
+   "nomAr": "ريفو"
   },
   {
    "ref": "SAL-014",
-   "nom": "Asilah",
+   "nom": "Otto",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-014.jpg",
    "dims": "315 × 315 cm",
-   "nomAr": "أصيلة"
+   "nomAr": "أوتو"
   },
   {
    "ref": "SAL-015",
-   "nom": "Dakhla",
+   "nom": "Kalia",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-015.jpg",
    "dims": "320 × 260 cm",
-   "nomAr": "الداخلة"
+   "nomAr": "كاليا"
   },
   {
    "ref": "SAL-016",
-   "nom": "Tanja",
+   "nom": "Mira",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-016.jpg",
    "dims": "360 × 265 cm",
-   "nomAr": "طنجة"
+   "nomAr": "ميرا"
   },
   {
    "ref": "SAL-017",
-   "nom": "Ourika",
+   "nom": "Lumen",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-017.jpg",
    "dims": "335 × 190 cm",
-   "nomAr": "أوريكا"
+   "nomAr": "لومن"
   },
   {
    "ref": "SAL-018",
-   "nom": "Larache GM",
+   "nom": "Noé GM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-018.jpg",
    "dims": "570 × 353 cm",
-   "nomAr": "العرائش GM"
+   "nomAr": "نوي GM"
   },
   {
    "ref": "SAL-019",
-   "nom": "Larache PM",
+   "nom": "Noé PM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-019.jpg",
    "dims": "350 × 290 cm",
-   "nomAr": "العرائش PM"
+   "nomAr": "نوي PM"
   },
   {
    "ref": "SAL-020",
-   "nom": "Essaouira GM",
+   "nom": "Oria GM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-020.jpg",
    "dims": "",
-   "nomAr": "الصويرة GM"
+   "nomAr": "أوريا GM"
   },
   {
    "ref": "SAL-021",
-   "nom": "Essaouira PM",
+   "nom": "Oria PM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-021.jpg",
    "dims": "300 × 220 cm",
-   "nomAr": "الصويرة PM"
+   "nomAr": "أوريا PM"
   },
   {
    "ref": "SAL-022",
-   "nom": "Imlil",
+   "nom": "Perle",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-022.jpg",
    "dims": "385 × 215 cm",
-   "nomAr": "إمليل"
+   "nomAr": "بيرل"
   },
   {
    "ref": "SAL-023",
-   "nom": "Merzouga GM",
+   "nom": "Azur GM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-023.jpg",
    "dims": "425 × 265 cm",
-   "nomAr": "مرزوكة GM"
+   "nomAr": "أزور GM"
   },
   {
    "ref": "SAL-024",
-   "nom": "Merzouga PM",
+   "nom": "Azur PM",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-024.jpg",
    "dims": "380 × 195 cm",
-   "nomAr": "مرزوكة PM"
+   "nomAr": "أزور PM"
   },
   {
    "ref": "SAL-025",
-   "nom": "Taghazout",
+   "nom": "Alma",
    "type": "Salon en L",
    "img": "/mobilier/salons/sal-025.jpg",
    "dims": "460 × 440 cm",
-   "nomAr": "تغازوت"
+   "nomAr": "ألما"
   },
   {
    "ref": "SAL-026",
-   "nom": "Mogador U",
+   "nom": "Aurèle U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-026.jpg",
    "dims": "360 × 600 × 360 cm",
-   "nomAr": "موكادور U"
+   "nomAr": "أوريل U"
   },
   {
    "ref": "SAL-027",
-   "nom": "Mogador Méridienne",
+   "nom": "Aurèle Méridienne",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-027.jpg",
    "dims": "",
-   "nomAr": "موكادور ميريديان"
+   "nomAr": "أوريل ميريديان"
   },
   {
    "ref": "SAL-028",
-   "nom": "Atlas U",
+   "nom": "Halo U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-028.jpg",
    "dims": "355 × 520 × 355 cm",
-   "nomAr": "أطلس U"
+   "nomAr": "هالو U"
   },
   {
    "ref": "SAL-029",
-   "nom": "Oualidia U",
+   "nom": "Rivo U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-029.jpg",
    "dims": "310 × 460 × 310 cm",
-   "nomAr": "الواليدية U"
+   "nomAr": "ريفو U"
   },
   {
    "ref": "SAL-030",
-   "nom": "Dakhla U",
+   "nom": "Kalia U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-030.jpg",
    "dims": "275 × 530 × 215 cm",
-   "nomAr": "الداخلة U"
+   "nomAr": "كاليا U"
   },
   {
    "ref": "SAL-031",
-   "nom": "Essaouira PM U",
+   "nom": "Oria PM U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-031.jpg",
    "dims": "",
-   "nomAr": "الصويرة PM U"
+   "nomAr": "أوريا PM U"
   },
   {
    "ref": "SAL-032",
-   "nom": "Merzouga GM U",
+   "nom": "Azur GM U",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-032.jpg",
    "dims": "265 × 550 × 265 cm",
-   "nomAr": "مرزوكة GM U"
+   "nomAr": "أزور GM U"
   },
   {
    "ref": "SAL-033",
-   "nom": "Merzouga Horizon",
+   "nom": "Azur Infini",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-033.jpg",
    "dims": "550 × 345 × 195 cm",
-   "nomAr": "مرزوكة الأفق"
+   "nomAr": "أزور إنفيني"
   },
   {
    "ref": "SAL-034",
-   "nom": "Merzouga Altitude",
+   "nom": "Azur Altitude",
    "type": "Salon en U",
    "img": "/mobilier/salons/sal-034.jpg",
    "dims": "265 × 550 × 195 cm",
-   "nomAr": "مرزوكة العلو"
+   "nomAr": "أزور ألتيتود"
   }
  ],
  "canapes-fauteuils": [
   {
    "ref": "CAN-001",
-   "nom": "Atlas",
+   "nom": "Halo",
    "type": "Canapé 3 places",
    "img": "/mobilier/canapes-fauteuils/can-001.jpg",
    "dims": "230 cm",
-   "nomAr": "أطلس"
+   "nomAr": "هالو"
   },
   {
    "ref": "CAN-002",
-   "nom": "Tadelakt GM",
+   "nom": "Orbit GM",
    "type": "Canapé 4 places 300 cm",
    "img": "/mobilier/canapes-fauteuils/can-002.jpg",
    "dims": "",
-   "nomAr": "تادلاكت GM"
+   "nomAr": "أوربيت GM"
   },
   {
    "ref": "CAN-003",
-   "nom": "Sabra",
+   "nom": "Eléa",
    "type": "Canapé 4 places 290 cm",
    "img": "/mobilier/canapes-fauteuils/can-003.jpg",
    "dims": "",
-   "nomAr": "الصبرة"
+   "nomAr": "إيليا"
   },
   {
    "ref": "CAN-004",
-   "nom": "Hanbel",
+   "nom": "Plume",
    "type": "Canapé 3 places 260 cm",
    "img": "/mobilier/canapes-fauteuils/can-004.jpg",
    "dims": "",
-   "nomAr": "الحنبل"
+   "nomAr": "بلوم"
   },
   {
    "ref": "CAN-005",
-   "nom": "Qamar",
+   "nom": "Selene",
    "type": "Canapé 3 places 215 cm",
    "img": "/mobilier/canapes-fauteuils/can-005.jpg",
    "dims": "",
-   "nomAr": "قمر"
+   "nomAr": "سيلين"
   },
   {
    "ref": "CAN-006",
-   "nom": "Cèdre",
+   "nom": "Teo",
    "type": "Canapé 3 places",
    "img": "/mobilier/canapes-fauteuils/can-006.jpg",
    "dims": "",
-   "nomAr": "الأرز"
+   "nomAr": "تيو"
   },
   {
    "ref": "CAN-007",
-   "nom": "Henné",
+   "nom": "Isla",
    "type": "Canapé 3 places",
    "img": "/mobilier/canapes-fauteuils/can-007.jpg",
    "dims": "240 × 120 cm",
-   "nomAr": "الحنة"
+   "nomAr": "إيسلا"
   },
   {
    "ref": "CAN-008",
-   "nom": "Fajr",
+   "nom": "Aube",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-008.jpg",
    "dims": "70 cm",
-   "nomAr": "فجر"
+   "nomAr": "أوب"
   },
   {
    "ref": "CAN-009",
-   "nom": "Sabra",
+   "nom": "Eléa",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-009.jpg",
    "dims": "120 × 90 cm",
-   "nomAr": "الصبرة"
+   "nomAr": "إيليا"
   },
   {
    "ref": "CAN-010",
-   "nom": "Hanbel",
+   "nom": "Plume",
    "type": "Fauteuil 1 place",
    "img": "/mobilier/canapes-fauteuils/can-010.jpg",
    "dims": "120 cm",
-   "nomAr": "الحنبل"
+   "nomAr": "بلوم"
   },
   {
    "ref": "CAN-011",
-   "nom": "Dune Pivotant",
+   "nom": "Orbe Pivotant",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-011.jpg",
    "dims": "90 cm",
-   "nomAr": "الكثيب دوّار"
+   "nomAr": "أورب دوّار"
   },
   {
    "ref": "CAN-012",
-   "nom": "Asilah",
+   "nom": "Otto",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-012.jpg",
    "dims": "95 cm",
-   "nomAr": "أصيلة"
+   "nomAr": "أوتو"
   },
   {
    "ref": "CAN-013",
-   "nom": "Zellige",
+   "nom": "Loop",
    "type": "Fauteuil 1 place",
    "img": "/mobilier/canapes-fauteuils/can-013.jpg",
    "dims": "90 cm",
-   "nomAr": "الزليج"
+   "nomAr": "لوب"
   },
   {
    "ref": "CAN-014",
-   "nom": "Babouche",
+   "nom": "Pom",
    "type": "Fauteuil pouf",
    "img": "/mobilier/canapes-fauteuils/can-014.jpg",
    "dims": "105 × 80 cm",
-   "nomAr": "البلغة"
+   "nomAr": "بوم"
   },
   {
    "ref": "CAN-015",
-   "nom": "Argan",
+   "nom": "Sunny",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-015.jpg",
    "dims": "80 cm",
-   "nomAr": "أركان"
+   "nomAr": "صني"
   },
   {
    "ref": "CAN-016",
-   "nom": "Argan XL",
+   "nom": "Sunny XL",
    "type": "Fauteuil d’extérieur",
    "img": "/mobilier/canapes-fauteuils/can-016.jpg",
    "dims": "80 cm",
-   "nomAr": "أركان XL"
+   "nomAr": "صني XL"
   },
   {
    "ref": "CAN-017",
-   "nom": "Qamar",
+   "nom": "Selene",
    "type": "Fauteuil 1 place",
    "img": "/mobilier/canapes-fauteuils/can-017.jpg",
    "dims": "90 cm",
-   "nomAr": "قمر"
+   "nomAr": "سيلين"
   },
   {
    "ref": "CAN-018",
-   "nom": "Safran",
+   "nom": "Ruby",
    "type": "Fauteuil",
    "img": "/mobilier/canapes-fauteuils/can-018.jpg",
    "dims": "90 × 90 cm",
-   "nomAr": "الزعفران"
+   "nomAr": "روبي"
   },
   {
    "ref": "CAN-019",
-   "nom": "Safran",
+   "nom": "Ruby",
    "type": "Fauteuil pouf",
    "img": "/mobilier/canapes-fauteuils/can-019.jpg",
    "dims": "",
-   "nomAr": "الزعفران"
+   "nomAr": "روبي"
   },
   {
    "ref": "CAN-020",
-   "nom": "Ambre",
+   "nom": "Sora",
    "type": "Fauteuil 1 place",
    "img": "/mobilier/canapes-fauteuils/can-020.jpg",
    "dims": "100 cm",
-   "nomAr": "العنبر"
+   "nomAr": "سورا"
   },
   {
    "ref": "CAN-021",
-   "nom": "Tadelakt",
+   "nom": "Orbit",
    "type": "Pouf",
    "img": "/mobilier/canapes-fauteuils/can-021.jpg",
    "dims": "105 cm",
-   "nomAr": "تادلاكت"
+   "nomAr": "أوربيت"
   },
   {
    "ref": "CAN-022",
-   "nom": "Hanbel",
+   "nom": "Plume",
    "type": "Pouf",
    "img": "/mobilier/canapes-fauteuils/can-022.jpg",
    "dims": "75 cm",
-   "nomAr": "الحنبل"
+   "nomAr": "بلوم"
   },
   {
    "ref": "CAN-023",
-   "nom": "Nila",
+   "nom": "Pebble",
    "type": "Pouf",
    "img": "/mobilier/canapes-fauteuils/can-023.jpg",
    "dims": "Ø 80 cm",
-   "nomAr": "النيلة"
+   "nomAr": "بيبل"
   },
   {
    "ref": "CAN-024",
-   "nom": "Safran",
+   "nom": "Ruby",
    "type": "Pouf",
    "img": "/mobilier/canapes-fauteuils/can-024.jpg",
    "dims": "70 × 50 cm",
-   "nomAr": "الزعفران"
+   "nomAr": "روبي"
   },
   {
    "ref": "CAN-025",
-   "nom": "Bab",
+   "nom": "Arche",
    "type": "Banc",
    "img": "/mobilier/canapes-fauteuils/can-025.jpg",
    "dims": "120 cm",
-   "nomAr": "باب"
+   "nomAr": "آرش"
   },
   {
    "ref": "CAN-026",
-   "nom": "Riad",
+   "nom": "Ruban",
    "type": "Bench",
    "img": "/mobilier/canapes-fauteuils/can-026.jpg",
    "dims": "",
-   "nomAr": "رياض"
+   "nomAr": "روبان"
   },
   {
    "ref": "CAN-027",
-   "nom": "Mogador",
+   "nom": "Aurèle",
    "type": "Canapé 4 places 290 cm",
    "img": "/mobilier/canapes-fauteuils/can-027.jpg",
    "dims": "",
-   "nomAr": "موكادور"
+   "nomAr": "أوريل"
   },
   {
    "ref": "CAN-028",
-   "nom": "Zellige",
+   "nom": "Loop",
    "type": "Canapé 3 places 220 cm",
    "img": "/mobilier/canapes-fauteuils/can-028.jpg",
    "dims": "",
-   "nomAr": "الزليج"
+   "nomAr": "لوب"
   },
   {
    "ref": "CAN-029",
-   "nom": "Ambre",
+   "nom": "Sora",
    "type": "Canapé 3 places 265 cm",
    "img": "/mobilier/canapes-fauteuils/can-029.jpg",
    "dims": "",
-   "nomAr": "العنبر"
+   "nomAr": "سورا"
   }
  ],
  "chambre": [
   {
    "ref": "CHB-001",
-   "nom": "Layla",
+   "nom": "Ava",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-001.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "ليلى"
+   "nomAr": "آفا"
   },
   {
    "ref": "CHB-002",
-   "nom": "Najma",
+   "nom": "Mila",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-002.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "نجمة"
+   "nomAr": "ميلا"
   },
   {
    "ref": "CHB-003",
-   "nom": "Sahar",
+   "nom": "Elio",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-003.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "سحر"
+   "nomAr": "إيليو"
   },
   {
    "ref": "CHB-004",
-   "nom": "Kawkab",
+   "nom": "Astra",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-004.jpg",
    "dims": "90 × 200 cm",
-   "nomAr": "كوكب"
+   "nomAr": "أسترا"
   },
   {
    "ref": "CHB-005",
-   "nom": "Nour",
+   "nom": "Lune",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-005.jpg",
    "dims": "140 × 200 cm",
-   "nomAr": "نور"
+   "nomAr": "لون"
   },
   {
    "ref": "CHB-006",
-   "nom": "Hilal",
+   "nom": "Nyla",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-006.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "هلال"
+   "nomAr": "نايلا"
   },
   {
    "ref": "CHB-007",
-   "nom": "Sama",
+   "nom": "Romy",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-007.jpg",
    "dims": "90 × 200 cm",
-   "nomAr": "سما"
+   "nomAr": "رومي"
   },
   {
    "ref": "CHB-008",
-   "nom": "Sakina",
+   "nom": "Zen",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-008.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "سكينة"
+   "nomAr": "زين"
   },
   {
    "ref": "CHB-009",
-   "nom": "Nasma",
+   "nom": "Duo",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-009.jpg",
    "dims": "90 × 200 cm",
-   "nomAr": "نسمة"
+   "nomAr": "دويو"
   },
   {
    "ref": "CHB-010",
-   "nom": "Thuraya",
+   "nom": "Velvet",
    "type": "Lit",
    "img": "/mobilier/chambre/chb-010.jpg",
    "dims": "160 × 200 cm",
-   "nomAr": "ثريا"
+   "nomAr": "فيلفيت"
   }
  ],
  "chaises": [
   {
    "ref": "CHA-001",
-   "nom": "Laurier",
+   "nom": "Lou",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-001.jpg",
    "dims": "50 cm",
-   "nomAr": "الرند"
+   "nomAr": "لو"
   },
   {
    "ref": "CHA-002",
-   "nom": "Jasmin",
+   "nom": "Clara",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-002.jpg",
    "dims": "55 cm",
-   "nomAr": "الياسمين"
+   "nomAr": "كلارا"
   },
   {
    "ref": "CHA-003",
-   "nom": "Lavande",
+   "nom": "Cleo",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-003.jpg",
    "dims": "55 cm",
-   "nomAr": "الخزامى"
+   "nomAr": "كليو"
   },
   {
    "ref": "CHA-004",
-   "nom": "Iris",
+   "nom": "Lina",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-004.jpg",
    "dims": "70 cm",
-   "nomAr": "السوسن"
+   "nomAr": "لينا"
   },
   {
    "ref": "CHA-005",
-   "nom": "Néroli",
+   "nom": "Flora",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-005.jpg",
    "dims": "55 cm",
-   "nomAr": "الزهر"
+   "nomAr": "فلورا"
   },
   {
    "ref": "CHA-006",
-   "nom": "Camélia",
+   "nom": "Kira",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-006.jpg",
    "dims": "",
-   "nomAr": "الكاميليا"
+   "nomAr": "كيرا"
   },
   {
    "ref": "CHA-007",
-   "nom": "Mimosa",
+   "nom": "Max",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-007.jpg",
    "dims": "50 cm",
-   "nomAr": "الميموزا"
+   "nomAr": "ماكس"
   },
   {
    "ref": "CHA-008",
-   "nom": "Mimosa Haute",
+   "nom": "Max Haute",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-008.jpg",
    "dims": "55 cm",
-   "nomAr": "الميموزا عالية"
+   "nomAr": "ماكس عالية"
   },
   {
    "ref": "CHA-009",
-   "nom": "Lila",
+   "nom": "Maya",
    "type": "Chaise",
    "img": "/mobilier/chaises/cha-009.jpg",
    "dims": "60 cm",
-   "nomAr": "ليلك"
+   "nomAr": "مايا"
   },
   {
    "ref": "CHA-010",
-   "nom": "Verveine",
+   "nom": "Nina",
    "type": "Chaise 1 place",
    "img": "/mobilier/chaises/cha-010.jpg",
    "dims": "55 cm",
-   "nomAr": "اللويزة"
+   "nomAr": "نينا"
   }
  ]
 }

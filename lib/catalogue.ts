@@ -27,39 +27,15 @@ export const CATEGORIES: Categorie[] = [
     produits: [],
   },
   {
-    slug: 'tables', icon: 'ph-fork-knife',
-    fr: { menu: 'Tables', titre: 'Tables sur mesure', intro: 'Tables basses, tables de salle à manger et tables d’appoint, aux dimensions de votre espace.', msg: 'Bonjour, je souhaite un devis pour une table sur mesure.' },
-    ar: { menu: 'طوابل', titre: 'طوابل على القياس', intro: 'طوابل صغار ديال الصالون، طوابل ديال الماكلة وطوابل جانبية، على قد البلاصة ديالك.', msg: 'السلام، بغيت عرض الثمن ديال طابلة على القياس.' },
-    produits: [],
-  },
-  {
-    slug: 'chaises', icon: 'ph-chair',
-    fr: { menu: 'Chaises', titre: 'Chaises', intro: 'Chaises de salle à manger assorties à votre table, en bois, tissu ou velours.', msg: 'Bonjour, je souhaite un devis pour des chaises.' },
-    ar: { menu: 'كراسي', titre: 'كراسي', intro: 'كراسي ديال الماكلة كيمشيو مع الطابلة ديالك، بالخشب، الثوب ولا القطيفة.', msg: 'السلام، بغيت عرض الثمن ديال الكراسي.' },
-    produits: [],
-  },
-  {
     slug: 'chambre', icon: 'ph-bed',
     fr: { menu: 'Chambre', titre: 'Chambre à coucher', intro: 'Lits, têtes de lit, commodes et tables de chevet fabriqués sur mesure, assortis à votre habillage mural.', msg: 'Bonjour, je souhaite un devis pour une chambre à coucher sur mesure.' },
     ar: { menu: 'بيت النعاس', titre: 'بيت النعاس', intro: 'ناموسيات، رؤوس الناموسية، كومودات وطوابل صغار مصنوعين على القياس، كيمشيو مع تلبيس الحيط.', msg: 'السلام، بغيت عرض الثمن ديال بيت النعاس على القياس.' },
     produits: [],
   },
   {
-    slug: 'meubles', icon: 'ph-books',
-    fr: { menu: 'Meubles', titre: 'Meubles de rangement', intro: 'Consoles, buffets et bibliothèques qui structurent une pièce et prolongent votre mur décoratif.', msg: 'Bonjour, je souhaite un devis pour un meuble sur mesure.' },
-    ar: { menu: 'أثاث', titre: 'أثاث ديال الترتيب', intro: 'كونسولات، بوفيات ومكتبات كيعطيو شكل للبيت وكيكملو الحيط ديالك.', msg: 'السلام، بغيت عرض الثمن ديال أثاث على القياس.' },
-    produits: [],
-  },
-  {
-    slug: 'deco', icon: 'ph-flower-tulip',
-    fr: { menu: 'Déco', titre: 'Décoration', intro: 'Miroirs, tableaux et objets choisis pour finir votre intérieur.', msg: 'Bonjour, je souhaite un devis pour un objet de décoration.' },
-    ar: { menu: 'ديكور', titre: 'ديكور', intro: 'مرايات، لوحات وحوايج مختارين باش تكمل الديكور ديال الدار.', msg: 'السلام، بغيت عرض الثمن ديال حاجة ديال الديكور.' },
-    produits: [],
-  },
-  {
-    slug: 'jardin', icon: 'ph-tree',
-    fr: { menu: 'Jardin', titre: 'Jardin et terrasse', intro: 'Ensembles d’extérieur, tables et transats pour profiter de votre terrasse ou de votre jardin.', msg: 'Bonjour, je souhaite un devis pour du mobilier de jardin.' },
-    ar: { menu: 'جردة', titre: 'الجردة والتراس', intro: 'طقومات برا، طوابل وكراسي ديال الشمس باش تستافد من التراس ولا الجردة ديالك.', msg: 'السلام، بغيت عرض الثمن ديال أثاث الجردة.' },
+    slug: 'chaises', icon: 'ph-chair',
+    fr: { menu: 'Chaises', titre: 'Chaises', intro: 'Chaises de salle à manger assorties à votre table, en bois, tissu ou velours.', msg: 'Bonjour, je souhaite un devis pour des chaises.' },
+    ar: { menu: 'كراسي', titre: 'كراسي', intro: 'كراسي ديال الماكلة كيمشيو مع الطابلة ديالك، بالخشب، الثوب ولا القطيفة.', msg: 'السلام، بغيت عرض الثمن ديال الكراسي.' },
     produits: [],
   },
 ];

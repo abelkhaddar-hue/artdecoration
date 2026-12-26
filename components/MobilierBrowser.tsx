@@ -21,6 +21,26 @@ export default function MobilierBrowser({ lang }: { lang: Lang }) {
     return () => window.removeEventListener('hashchange', read);
   }, []);
 
+  // En descendant dans la liste : la barre du haut se cache et seuls les filtres restent collés en haut.
+  // En remontant : la barre du haut revient.
+  useEffect(() => {
+    const root = document.documentElement;
+    let last = window.scrollY, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      const list = document.getElementById('mob-list');
+      const past = list ? y > list.offsetTop : false;
+      const menuOpen = document.querySelector('.menu-btn')?.getAttribute('aria-expanded') === 'true';
+      if (!past || menuOpen || y < last - 4) root.classList.remove('mob-nav-hidden');
+      else if (y > last + 4) root.classList.add('mob-nav-hidden');
+      last = y;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); root.classList.remove('mob-nav-hidden'); };
+  }, []);
+
   const pick = (slug: string) => {
     setSel(slug);
     history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`);

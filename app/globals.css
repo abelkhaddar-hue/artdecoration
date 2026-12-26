@@ -939,3 +939,10 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 a.menu-group{text-decoration:none}
 a.menu-group:hover{text-decoration:underline}
 @media (max-width:900px){.mob-filters{top:76px;padding:var(--s100) 0}.mob-section{padding-top:var(--s400)}.mob-section + .mob-section{padding-top:var(--s600)}}
+/* Page Mobilier : barre du haut cachée en descendant, filtres remontés en haut */
+.nav{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.mob-nav-hidden .nav{transform:translate(-50%,calc(-100% - var(--s300)))}
+.mob-filters{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.mob-nav-hidden .mob-filters{transform:translateY(-84px)}
+@media (max-width:900px){.mob-nav-hidden .mob-filters{transform:translateY(-76px)}}
+@media (prefers-reduced-motion:reduce){.nav,.mob-filters{transition:none}}

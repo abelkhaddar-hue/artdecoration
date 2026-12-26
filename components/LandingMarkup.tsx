@@ -24,7 +24,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <img src="/hero-b.jpg" alt={t.heroAlt} width="1280" height="720" fetchPriority="high" />
       {/* Vidéo d'ambiance en boucle, muette ; la photo reste affichée pendant le chargement et si le visiteur réduit les animations */}
       <video className="hero-video" poster="/hero-b.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-        <source src="/hero-b.mp4" type="video/mp4" />
+        <source src="/hero-loop.mp4" type="video/mp4" />
       </video>
     </div>
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}

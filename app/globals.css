@@ -948,3 +948,4 @@ a.menu-group:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.nav,.mob-filters{transition:none}}
 .foot-mail{color:inherit;text-decoration:none}
 .foot-mail:hover{text-decoration:underline}
+.hero .hero-visual img{object-position:center 40%}

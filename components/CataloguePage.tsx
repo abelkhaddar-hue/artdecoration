@@ -19,8 +19,9 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
       <MenuToggle ar={lang === 'ar'} />
 
       <main id="main" className="cat-page">
-        <section className="cat-hero">
-          <div className={`wrap cat-hero-grid${cat.img ? '' : ' no-img'}`}>
+        <section className={`cat-hero${cat.img ? ' has-bg' : ''}`}>
+          {cat.img && <div className="cat-hero-bg" aria-hidden="true"><img src={cat.img} alt="" width="1400" height="1400" fetchPriority="high" style={cat.imgPos ? { objectPosition: cat.imgPos } : undefined} /></div>}
+          <div className="wrap cat-hero-grid no-img">
             <div className="cat-hero-text">
               <p className="box-tag caption-3"><i className={`ph ${cat.icon}`} aria-hidden="true"></i>{T.eyebrow}</p>
               <h1 className="heading-2">{c.titre}</h1>
@@ -32,7 +33,6 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
               </ul>
               <a className="btn btn-wa button-md cat-cta" href={wa(c.msg)} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
             </div>
-            {cat.img && <div className="cat-hero-visual"><img src={cat.img} alt="" width="1400" height="1400" fetchPriority="high" style={cat.imgPos ? { objectPosition: cat.imgPos } : undefined} /></div>}
           </div>
         </section>
 

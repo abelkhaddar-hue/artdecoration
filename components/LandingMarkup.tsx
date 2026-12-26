@@ -5,6 +5,7 @@ import { WHATSAPP_NUMBER } from '@/lib/contact';
 import InstaGrid from '@/components/InstaGrid';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
+import HeroVideoPlay from '@/components/HeroVideoPlay';
 
 export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   const t = DICT[lang];
@@ -26,6 +27,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
       <video className="hero-video" poster="/hero-b.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
         <source src="/hero-loop.mp4" type="video/mp4" />
       </video>
+      <HeroVideoPlay />
     </div>
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
     {/* Accroche centrée sur la vidéo */}

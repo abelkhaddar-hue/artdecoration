@@ -916,7 +916,7 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 .meta-nav a:hover{background:rgba(0,0,0,.06)}
 .meta-nav a[aria-current="page"]{background:rgba(0,0,0,.08)}
 .meta-nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-@media (max-width:640px){.meta-nav{display:none}}
+@media (max-width:640px){.meta-nav{gap:0}.meta-nav a{padding:0 var(--s75)}}
 /* Page Mobilier : filtres et sections */
 .mob-list{padding-top:0}
 .mob-filters{position:sticky;top:84px;z-index:20;padding:var(--s200) 0;background:var(--sunk)}

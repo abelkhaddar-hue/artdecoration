@@ -142,36 +142,6 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   </div>
 </section>
 
-{/* PUSH PRODUIT : box 5 pièces teintées */}
-<section className="box-push" id="box" aria-labelledby="box-title">
-  <div className="wrap">
-    <div className="box-card reveal">
-      {/* Neige de fin d'année : flocons décoratifs derrière le contenu */}
-      <div className="box-snow" aria-hidden="true">
-        {Array.from({ length: 28 }, (_, i) => (
-          <span key={i} style={{ left: `${(i * 37) % 100}%`, width: `${4 + (i * 7) % 6}px`, height: `${4 + (i * 7) % 6}px`, animationDuration: `${7 + (i * 13) % 8}s`, animationDelay: `-${(i * 11) % 14}s`, opacity: .5 + ((i * 5) % 5) / 10 }} />
-        ))}
-      </div>
-      <div className="box-visual">
-        <img src="/box.jpg" alt={t.boxAlt} width="1200" height="1200" loading="lazy" decoding="async" />
-        <span className="box-offer caption-3"><i className="ph ph-seal-percent" aria-hidden="true"></i>{t.boxOffer}</span>
-        <span className="box-pricetag"><s className="box-old num" aria-label={t.boxOldLbl}>{t.boxOld}</s><span className="num">{t.boxPrice}</span></span>
-      </div>
-      <div className="box-text">
-        <p className="box-tag caption-3"><i className="ph ph-sparkle" aria-hidden="true"></i>{t.boxOffer}</p>
-        <h2 className="heading-3" id="box-title">{t.boxTitle}</h2>
-        <p className="body-3 muted">{t.boxDesc}</p>
-        <ul className="box-points body-5">
-          <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP1}</li>
-          <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP3}</li>
-          <li><i className="ph ph-check-circle" aria-hidden="true"></i>{t.boxP4}</li>
-        </ul>
-        <a className="btn btn-wa button-md box-cta" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.boxMsg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.boxCta}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 {/* TAGLINE */}
 
 {/* CONFIGURATEUR */}

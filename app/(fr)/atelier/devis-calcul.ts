@@ -18,6 +18,7 @@ export type Tarifs = {
   delai: string;
   conditions: string;
   fournisseur: Fournisseur;                                         // prix d'achat, pour le coût de revient (jamais sur le devis)
+  mobilier?: Record<string, number>;                                // notre prix de vente par modèle de mobilier (TTC, MAD)
 };
 
 /** Prix fournisseur (HT, MAD) : servent à calculer le coût de revient et la marge de chaque devis. */

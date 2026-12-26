@@ -6,6 +6,7 @@ import Link from 'next/link';
 import s from './atelier.module.css';
 import { EstimationPanel, TarifsPanel } from './Estimation';
 import Statistiques from './Statistiques';
+import Mobilier from './Mobilier';
 import { type Tarifs, type Estimation, type Config, avecDefauts } from './devis-calcul';
 
 type Statut = 'nouveau' | 'en cours' | 'traité';
@@ -35,9 +36,9 @@ export default function Atelier() {
   const [tarifsOk, setTarifsOk] = useState(true);
   const [showTarifs, setShowTarifs] = useState(false);
   const [estimId, setEstimId] = useState<number | null>(null);
-  const [rubrique, setRubrique] = useState<'demandes' | 'stats'>('demandes');
+  const [rubrique, setRubrique] = useState<'demandes' | 'stats' | 'mobilier'>('demandes');
   // Ouverture directe des statistiques depuis le simulateur (/atelier?r=stats)
-  useEffect(() => { if (new URLSearchParams(location.search).get('r') === 'stats') setRubrique('stats'); }, []);
+  useEffect(() => { const r = new URLSearchParams(location.search).get('r'); if (r === 'stats' || r === 'mobilier') setRubrique(r); }, []);
 
   const say = (t: string) => { setToast(t); setTimeout(() => setToast(''), 2400); };
 
@@ -133,9 +134,11 @@ export default function Atelier() {
             <div className={`${s.tabs} ${s.rubriques}`} role="tablist" aria-label="Rubriques">
               <button className={s.tab} role="tab" aria-selected={rubrique === 'demandes'} aria-pressed={rubrique === 'demandes'} onClick={() => setRubrique('demandes')}><i className="ph ph-tray"></i> Demandes</button>
               <button className={s.tab} role="tab" aria-selected={rubrique === 'stats'} aria-pressed={rubrique === 'stats'} onClick={() => setRubrique('stats')}><i className="ph ph-chart-bar"></i> Statistiques</button>
+              <button className={s.tab} role="tab" aria-selected={rubrique === 'mobilier'} aria-pressed={rubrique === 'mobilier'} onClick={() => setRubrique('mobilier')}><i className="ph ph-couch"></i> Mobilier</button>
               <Link className={s.tab} href="/atelier/simulateur" style={{ textDecoration: 'none' }}><i className="ph ph-sliders-horizontal"></i> Simulateur</Link>
             </div>
             {rubrique === 'stats' && view === 'list' && <Statistiques rows={rows} />}
+            {rubrique === 'mobilier' && view === 'list' && <Mobilier prix={tarifs.mobilier ?? {}} onSave={p => saveTarifs({ ...tarifs, mobilier: p })} />}
             {rubrique === 'demandes' && <>
             <div className={s.tabs} role="group" aria-label="Filtrer par statut">
               {FILTERS.map(([k, l]) => (

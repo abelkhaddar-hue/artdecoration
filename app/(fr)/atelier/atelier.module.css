@@ -148,3 +148,19 @@
 .waBtn:hover{background:#18633E}
 .waEnvoi{margin-top:var(--s200);padding:var(--s200);border-radius:12px;background:#E6F2EA;display:flex;flex-direction:column;gap:var(--s100)}
 .waEnvoi a:not(.btn){color:#1F7A4D;word-break:break-all}
+/* Rubrique Mobilier */
+.mob{display:flex;flex-direction:column;gap:var(--s100)}
+.mobBar{display:flex;justify-content:space-between;align-items:center;gap:var(--s200);flex-wrap:wrap}
+.mobSearch{width:260px;font-size:14px;line-height:20px;padding:var(--s50) var(--s100);border-radius:9999px}
+.mobList{list-style:none;margin:var(--s100) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--s100)}
+.mobItem{display:grid;grid-template-columns:96px minmax(0,1fr) 220px;gap:var(--s300);align-items:start;padding:var(--s200) var(--s300)}
+.mobItem .thumb{aspect-ratio:1;padding:var(--s50);background:#ececec}
+.mobMain{min-width:0}
+.mobDesc{margin-top:var(--s75);color:var(--muted)}
+.mobPrix{display:flex;flex-direction:column;gap:var(--s100)}
+.mobPrix > div,.mobPrix label{display:flex;flex-direction:column;gap:2px}
+.mobPrix b{font-size:18px;line-height:28px;font-weight:600;text-align:left}
+.mobPrix .input{font-size:14px;line-height:20px;padding:var(--s50) var(--s100)}
+.strike{text-decoration:line-through}
+.bad{border-color:var(--error)}
+@media (max-width:760px){.mobItem{grid-template-columns:72px minmax(0,1fr);gap:var(--s100) var(--s200);padding:var(--s200)}.mobPrix{grid-column:1/-1;flex-direction:row;gap:var(--s200)}.mobPrix > *{flex:1}.mobSearch{width:100%}.mobBar .row{width:100%}}

@@ -1,0 +1,500 @@
+{
+"SAL-001": {
+"prix": 11480,
+"ancien": 19000,
+"desc": "Douceur et maintien à la fois: le salon en L Adamo conjugue mousse de densité 33, système MG 4000 et socle en hêtre massif teinté noyer…",
+"fournisseur": "Adamo"
+},
+"SAL-002": {
+"prix": 26850,
+"ancien": 42200,
+"desc": "Toucher chaleureux de la bouclette, mousses HR35 et HR30, ouate généreuse et socle hêtre teinte noyer: le Bellagio est un salon en L…",
+"fournisseur": "Bellagio"
+},
+"SAL-003": {
+"prix": 19850,
+"ancien": 37670,
+"desc": "Confort structuré et design contemporain: le salon en L Bering superpose mousses HR35, HR30 et D22/3 plus une ouate de 300 g, sur un socle…",
+"fournisseur": "Bering"
+},
+"SAL-004": {
+"prix": 24800,
+"ancien": 31100,
+"desc": "Pensé pour durer, le Brooklyn GM Méridienne déploie 445 cm de confort: mousse HR35 italienne, mémoire de forme, plumes de canard et tissu…",
+"fournisseur": "Brooklyn GM Meridienne"
+},
+"SAL-005": {
+"prix": 22970,
+"ancien": 32700,
+"desc": "Mousse HR35 italienne, mousse mémoire et plumes de canard: le salon en L Brooklyn MM pousse le confort à un niveau d'exception, sur une…",
+"fournisseur": "Brooklyn MM"
+},
+"SAL-006": {
+"prix": 27950,
+"ancien": 42410,
+"desc": "Généreux et intemporel, le salon d’angle Cairo GM pose une assise en mousse HR35 sur une structure en bois massif et un piètement en…",
+"fournisseur": "Cairo GM"
+},
+"SAL-007": {
+"prix": 17500,
+"ancien": 24570,
+"desc": "Le salon en L Cairo PM condense le caractère du modèle Cairo dans un format de 370 x 190 cm: structure en bois massif, hêtre massif et…",
+"fournisseur": "Cairo PM"
+},
+"SAL-008": {
+"prix": 24900,
+"ancien": 33000,
+"desc": "Avec ses 450 x 247 cm, le salon en L Cloud GM installe un véritable havre de paix: mousse HR35 italienne, bois massif et piètement en…",
+"fournisseur": "Cloud GM"
+},
+"SAL-009": {
+"prix": 17990,
+"ancien": 27500,
+"desc": "Silhouette élégante et assises généreusement rembourrées de mousse italienne: le salon en L Cloud PM crée un coin de détente sophistiqué…",
+"fournisseur": "Cloud PM"
+},
+"SAL-010": {
+"prix": 13470,
+"ancien": 19900,
+"desc": "Robustesse et design contemporain: le salon en L Cooper associe structure en bois massif, mousse haute résilience et ressorts pour un…",
+"fournisseur": "Cooper"
+},
+"SAL-011": {
+"prix": 16900,
+"ancien": 33300,
+"desc": "Le salon en L Elite conjugue ressorts ensachés et mousse MG 4000 pour une assise haut de gamme, posée sur une structure en bois…",
+"fournisseur": "Elite"
+},
+"SAL-012": {
+"prix": 22950,
+"ancien": 36500,
+"desc": "Osez les motifs ethniques et graphiques: le salon d'angle Freedom donne du caractère à votre intérieur et se module à volonté pour…",
+"fournisseur": "Freedom"
+},
+"SAL-013": {
+"prix": 21895,
+"ancien": 34000,
+"desc": "Pensé pour les espaces de vie modernes, le salon en L Freeman enveloppe chaque assise de ressorts ensachés et de mousse HR, sur…",
+"fournisseur": "Freeman"
+},
+"SAL-014": {
+"prix": 19500,
+"ancien": 25740,
+"desc": "Avec ses mousses Ecolast 35 et 30 et son tissu anti-taches, le salon en L Hugo offre un confort équilibré sur une base en bois massif et hêtre…",
+"fournisseur": "Hugo"
+},
+"SAL-015": {
+"prix": 21950,
+"ancien": 33500,
+"desc": "Le salon en L Kris mise sur des mousses HR35 et HR30 importées d’Italie et le MG 4000 pour une assise moelleuse et réactive, portée…",
+"fournisseur": "Kris"
+},
+"SAL-016": {
+"prix": 19450,
+"ancien": 31100,
+"desc": "Esprit loft, confort technique: ce canapé d’angle de 360 x 265 cm combine ressorts ensachés, mousse densité 22 et ABS sous un…",
+"fournisseur": "Loft"
+},
+"SAL-017": {
+"prix": 15800,
+"ancien": 19980,
+"desc": "Pensé pour le quotidien, le salon en L Loren allie mousses HR35 et HR30, tissu anti-taches et socle en hêtre massif teinté noyer dans un…",
+"fournisseur": "Loren"
+},
+"SAL-018": {
+"prix": 38900,
+"ancien": 60400,
+"desc": "Le Nolita GM est le canapé d’angle XXL des grands séjours: 570 x 353 cm, mousses HR35 et HR30 italiennes, ressorts zigzag, ouate de 300…",
+"fournisseur": "Nolita GM"
+},
+"SAL-019": {
+"prix": 21500,
+"ancien": 38800,
+"desc": "Version intermédiaire de la collection Nolita, ce salon en L de 350 x 290 cm marie mousses italiennes HR35 et HR30, MG 4000 et revêtement…",
+"fournisseur": "Nolita PM"
+},
+"SAL-020": {
+"prix": 15980,
+"ancien": 20000,
+"desc": "Ressorts ensachés, mousse densité 33 et revêtement anti-taches: le salon en L Olika GM offre un coin détente sophistiqué de 4 mètres…",
+"fournisseur": "Olika GM"
+},
+"SAL-021": {
+"prix": 12850,
+"ancien": 16000,
+"desc": "Sophistiqué sans être encombrant, le salon en L Olika PM marie structure en bois massif, ressorts ensachés et revêtement anti-taches…",
+"fournisseur": "Olika PM"
+},
+"SAL-022": {
+"prix": 21900,
+"ancien": 37310,
+"desc": "Le canapé d’angle Opale conjugue une toile texturée anti-taches, des mousses haute résilience HR35 et HR30 et un socle en hêtre massif…",
+"fournisseur": "Opale"
+},
+"SAL-023": {
+"prix": 22850,
+"ancien": 38500,
+"desc": "Cocon de douceur signé Sky GM: mousse HR35 italienne, mousse mémoire et plume de canard, doubles sangles et toile anti-taches sur…",
+"fournisseur": "Sky GM"
+},
+"SAL-024": {
+"prix": 16450,
+"ancien": 30500,
+"desc": "Version plus contenue du Sky, ce salon en L de 380 x 195 cm offre la même assise moelleuse en mousse HR35 italienne, mémoire de forme…",
+"fournisseur": "Sky PM"
+},
+"SAL-025": {
+"prix": 34000,
+"ancien": 45900,
+"desc": "Grand format et confort haut de gamme: le salon en L Velart déploie 460 x 440 cm d’assise en mousses HR35, HR30 et D22/3, habillée d’un…",
+"fournisseur": "Velart"
+},
+"SAL-026": {
+"prix": 44800,
+"ancien": 80400,
+"desc": "Le salon en U Bellagio enveloppe toute la famille dans une bouclette anti-taches garnie de mousses HR35 et HR30 et d’ouate 300 g et 150…",
+"fournisseur": "Bellagio"
+},
+"SAL-027": {
+"prix": 41990,
+"ancien": 67430,
+"desc": "",
+"fournisseur": "Bellagio Meridienne"
+},
+"SAL-028": {
+"prix": 46800,
+"ancien": 63090,
+"desc": "Accueil généreux et caractère affirmé: le salon en U Bering combine mousses HR35 et HR30, ABS et ouate de 300 g sous un tissu…",
+"fournisseur": "Bering"
+},
+"SAL-029": {
+"prix": 36850,
+"ancien": 54000,
+"desc": "Sophistiqué et généreux, le salon en U Freeman épouse les formes du corps grâce à ses ressorts ensachés et sa mousse HR, avec six…",
+"fournisseur": "Freeman"
+},
+"SAL-030": {
+"prix": 37430,
+"ancien": 58820,
+"desc": "Version familiale du modèle Kris, ce salon en U de 275 x 530 x 215 cm marie mousses HR35 et HR30 importées d’Italie, MG 4000 et mousse…",
+"fournisseur": "Kris"
+},
+"SAL-031": {
+"prix": 19850,
+"ancien": 30000,
+"desc": "Compact pour un salon en U, l’Olika PM tient dans 420 x 220 cm et associe ressorts ensachés, mousse densité 33 et sangles élastiques…",
+"fournisseur": "Olika PM"
+},
+"SAL-032": {
+"prix": 34895,
+"ancien": 57000,
+"desc": "Majestueux et symétrique, le salon en U Sky GM associe mousse HR35 italienne, mousse à mémoire de forme et plumes de canard sur une…",
+"fournisseur": "Sky GM"
+},
+"SAL-033": {
+"prix": 38500,
+"ancien": 56000,
+"desc": "Le salon en U SKY IS THE LIMIT pousse le confort à son sommet: mousse HR35 italienne, mousse à mémoire et plume de canard sous…",
+"fournisseur": "Sky Is The Limit"
+},
+"SAL-034": {
+"prix": 39850,
+"ancien": 49000,
+"desc": "Le salon en U SKY Scraper marie savoir-faire traditionnel et esthétique moderne: mousse HR35 italienne, mousse mémoire et plumes de…",
+"fournisseur": "SKY Scraper"
+},
+"CAN-001": {
+"prix": 13590,
+"ancien": 18350,
+"desc": "Charme authentique et fabrication soignée: le canapé Bering 3 places conjugue structure en bois massif, socle en hêtre teinte noyer et tissu…",
+"fournisseur": "Bering"
+},
+"CAN-002": {
+"prix": 23800,
+"ancien": 30900,
+"desc": "Trois cents centimètres d'assise généreuse, des mousses haute résilience superposées et une ossature en hêtre massif: le Cosmo GM…",
+"fournisseur": "Cosmo GM"
+},
+"CAN-003": {
+"prix": 17900,
+"ancien": 24800,
+"desc": "Un confort généreux Le canapé 3 places Eden associe des ressorts ensachés, une mousse D33, de la souplesse et de l’ABS pour offrir…",
+"fournisseur": "Eden"
+},
+"CAN-004": {
+"prix": 17895,
+"ancien": 29500,
+"desc": "Moelleux comme son nom l'annonce, le Fluffy conjugue velours, toile traitée anti-taches et piètement en hêtre massif sur 260 cm, pour un…",
+"fournisseur": "Fluffy"
+},
+"CAN-005": {
+"prix": 11850,
+"ancien": 21210,
+"desc": "Lignes épurées, revêtement bouclette et piètement en hêtre massif finition wengé: le Luna résume en 215 cm ce qu'un intérieur…",
+"fournisseur": "Luna"
+},
+"CAN-006": {
+"prix": 15800,
+"ancien": 21330,
+"desc": "Pratique autant que raffiné, le Milo associe un tissu traité anti-taches à un rembourrage HR35 et HR30 sur structure en bois massif: un 3…",
+"fournisseur": "Milo"
+},
+"CAN-007": {
+"prix": 9800,
+"ancien": 14900,
+"desc": "Un accueil franchement moelleux: mousses HR35 et HR30, ABS, souplesse, ouate 300 g et D22/3 se superposent sous un tissu traité…",
+"fournisseur": "Tessa"
+},
+"CAN-008": {
+"prix": 3850,
+"ancien": 4350,
+"desc": "Douceur du Visco, soutien de la mousse HR30: le fauteuil Alba enveloppe sans jamais s'affaisser et installe instantanément une…",
+"fournisseur": "Alba"
+},
+"CAN-009": {
+"prix": 8600,
+"ancien": 11610,
+"desc": "Un confort enveloppant Le fauteuil Eden associe des ressorts ensachés à une mousse D33, complétés par une touche de souplesse et de…",
+"fournisseur": "Eden"
+},
+"CAN-010": {
+"prix": 7695,
+"ancien": 15000,
+"desc": "Véritable cocon, le fauteuil Fluffy superpose mousses HR35, HR30 et ouate premium sous un habillage velours et toile anti-tâches, posé sur…",
+"fournisseur": "Fluffy"
+},
+"CAN-011": {
+"prix": 4590,
+"ancien": 6550,
+"desc": "Sa base pivotante offre une liberté de mouvement appréciable, tandis que ses mousses HR35, HR30 et ABS assurent un soutien équilibré…",
+"fournisseur": "Galbe Pivote"
+},
+"CAN-012": {
+"prix": 5200,
+"ancien": 9100,
+"desc": "Assise généreuse et bouclette douce au toucher: le fauteuil Hugo apporte une note chaleureuse et actuelle à votre intérieur, avec un…",
+"fournisseur": "Hugo"
+},
+"CAN-013": {
+"prix": 5350,
+"ancien": 9400,
+"desc": "Une bouclette douce, une structure en bois massif et des coussins moelleux: le fauteuil Infinity 1 place installe une parenthèse de luxe…",
+"fournisseur": "Infinity"
+},
+"CAN-014": {
+"prix": 2390,
+"ancien": 3230,
+"desc": "Pensé comme un duo, l'ensemble fauteuil et pouf Jody associe une mousse haute densité à des lignes élégantes pour composer un coin…",
+"fournisseur": "Jody"
+},
+"CAN-015": {
+"prix": 1250,
+"ancien": 1950,
+"desc": "Assise et boudins garnis de mousse D33, revêtement en lin ou bouclette traitée antitaches: le fauteuil Kaya combine accueil moelleux…",
+"fournisseur": "Kaya"
+},
+"CAN-016": {
+"prix": 3390,
+"ancien": 6500,
+"desc": "Spacieux et accueillant, le fauteuil d'extérieur Kaya XL associe une mousse haute densité à un tissu imperméable pour profiter de la…",
+"fournisseur": "Kaya XL"
+},
+"CAN-017": {
+"prix": 5680,
+"ancien": 8400,
+"desc": "Signature de luxe, le fauteuil Luna associe structure en bois massif, sangles élastiques entrecroisées, mousse HR35 italienne et…",
+"fournisseur": "Luna"
+},
+"CAN-018": {
+"prix": 3650,
+"ancien": 4563,
+"desc": "Assise généreuse combinant mousses HR35 et HR30, souplesse et ABS avec MG4000, revêtement anti-taches et piètement en métal: le…",
+"fournisseur": "Scotty"
+},
+"CAN-019": {
+"prix": 5630,
+"ancien": 7043,
+"desc": "Un fauteuil enveloppant et son pouf assorti, pensés pour les longues soirées lecture. Mousses haute résilience, tissu anti-taches et…",
+"fournisseur": "Scotty"
+},
+"CAN-020": {
+"prix": 5725,
+"ancien": 9400,
+"desc": "Unique et élégant, le fauteuil Sorren apporte une touche de modernité à tout espace de vie. Son design rond et confortable est une promesse…",
+"fournisseur": "Sorren"
+},
+"CAN-021": {
+"prix": 4400,
+"ancien": 5800,
+"desc": "Assise d'appoint le jour, repose-pieds le soir, petite table avec un plateau posé dessus: Cosmo change de rôle au gré de vos envies, sans…",
+"fournisseur": "Cosmo"
+},
+"CAN-022": {
+"prix": 5400,
+"ancien": 8500,
+"desc": "Un nuage de confort posé sur du hêtre massif: le pouf Fluffy associe sangles élastiques, mousses HR et Visco et toile antitaches pour un…",
+"fournisseur": "Fluffy"
+},
+"CAN-023": {
+"prix": 1380,
+"ancien": 1863,
+"desc": "Rond, généreux et facile à vivre, Paros est le pouf design qui complète un salon en un clin d’œil: mousse haute densité pour un maintien…",
+"fournisseur": "Paros"
+},
+"CAN-024": {
+"prix": 1980,
+"ancien": 2480,
+"desc": "Compact et graphique, Scotty combine une assise moelleuse en mousses HR35 et HR30, un tissu traité anti-taches et un socle en…",
+"fournisseur": "Scotty"
+},
+"CAN-025": {
+"prix": 5300,
+"ancien": 7600,
+"desc": "Confort et élégance réunis: le banc Arco associe une structure en bois massif à un rembourrage en mousse HR/10 et D22/2, complété de…",
+"fournisseur": "Arco"
+},
+"CAN-026": {
+"prix": 4250,
+"ancien": 5500,
+"desc": "Sobre et noble, le bench Mamounia marie structure en bois massif et finition noyer. Sa silhouette longiligne rehausse un hall d'entrée, un…",
+"fournisseur": "Mamounia"
+},
+"CAN-027": {
+"prix": 19375,
+"ancien": 24220,
+"desc": "Un confort enveloppant Le canapé 4 places Bellagio associe plusieurs composants soigneusement sélectionnés : mousse HR35 et HR30…",
+"fournisseur": "Bellagio"
+},
+"CAN-028": {
+"prix": 14500,
+"ancien": 20710,
+"desc": "Incarnation du confort et du luxe, le canapé Infinity de 220 cm réunit coussins moelleux, dossier généreusement rembourré et finitions haut…",
+"fournisseur": "Infinity"
+},
+"CAN-029": {
+"prix": 15975,
+"ancien": 23540,
+"desc": "Pièce de choix des intérieurs modernes et minimalistes, le canapé Sorren de 265 cm séduit par ses lignes épurées et son assise bien…",
+"fournisseur": "Sorren"
+},
+"CHB-001": {
+"prix": 6580,
+"ancien": 9020,
+"desc": "Solide, équilibré, structuré: le lit Amanda remet la chambre en ordre. Tête de lit et sommier en bois massif, rembourrage doux en mousse et…",
+"fournisseur": "Amanda"
+},
+"CHB-002": {
+"prix": 7350,
+"ancien": 8570,
+"desc": "Imposant et harmonieux, le lit Arena structure immédiatement une grande chambre. Sa tête de lit et son sommier en bois massif inspirent…",
+"fournisseur": "Arena"
+},
+"CHB-003": {
+"prix": 16500,
+"ancien": 19500,
+"desc": "Chic et robuste, le lit Elvis est entièrement réalisé en bois massif et tapissé d’un tissu toile traité anti-taches. Un lit tapissé élégant, facile à…",
+"fournisseur": "Elvis"
+},
+"CHB-004": {
+"prix": 4950,
+"ancien": 7070,
+"desc": "Revêtu d’un velours traité anti-tache et bâti sur une carcasse en bois massif, le lit Jupiter offre une surface luxueuse et facile à entretenir. Un…",
+"fournisseur": "Jupiter"
+},
+"CHB-005": {
+"prix": 7280,
+"ancien": 10400,
+"desc": "Lit deux places habillé de velours traité anti-taches et posé sur des pieds en bois massif, Murano conjugue fonctionnalité et esthétique. Un…",
+"fournisseur": "Murano"
+},
+"CHB-006": {
+"prix": 9950,
+"ancien": 12850,
+"desc": "Une approche moderne du bien-être nocturne: le lit Naya combine tête de lit et sommier en bois massif avec un rembourrage en mousse…",
+"fournisseur": "Naya"
+},
+"CHB-007": {
+"prix": 4860,
+"ancien": 6940,
+"desc": "Tête de lit et sommier en bois massif, piètement en hêtre massif teinté et tissu traité anti-taches sur les côtés: le lit Roberto mêle élégance…",
+"fournisseur": "Roberto"
+},
+"CHB-008": {
+"prix": 16500,
+"ancien": 18000,
+"desc": "Un lit que l’on choisit pour longtemps: le Serena marie une structure en bois massif à des lignes sobres et intemporelles. Sa tête de lit…",
+"fournisseur": "Serena"
+},
+"CHB-009": {
+"prix": 3330,
+"ancien": 4760,
+"desc": "Comment ne pas tomber sous le charme vintage de Siamese? Ce lit deux places repose sur un piètement en bois massif original et une…",
+"fournisseur": "Siamese"
+},
+"CHB-010": {
+"prix": 6950,
+"ancien": 9380,
+"desc": "Chambre d’amis, premier appartement ou chambre d’adolescent: le lit Velora apporte une touche de distinction avec sa tête de lit et son…",
+"fournisseur": "Velora"
+},
+"CHA-001": {
+"prix": 1640,
+"ancien": 2700,
+"desc": "Des lignes fluides, une silhouette distinctive et une allure sophistiquée: la chaise Bay apporte du mouvement autour de votre table et se fond…",
+"fournisseur": "Bay"
+},
+"CHA-002": {
+"prix": 2150,
+"ancien": 2925,
+"desc": "Velours doux, bois massif finition chêne et assise en mousse HR: la chaise Casablanca conjugue raffinement et solidité pour des repas…",
+"fournisseur": "Casablanca"
+},
+"CHA-003": {
+"prix": 2250,
+"ancien": 2950,
+"desc": "Sobre et distinguée, la chaise Colline marie une structure en bois massif finition noyer à une assise en mousse HR et ABS: une pièce maîtresse…",
+"fournisseur": "Coline"
+},
+"CHA-004": {
+"prix": 1980,
+"ancien": 2500,
+"desc": "Authentique et raffinée, Elena met en valeur la beauté naturelle du bois massif finition noyer, avec une assise en mousse HR et ABS à la fois…",
+"fournisseur": "Elena"
+},
+"CHA-005": {
+"prix": 1765,
+"ancien": 2200,
+"desc": "Inspirée de l’artisanat traditionnel, Florence associe un bois massif finition chêne à une assise en mousse haute résilience: une chaise de…",
+"fournisseur": "Florence"
+},
+"CHA-006": {
+"prix": 1950,
+"ancien": 2550,
+"desc": "Moderne et épurée, la chaise Kady apporte une touche de sophistication immédiate à votre salle à manger, en conjuguant style contemporain et…",
+"fournisseur": "Kady"
+},
+"CHA-007": {
+"prix": 2100,
+"ancien": 2850,
+"desc": "Robuste et raffinée, la chaise de salle à manger Malone conjugue un bois massif finition noyer à une assise en mousse HR et ABS, pour…",
+"fournisseur": "Malone"
+},
+"CHA-008": {
+"prix": 3350,
+"ancien": 5100,
+"desc": "Pensée pour l’îlot, le bar ou le plan snack, la chaise haute Malone Haute associe un bois massif finition noyer à une assise en mousse HR et…",
+"fournisseur": "Malone Haute"
+},
+"CHA-009": {
+"prix": 1955,
+"ancien": 2640,
+"desc": "Simple, intemporelle et solide, la chaise Mayli révèle les nuances chaleureuses du bois massif finition noyer et offre une assise en…",
+"fournisseur": "Mayli"
+},
+"CHA-010": {
+"prix": 1590,
+"ancien": 2790,
+"desc": "Majestueuse et robuste, la chaise Nelly en hêtre massif habille la salle à manger avec classe: une assise rembourrée en mousse HR et un…",
+"fournisseur": "Nelly"
+}
+}

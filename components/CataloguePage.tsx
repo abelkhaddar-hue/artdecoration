@@ -39,6 +39,8 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
         <section className="cat-list" aria-label={c.titre}>
           <div className="wrap">
             {cat.produits.length ? (
+              <>
+              <p className="cat-credit caption-5 muted">{T.credit} <span className="num">{cat.produits.length}</span> {lang === 'ar' ? 'موديل' : 'modèles'}</p>
               <div className="cat-grid">
                 {cat.produits.map(p => {
                   const nom = lang === 'ar' && p.nomAr ? p.nomAr : p.nom;
@@ -47,14 +49,16 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                       <div className="cat-card-im"><img src={p.img} alt={nom} loading="lazy" decoding="async" /></div>
                       <div className="cat-card-txt">
                         <h2 className="title-2">{nom}</h2>
+                        {p.type && <p className="caption-4">{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</p>}
                         {p.dims && <p className="caption-5 muted num">{p.dims}</p>}
-                        <p className="body-4">{p.prix || T.onQuote}</p>
-                        <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.nom))} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
+                        {p.prix && <p className="body-4">{p.prix}</p>}
+                        <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.ref ? `${p.nom} (${p.ref})` : p.nom))} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
                       </div>
                     </article>
                   );
                 })}
               </div>
+              </>
             ) : (
               <div className="cat-soon">
                 <span className="cat-soon-ic" aria-hidden="true"><i className={`ph ${cat.icon}`}></i></span>

@@ -1,0 +1,591 @@
+{
+ "salons": [
+  {
+   "ref": "SAL-001",
+   "nom": "Adamo",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-001.jpg",
+   "dims": "297 × 210 cm"
+  },
+  {
+   "ref": "SAL-002",
+   "nom": "Bellagio",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-002.jpg",
+   "dims": "360 × 360 cm"
+  },
+  {
+   "ref": "SAL-003",
+   "nom": "Bering",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-003.jpg",
+   "dims": "350 × 350 cm"
+  },
+  {
+   "ref": "SAL-004",
+   "nom": "Brooklyn GM Meridienne",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-004.jpg",
+   "dims": "445 × 230 cm"
+  },
+  {
+   "ref": "SAL-005",
+   "nom": "Brooklyn MM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-005.jpg",
+   "dims": "325 × 325 cm"
+  },
+  {
+   "ref": "SAL-006",
+   "nom": "Cairo GM",
+   "type": "Salon L",
+   "img": "/mobilier/salons/sal-006.jpg",
+   "dims": "440 × 360 cm"
+  },
+  {
+   "ref": "SAL-007",
+   "nom": "Cairo PM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-007.jpg",
+   "dims": "370 × 190 cm"
+  },
+  {
+   "ref": "SAL-008",
+   "nom": "Cloud GM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-008.jpg",
+   "dims": "450 × 247 cm"
+  },
+  {
+   "ref": "SAL-009",
+   "nom": "Cloud PM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-009.jpg",
+   "dims": "360 × 225 cm"
+  },
+  {
+   "ref": "SAL-010",
+   "nom": "Cooper",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-010.jpg",
+   "dims": "260 × 280 cm"
+  },
+  {
+   "ref": "SAL-011",
+   "nom": "Elite",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-011.jpg",
+   "dims": "330 × 330 cm"
+  },
+  {
+   "ref": "SAL-012",
+   "nom": "Freedom",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-012.jpg",
+   "dims": "400 × 260 × 140 cm"
+  },
+  {
+   "ref": "SAL-013",
+   "nom": "Freeman",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-013.jpg",
+   "dims": "310 × 330 cm"
+  },
+  {
+   "ref": "SAL-014",
+   "nom": "Hugo",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-014.jpg",
+   "dims": "315 × 315 cm"
+  },
+  {
+   "ref": "SAL-015",
+   "nom": "Kris",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-015.jpg",
+   "dims": "320 × 260 cm"
+  },
+  {
+   "ref": "SAL-016",
+   "nom": "Loft",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-016.jpg",
+   "dims": "360 × 265 cm"
+  },
+  {
+   "ref": "SAL-017",
+   "nom": "Loren",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-017.jpg",
+   "dims": "335 × 190 cm"
+  },
+  {
+   "ref": "SAL-018",
+   "nom": "Nolita GM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-018.jpg",
+   "dims": "570 × 353 cm"
+  },
+  {
+   "ref": "SAL-019",
+   "nom": "Nolita PM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-019.jpg",
+   "dims": "350 × 290 cm"
+  },
+  {
+   "ref": "SAL-020",
+   "nom": "Olika GM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-020.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "SAL-021",
+   "nom": "Olika PM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-021.jpg",
+   "dims": "300 × 220 cm"
+  },
+  {
+   "ref": "SAL-022",
+   "nom": "Opale",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-022.jpg",
+   "dims": "385 × 215 cm"
+  },
+  {
+   "ref": "SAL-023",
+   "nom": "Sky GM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-023.jpg",
+   "dims": "425 × 265 cm"
+  },
+  {
+   "ref": "SAL-024",
+   "nom": "Sky PM",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-024.jpg",
+   "dims": "380 × 195 cm"
+  },
+  {
+   "ref": "SAL-025",
+   "nom": "Velart",
+   "type": "Salon en L",
+   "img": "/mobilier/salons/sal-025.jpg",
+   "dims": "460 × 440 cm"
+  },
+  {
+   "ref": "SAL-026",
+   "nom": "Bellagio",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-026.jpg",
+   "dims": "360 × 600 × 360 cm"
+  },
+  {
+   "ref": "SAL-027",
+   "nom": "Bellagio Meridienne",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-027.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "SAL-028",
+   "nom": "Bering",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-028.jpg",
+   "dims": "355 × 520 × 355 cm"
+  },
+  {
+   "ref": "SAL-029",
+   "nom": "Freeman",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-029.jpg",
+   "dims": "310 × 460 × 310 cm"
+  },
+  {
+   "ref": "SAL-030",
+   "nom": "Kris",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-030.jpg",
+   "dims": "275 × 530 × 215 cm"
+  },
+  {
+   "ref": "SAL-031",
+   "nom": "Olika PM",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-031.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "SAL-032",
+   "nom": "Sky GM",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-032.jpg",
+   "dims": "265 × 550 × 265 cm"
+  },
+  {
+   "ref": "SAL-033",
+   "nom": "Sky Is The Limit",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-033.jpg",
+   "dims": "550 × 345 × 195 cm"
+  },
+  {
+   "ref": "SAL-034",
+   "nom": "SKY Scraper",
+   "type": "Salon en U",
+   "img": "/mobilier/salons/sal-034.jpg",
+   "dims": "265 × 550 × 195 cm"
+  }
+ ],
+ "canapes-fauteuils": [
+  {
+   "ref": "CAN-001",
+   "nom": "Bering",
+   "type": "Canapé 3 places",
+   "img": "/mobilier/canapes-fauteuils/can-001.jpg",
+   "dims": "230 cm"
+  },
+  {
+   "ref": "CAN-002",
+   "nom": "Cosmo GM",
+   "type": "Canapé 4 places 300cm",
+   "img": "/mobilier/canapes-fauteuils/can-002.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-003",
+   "nom": "Eden",
+   "type": "Canapé 4 places 290 cm",
+   "img": "/mobilier/canapes-fauteuils/can-003.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-004",
+   "nom": "Fluffy",
+   "type": "Canapé 3 places 260 cm",
+   "img": "/mobilier/canapes-fauteuils/can-004.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-005",
+   "nom": "Luna",
+   "type": "Canapé 3 places 215 cm",
+   "img": "/mobilier/canapes-fauteuils/can-005.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-006",
+   "nom": "Milo",
+   "type": "Canapé 3 places",
+   "img": "/mobilier/canapes-fauteuils/can-006.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-007",
+   "nom": "Tessa",
+   "type": "Canapé 3 places",
+   "img": "/mobilier/canapes-fauteuils/can-007.jpg",
+   "dims": "240 × 120 cm"
+  },
+  {
+   "ref": "CAN-008",
+   "nom": "Alba",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-008.jpg",
+   "dims": "70 cm"
+  },
+  {
+   "ref": "CAN-009",
+   "nom": "Eden",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-009.jpg",
+   "dims": "120 × 90 cm"
+  },
+  {
+   "ref": "CAN-010",
+   "nom": "Fluffy",
+   "type": "Fauteuil 1 place",
+   "img": "/mobilier/canapes-fauteuils/can-010.jpg",
+   "dims": "120 cm"
+  },
+  {
+   "ref": "CAN-011",
+   "nom": "Galbe Pivote",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-011.jpg",
+   "dims": "90 cm"
+  },
+  {
+   "ref": "CAN-012",
+   "nom": "Hugo",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-012.jpg",
+   "dims": "95 cm"
+  },
+  {
+   "ref": "CAN-013",
+   "nom": "Infinity",
+   "type": "Fauteuil 1 place",
+   "img": "/mobilier/canapes-fauteuils/can-013.jpg",
+   "dims": "90 cm"
+  },
+  {
+   "ref": "CAN-014",
+   "nom": "Jody",
+   "type": "Fauteuil pouf",
+   "img": "/mobilier/canapes-fauteuils/can-014.jpg",
+   "dims": "105 × 80 cm"
+  },
+  {
+   "ref": "CAN-015",
+   "nom": "Kaya",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-015.jpg",
+   "dims": "80 cm"
+  },
+  {
+   "ref": "CAN-016",
+   "nom": "Kaya XL",
+   "type": "Fauteuil d exterieur",
+   "img": "/mobilier/canapes-fauteuils/can-016.jpg",
+   "dims": "80 cm"
+  },
+  {
+   "ref": "CAN-017",
+   "nom": "Luna",
+   "type": "Fauteuil 1 place",
+   "img": "/mobilier/canapes-fauteuils/can-017.jpg",
+   "dims": "90 cm"
+  },
+  {
+   "ref": "CAN-018",
+   "nom": "Scotty",
+   "type": "Fauteuil",
+   "img": "/mobilier/canapes-fauteuils/can-018.jpg",
+   "dims": "90 × 90 cm"
+  },
+  {
+   "ref": "CAN-019",
+   "nom": "Scotty",
+   "type": "Fauteuil pouf",
+   "img": "/mobilier/canapes-fauteuils/can-019.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-020",
+   "nom": "Sorren",
+   "type": "Fauteuil 1 place",
+   "img": "/mobilier/canapes-fauteuils/can-020.jpg",
+   "dims": "100 cm"
+  },
+  {
+   "ref": "CAN-021",
+   "nom": "Cosmo",
+   "type": "Pouf",
+   "img": "/mobilier/canapes-fauteuils/can-021.jpg",
+   "dims": "105 cm"
+  },
+  {
+   "ref": "CAN-022",
+   "nom": "Fluffy",
+   "type": "Pouf",
+   "img": "/mobilier/canapes-fauteuils/can-022.jpg",
+   "dims": "75 cm"
+  },
+  {
+   "ref": "CAN-023",
+   "nom": "Paros",
+   "type": "Pouf",
+   "img": "/mobilier/canapes-fauteuils/can-023.jpg",
+   "dims": "Ø 80 cm"
+  },
+  {
+   "ref": "CAN-024",
+   "nom": "Scotty",
+   "type": "Pouf",
+   "img": "/mobilier/canapes-fauteuils/can-024.jpg",
+   "dims": "70 × 50 cm"
+  },
+  {
+   "ref": "CAN-025",
+   "nom": "Arco",
+   "type": "Banc",
+   "img": "/mobilier/canapes-fauteuils/can-025.jpg",
+   "dims": "120 cm"
+  },
+  {
+   "ref": "CAN-026",
+   "nom": "Mamounia",
+   "type": "Bench",
+   "img": "/mobilier/canapes-fauteuils/can-026.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-027",
+   "nom": "Bellagio",
+   "type": "Canapé 4 places 290 cm",
+   "img": "/mobilier/canapes-fauteuils/can-027.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-028",
+   "nom": "Infinity",
+   "type": "Canapé 3 places 220 cm",
+   "img": "/mobilier/canapes-fauteuils/can-028.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CAN-029",
+   "nom": "Sorren",
+   "type": "Canapé 3 places 265 cm",
+   "img": "/mobilier/canapes-fauteuils/can-029.jpg",
+   "dims": ""
+  }
+ ],
+ "chambre": [
+  {
+   "ref": "CHB-001",
+   "nom": "Amanda",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-001.jpg",
+   "dims": "160 × 200 cm"
+  },
+  {
+   "ref": "CHB-002",
+   "nom": "Arena",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-002.jpg",
+   "dims": "160 × 200 cm"
+  },
+  {
+   "ref": "CHB-003",
+   "nom": "Elvis",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-003.jpg",
+   "dims": "160 × 200 cm"
+  },
+  {
+   "ref": "CHB-004",
+   "nom": "Jupiter",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-004.jpg",
+   "dims": "90 × 200 cm"
+  },
+  {
+   "ref": "CHB-005",
+   "nom": "Murano",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-005.jpg",
+   "dims": "140 × 200 cm"
+  },
+  {
+   "ref": "CHB-006",
+   "nom": "Naya",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-006.jpg",
+   "dims": "160 × 200 cm"
+  },
+  {
+   "ref": "CHB-007",
+   "nom": "Roberto",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-007.jpg",
+   "dims": "90 × 200 cm"
+  },
+  {
+   "ref": "CHB-008",
+   "nom": "Serena",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-008.jpg",
+   "dims": "160 × 200 cm"
+  },
+  {
+   "ref": "CHB-009",
+   "nom": "Siamese",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-009.jpg",
+   "dims": "90 × 200 cm"
+  },
+  {
+   "ref": "CHB-010",
+   "nom": "Velora",
+   "type": "Lit",
+   "img": "/mobilier/chambre/chb-010.jpg",
+   "dims": "160 × 200 cm"
+  }
+ ],
+ "chaises": [
+  {
+   "ref": "CHA-001",
+   "nom": "Bay",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-001.jpg",
+   "dims": "50 cm"
+  },
+  {
+   "ref": "CHA-002",
+   "nom": "Casablanca",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-002.jpg",
+   "dims": "55 cm"
+  },
+  {
+   "ref": "CHA-003",
+   "nom": "Coline",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-003.jpg",
+   "dims": "55 cm"
+  },
+  {
+   "ref": "CHA-004",
+   "nom": "Elena",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-004.jpg",
+   "dims": "70 cm"
+  },
+  {
+   "ref": "CHA-005",
+   "nom": "Florence",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-005.jpg",
+   "dims": "55 cm"
+  },
+  {
+   "ref": "CHA-006",
+   "nom": "Kady",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-006.jpg",
+   "dims": ""
+  },
+  {
+   "ref": "CHA-007",
+   "nom": "Malone",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-007.jpg",
+   "dims": "50 cm"
+  },
+  {
+   "ref": "CHA-008",
+   "nom": "Malone Haute",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-008.jpg",
+   "dims": "55 cm"
+  },
+  {
+   "ref": "CHA-009",
+   "nom": "Mayli",
+   "type": "Chaise",
+   "img": "/mobilier/chaises/cha-009.jpg",
+   "dims": "60 cm"
+  },
+  {
+   "ref": "CHA-010",
+   "nom": "Nelly",
+   "type": "Chaise 1 place",
+   "img": "/mobilier/chaises/cha-010.jpg",
+   "dims": "55 cm"
+  }
+ ]
+}

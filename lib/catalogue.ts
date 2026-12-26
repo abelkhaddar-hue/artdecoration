@@ -1,9 +1,11 @@
-/* Pages mobilier (Salons, Canapés et fauteuils, Tables, Chaises, Chambre, Meubles, Déco, Jardin) : textes FR et darija, et produits.
-   Pour ajouter un produit : mettre la photo dans public/mobilier/ puis l'ajouter dans « produits » de la catégorie.
+/* Pages mobilier (Salons, Canapés et fauteuils, Chambre, Chaises) : textes FR et darija, et produits.
+   Les modèles (Sketch Design, avec leur accord) sont listés dans lib/mobilier-data.json, photos dans public/mobilier/<catégorie>/.
    Tant qu'une catégorie n'a aucun produit, sa page affiche un bloc « modèles bientôt en ligne » avec le bouton devis. */
 import type { Lang } from '@/lib/i18n';
+import MOB from '@/lib/mobilier-data.json';
 
 export type Produit = {
+  ref?: string; type?: string;       // ex. 'SAL-001', 'Salon en L'
   nom: string; nomAr?: string;       // nom du modèle
   img: string;                       // ex. '/mobilier/canape-lina.jpg'
   dims?: string;                     // ex. '240 × 95 cm' (facultatif)
@@ -18,25 +20,25 @@ export const CATEGORIES: Categorie[] = [
     slug: 'salons', icon: 'ph-couch', img: '/services/tableaux.jpg',
     fr: { menu: 'Salons', titre: 'Salons sur mesure', intro: 'Salons d’angle, salons en U et salons marocains, dessinés pour la taille exacte de votre pièce.', msg: 'Bonjour, je souhaite un devis pour un salon sur mesure.' },
     ar: { menu: 'صالونات', titre: 'صالونات على القياس', intro: 'صالونات ديال الركنة، على شكل U ولا مغربية، مرسومين على القياس ديال البيت ديالك.', msg: 'السلام، بغيت عرض الثمن ديال صالون على القياس.' },
-    produits: [],
+    produits: MOB['salons'],
   },
   {
     slug: 'canapes-fauteuils', icon: 'ph-armchair', img: '/services/ameublement.jpg',
     fr: { menu: 'Canapés et fauteuils', titre: 'Canapés et fauteuils', intro: 'Canapés, fauteuils, poufs et banquettes, dans la matière et la couleur qui vont avec votre décor.', msg: 'Bonjour, je souhaite un devis pour un canapé ou un fauteuil sur mesure.' },
     ar: { menu: 'كنابيات وفوتويات', titre: 'كنابيات وفوتويات', intro: 'كنابيات، فوتويات، بوفات وبنكات، بالثوب واللون لي كيمشيو مع الديكور ديالك.', msg: 'السلام، بغيت عرض الثمن ديال كنبة ولا فوتوي على القياس.' },
-    produits: [],
+    produits: MOB['canapes-fauteuils'],
   },
   {
     slug: 'chambre', icon: 'ph-bed',
     fr: { menu: 'Chambre', titre: 'Chambre à coucher', intro: 'Lits, têtes de lit, commodes et tables de chevet fabriqués sur mesure, assortis à votre habillage mural.', msg: 'Bonjour, je souhaite un devis pour une chambre à coucher sur mesure.' },
     ar: { menu: 'بيت النعاس', titre: 'بيت النعاس', intro: 'ناموسيات، رؤوس الناموسية، كومودات وطوابل صغار مصنوعين على القياس، كيمشيو مع تلبيس الحيط.', msg: 'السلام، بغيت عرض الثمن ديال بيت النعاس على القياس.' },
-    produits: [],
+    produits: MOB['chambre'],
   },
   {
     slug: 'chaises', icon: 'ph-chair',
     fr: { menu: 'Chaises', titre: 'Chaises', intro: 'Chaises de salle à manger assorties à votre table, en bois, tissu ou velours.', msg: 'Bonjour, je souhaite un devis pour des chaises.' },
     ar: { menu: 'كراسي', titre: 'كراسي', intro: 'كراسي ديال الماكلة كيمشيو مع الطابلة ديالك، بالخشب، الثوب ولا القطيفة.', msg: 'السلام، بغيت عرض الثمن ديال الكراسي.' },
-    produits: [],
+    produits: MOB['chaises'],
   },
 ];
 
@@ -46,16 +48,16 @@ export const CAT_TXT = {
     p1: 'Fabriqué à vos dimensions', p2: 'Matières et couleurs au choix', p3: 'Devis direct avec l’atelier sur WhatsApp',
     soonTitle: 'Nos modèles arrivent bientôt',
     soonText: 'En attendant, décrivez votre projet : dimensions, style, couleurs. L’atelier vous répond sur WhatsApp avec un devis.',
-    onQuote: 'Prix sur devis', modelMsg: (n: string) => `Bonjour, je souhaite un devis pour le modèle « ${n} ».`,
-    home: 'Accueil',
+    onQuote: 'Prix sur devis', modelMsg: (n: string) => `Bonjour, je souhaite un devis pour le modèle ${n}.`,
+    home: 'Accueil', credit: 'Modèles Sketch Design, distribués par Be Interior.',
   },
   ar: {
     eyebrow: 'أثاث على القياس', cta: 'طلب عرض الثمن', menuGroup: 'الأثاث',
     p1: 'مصنوع على القياس ديالك', p2: 'المواد والألوان على ذوقك', p3: 'عرض الثمن مباشرة مع الورشة على واتساب',
     soonTitle: 'الموديلات ديالنا جايين قريب',
     soonText: 'دابا، وصف لينا المشروع ديالك: القياسات، الستيل والألوان. الورشة كتجاوبك على واتساب بعرض الثمن.',
-    onQuote: 'الثمن حسب الطلب', modelMsg: (n: string) => `السلام، بغيت عرض الثمن ديال الموديل « ${n} ».`,
-    home: 'الرئيسية',
+    onQuote: 'الثمن حسب الطلب', modelMsg: (n: string) => `السلام، بغيت عرض الثمن ديال الموديل ${n}.`,
+    home: 'الرئيسية', credit: 'موديلات Sketch Design، كتوزعهم Be Interior.',
   },
 } satisfies Record<Lang, unknown>;
 

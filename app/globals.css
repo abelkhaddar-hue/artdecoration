@@ -866,3 +866,4 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 .menu .menu-cats ul{display:grid;grid-template-columns:repeat(4,max-content);gap:var(--s100) var(--s400);margin-top:var(--s100)}
 .menu .menu-cats a.heading-6::after{margin-left:var(--s100)}
 @media (max-width:900px){.menu .menu-cats ul{grid-template-columns:repeat(2,max-content);gap:var(--s75) var(--s300)}}
+.cat-credit{margin-bottom:var(--s300)}

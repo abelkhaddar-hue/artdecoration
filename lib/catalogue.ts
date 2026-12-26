@@ -23,7 +23,7 @@ export const CATEGORIES: Categorie[] = [
     produits: MOB['salons'],
   },
   {
-    slug: 'canapes-fauteuils', icon: 'ph-armchair', img: '/services/ameublement.jpg',
+    slug: 'canapes-fauteuils', icon: 'ph-armchair', img: '/services/canapes.jpg', imgPos: 'center 62%',
     fr: { menu: 'Canapés et fauteuils', titre: 'Canapés et fauteuils', intro: 'Canapés, fauteuils, poufs et banquettes, dans la matière et la couleur qui vont avec votre décor.', msg: 'Bonjour, je souhaite un devis pour un canapé ou un fauteuil sur mesure.' },
     ar: { menu: 'كنابيات وفوتويات', titre: 'كنابيات وفوتويات', intro: 'كنابيات، فوتويات، بوفات وبنكات، بالثوب واللون لي كيمشيو مع الديكور ديالك.', msg: 'السلام، بغيت عرض الثمن ديال كنبة ولا فوتوي على القياس.' },
     produits: MOB['canapes-fauteuils'],

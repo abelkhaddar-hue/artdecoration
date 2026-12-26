@@ -17,7 +17,7 @@ export type Categorie = { slug: string; icon: string; img?: string; imgPos?: str
 
 export const CATEGORIES: Categorie[] = [
   {
-    slug: 'salons', icon: 'ph-couch', img: '/services/salons.jpg', imgPos: 'center 55%',
+    slug: 'salons', icon: 'ph-couch', img: '/services/salons.jpg', imgPos: 'center 62%',
     fr: { menu: 'Salons', titre: 'Salons sur mesure', intro: 'Salons d’angle, salons en U et salons marocains, dessinés pour la taille exacte de votre pièce.', msg: 'Bonjour, je souhaite un devis pour un salon sur mesure.' },
     ar: { menu: 'صالونات', titre: 'صالونات على القياس', intro: 'صالونات ديال الركنة، على شكل U ولا مغربية، مرسومين على القياس ديال البيت ديالك.', msg: 'السلام، بغيت عرض الثمن ديال صالون على القياس.' },
     produits: MOB['salons'],

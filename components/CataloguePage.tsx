@@ -26,11 +26,6 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
               <p className="box-tag caption-3"><i className={`ph ${cat.icon}`} aria-hidden="true"></i>{T.eyebrow}</p>
               <h1 className="heading-2">{c.titre}</h1>
               <p className="body-3 muted">{c.intro}</p>
-              <ul className="box-points body-5">
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i>{T.p1}</li>
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i>{T.p2}</li>
-                <li><i className="ph ph-check-circle" aria-hidden="true"></i>{T.p3}</li>
-              </ul>
             </div>
             <a className="btn btn-wa button-md cat-cta" href={wa(c.msg)} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
           </div>

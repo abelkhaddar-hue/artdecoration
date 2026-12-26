@@ -52,7 +52,7 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                         {p.type && <p className="caption-4">{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</p>}
                         {p.dims && <p className="caption-5 muted num">{p.dims}</p>}
                         {p.prix && <p className="body-4">{p.prix}</p>}
-                        <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.ref ? `${p.nom} (${p.ref})` : p.nom))} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
+                        <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.ref ? `${p.nom} (${p.ref})` : p.nom))} target="_blank" rel="noopener" aria-label={`${T.cta} : ${nom}`}><i className="ph ph-whatsapp-logo" aria-hidden="true"></i><span className="cta-long">{T.cta}</span><span className="cta-short">{T.ctaShort}</span></a>
                       </div>
                     </article>
                   );

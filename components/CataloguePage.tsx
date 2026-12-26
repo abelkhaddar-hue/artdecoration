@@ -40,6 +40,10 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
           <div className="wrap">
             {cat.produits.length ? (
               <>
+              <div className="cat-list-head">
+                <p className="eyebrow">{T.listEyebrow}</p>
+                <h2 className="heading-4">{T.listTitle} <span className="cat-count caption-3 num">{cat.produits.length}</span></h2>
+              </div>
               <div className="cat-grid">
                 {cat.produits.map(p => {
                   const nom = lang === 'ar' && p.nomAr ? p.nomAr : p.nom;

@@ -44,7 +44,7 @@ export const CATEGORIES: Categorie[] = [
 
 export const CAT_TXT = {
   fr: {
-    eyebrow: 'Mobilier sur mesure', cta: 'Demander un devis', ctaShort: 'Devis', menuGroup: 'Mobilier',
+    eyebrow: 'Mobilier sur mesure', cta: 'Demander un devis', ctaShort: 'Devis', listEyebrow: 'Catalogue', listTitle: 'Nos modèles', menuGroup: 'Mobilier',
     p1: 'Fabriqué à vos dimensions', p2: 'Matières et couleurs au choix', p3: 'Devis direct avec l’atelier sur WhatsApp',
     soonTitle: 'Nos modèles arrivent bientôt',
     soonText: 'En attendant, décrivez votre projet : dimensions, style, couleurs. L’atelier vous répond sur WhatsApp avec un devis.',
@@ -52,7 +52,7 @@ export const CAT_TXT = {
     home: 'Accueil',
   },
   ar: {
-    eyebrow: 'أثاث على القياس', cta: 'طلب عرض الثمن', ctaShort: 'عرض الثمن', menuGroup: 'الأثاث',
+    eyebrow: 'أثاث على القياس', cta: 'طلب عرض الثمن', ctaShort: 'عرض الثمن', listEyebrow: 'الكاتالوغ', listTitle: 'الموديلات ديالنا', menuGroup: 'الأثاث',
     p1: 'مصنوع على القياس ديالك', p2: 'المواد والألوان على ذوقك', p3: 'عرض الثمن مباشرة مع الورشة على واتساب',
     soonTitle: 'الموديلات ديالنا جايين قريب',
     soonText: 'دابا، وصف لينا المشروع ديالك: القياسات، الستيل والألوان. الورشة كتجاوبك على واتساب بعرض الثمن.',

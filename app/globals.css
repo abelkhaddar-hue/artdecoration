@@ -917,3 +917,25 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 .meta-nav a[aria-current="page"]{background:rgba(0,0,0,.08)}
 .meta-nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:640px){.meta-nav{display:none}}
+/* Page Mobilier : filtres et sections */
+.mob-list{padding-top:0}
+.mob-filters{position:sticky;top:84px;z-index:20;padding:var(--s200) 0;background:var(--sunk)}
+.mob-filters-row{display:flex;gap:var(--s75);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mob-filters-row::-webkit-scrollbar{display:none}
+.mob-chip{flex:none;display:inline-flex;align-items:center;gap:var(--s75);height:40px;padding:0 var(--s200);border-radius:9999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font:inherit;transition:background-color .3s cubic-bezier(.22,1,.36,1),color .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1)}
+.mob-chip:hover{border-color:var(--text)}
+.mob-chip:active{transform:scale(.98)}
+.mob-chip:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.mob-chip[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.mob-chip i{font-size:18px}
+.mob-chip-n{font-size:12px;line-height:16px;opacity:.6}
+.mob-section{padding-top:var(--s600)}
+.mob-section + .mob-section{padding-top:var(--s800)}
+.mob-section-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s200);flex-wrap:wrap}
+.mob-section-head h2{display:flex;align-items:center;gap:var(--s100)}
+.mob-section-intro{margin:var(--s75) 0 var(--s300);max-width:560px;text-wrap:pretty}
+.mob-see{display:inline-flex;align-items:center;gap:var(--s50);color:var(--text);text-decoration:none;font-weight:600}
+.mob-see:hover{text-decoration:underline}
+a.menu-group{text-decoration:none}
+a.menu-group:hover{text-decoration:underline}
+@media (max-width:900px){.mob-filters{top:76px;padding:var(--s100) 0}.mob-section{padding-top:var(--s400)}.mob-section + .mob-section{padding-top:var(--s600)}}

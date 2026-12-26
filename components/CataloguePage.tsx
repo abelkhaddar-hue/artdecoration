@@ -5,7 +5,7 @@ import { type Categorie, CAT_TXT, catHref } from '@/lib/catalogue';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import MenuToggle from '@/components/MenuToggle';
-import ProductZoom from '@/components/ProductZoom';
+import ProductCard from '@/components/ProductCard';
 
 const wa = (msg: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
@@ -41,21 +41,7 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                 <h2 className="heading-4">{T.listTitle} <span className="cat-count caption-3 num">{cat.produits.length}</span></h2>
               </div>
               <div className="cat-grid">
-                {cat.produits.map(p => {
-                  const nom = lang === 'ar' && p.nomAr ? p.nomAr : p.nom;
-                  return (
-                    <article className="cat-card" key={p.img}>
-                      <ProductZoom src={p.img} alt={nom} ar={lang === 'ar'} />
-                      <div className="cat-card-txt">
-                        <h2 className="title-2">{nom}</h2>
-                        {p.type && <p className="caption-4"><bdi>{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</bdi></p>}
-                        {p.dims && <p className="caption-5 muted num"><bdi>{p.dims}</bdi></p>}
-                        {p.prix && <p className="body-4">{p.prix}</p>}
-                        <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.ref ? `${p.nom} (${p.ref})` : p.nom))} target="_blank" rel="noopener" aria-label={`${T.cta} : ${nom}`}><i className="ph ph-whatsapp-logo" aria-hidden="true"></i><span className="cta-long">{T.cta}</span><span className="cta-short">{T.ctaShort}</span></a>
-                      </div>
-                    </article>
-                  );
-                })}
+                {cat.produits.map(p => <ProductCard key={p.img} lang={lang} p={p} />)}
               </div>
               </>
             ) : (

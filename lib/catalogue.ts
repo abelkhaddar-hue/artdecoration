@@ -64,3 +64,20 @@ export const CAT_TXT = {
 export const homeOf = (lang: Lang) => (lang === 'fr' ? '/' : '/ar');
 export const catHref = (lang: Lang, slug: string) => (lang === 'fr' ? `/${slug}` : `/ar/${slug}`);
 export const getCat = (slug: string) => CATEGORIES.find(c => c.slug === slug);
+export const mobHref = (lang: Lang) => (lang === 'fr' ? '/mobilier' : '/ar/mobilier');
+
+// Page d'accueil Mobilier (toutes les catégories, avec filtres)
+export const MOB_TXT = {
+  fr: {
+    titre: 'Mobilier sur mesure',
+    intro: 'Salons, canapés, fauteuils, lits et chaises, fabriqués à vos dimensions et dans vos matières.',
+    msg: 'Bonjour, je souhaite un devis pour du mobilier sur mesure.',
+    filterLabel: 'Filtrer par catégorie', all: 'Tout', see: 'Voir la page', models: 'modèles',
+  },
+  ar: {
+    titre: 'أثاث على القياس',
+    intro: 'صالونات، كنابيات، فوتويات، ناموسيات وكراسي، مصنوعين على القياس ديالك وبالمواد لي بغيتي.',
+    msg: 'السلام، بغيت عرض الثمن ديال أثاث على القياس.',
+    filterLabel: 'فلتر حسب الصنف', all: 'الكل', see: 'شوف الصفحة', models: 'موديل',
+  },
+} satisfies Record<Lang, unknown>;

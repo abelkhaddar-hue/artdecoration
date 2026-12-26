@@ -5,6 +5,7 @@ import { type Categorie, CAT_TXT, catHref } from '@/lib/catalogue';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import MenuToggle from '@/components/MenuToggle';
+import ProductZoom from '@/components/ProductZoom';
 
 const wa = (msg: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
@@ -44,7 +45,7 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                   const nom = lang === 'ar' && p.nomAr ? p.nomAr : p.nom;
                   return (
                     <article className="cat-card" key={p.img}>
-                      <div className="cat-card-im"><img src={p.img} alt={nom} loading="lazy" decoding="async" /></div>
+                      <ProductZoom src={p.img} alt={nom} ar={lang === 'ar'} />
                       <div className="cat-card-txt">
                         <h2 className="title-2">{nom}</h2>
                         {p.type && <p className="caption-4"><bdi>{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</bdi></p>}

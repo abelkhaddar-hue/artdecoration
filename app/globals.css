@@ -905,3 +905,8 @@ html[dir="rtl"] .menu .menu-group{letter-spacing:0}
 .zoom-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .zoom-hint{position:absolute;bottom:var(--s200);left:0;right:0;text-align:center;color:rgba(255,255,255,.7)}
 @media (prefers-reduced-motion:reduce){.zoom-stage img,.zoom-ic{transition:none}}
+/* Accueil : plus d'air entre les sections */
+.composer{padding-bottom:var(--s900)}
+#services.srv-push{padding:var(--s800) 0}
+.insp{padding-top:var(--s800)}
+@media (max-width:900px){#services.srv-push{padding:var(--s600) 0}.insp{padding-top:var(--s600)}}

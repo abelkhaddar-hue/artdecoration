@@ -2,14 +2,12 @@
    Sur l'accueil le menu est ouvert/fermé par lib/artdeco-engine.js, ailleurs par MenuToggle. */
 import { DICT, type Lang } from '@/lib/i18n';
 import { CATEGORIES, catHref, homeOf, mobHref, CAT_TXT } from '@/lib/catalogue';
-import { WHATSAPP_NUMBER } from '@/lib/contact';
 
 export default function SiteNav({ lang, current = 'home', langHref }: { lang: Lang; current?: string; langHref?: string }) {
   const t = DICT[lang];
   const home = homeOf(lang);
   const anchor = (h: string) => (current === 'home' ? h : `${home}${h}`);
   const onCat = current === 'mobilier' || CATEGORIES.some(c => c.slug === current);
-  const contactMsg = lang === 'ar' ? 'السلام، عندي سؤال على Be Interior.' : 'Bonjour, j’ai une question pour Be Interior.';
   return (
     <>
       <header className="nav" aria-label={t.navAria}>
@@ -17,7 +15,6 @@ export default function SiteNav({ lang, current = 'home', langHref }: { lang: La
         <ul className="meta-nav">
           <li><a className="title-4" href={current === 'home' ? '#top' : home} aria-current={current === 'home' ? 'page' : undefined}>{t.mHome}</a></li>
           <li><a className="title-4" href={mobHref(lang)} aria-current={onCat ? 'page' : undefined}>{CAT_TXT[lang].menuGroup}</a></li>
-          <li><a className="title-4" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(contactMsg)}`} target="_blank" rel="noopener">{lang === 'ar' ? 'اتصل بنا' : 'Contact'}</a></li>
         </ul>
         <a className="lang-link caption-3" href={langHref || t.langHref} hrefLang={lang === 'fr' ? 'ar' : 'fr'} lang={lang === 'fr' ? 'ar' : 'fr'} aria-label={t.langLabel}>{t.langLink}</a>
         <button className="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menuOpen}><span></span><span></span></button>

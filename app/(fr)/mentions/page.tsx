@@ -62,7 +62,7 @@ export default function Mentions() {
               <dt>Identifiant fiscal (IF)</dt><dd><Todo>{'{{if}}'}</Todo></dd>
               <dt>Directeur de la publication</dt><dd><Todo>{'{{directeur_publication}}'}</Todo></dd>
               <dt>Téléphone et WhatsApp</dt><dd><a href="https://wa.me/212645607364">+212 6 45 60 73 64</a></dd>
-              <dt>E-mail</dt><dd><Todo>{'{{email_contact}}'}</Todo></dd>
+              <dt>E-mail</dt><dd><a href="mailto:beinterior.network@gmail.com">beinterior.network@gmail.com</a></dd>
             </dl>
           </section>
 
@@ -115,7 +115,7 @@ export default function Mentions() {
             <p>Les demandes de devis sont conservées <Todo>{'{{duree_conservation}}'}</Todo> après le dernier échange, puis supprimées. Si vous passez commande, les données nécessaires sont conservées le temps imposé par les obligations comptables et fiscales.</p>
 
             <h3 className="title-3">Vos droits</h3>
-            <p>Vous pouvez à tout moment demander l&apos;accès à vos données, leur rectification ou leur suppression, et vous opposer à leur traitement pour un motif légitime. Écrivez à <Todo>{'{{email_contact}}'}</Todo> ou sur WhatsApp au +212 6 45 60 73 64, en précisant le nom utilisé lors de votre demande. Nous répondons dans un délai raisonnable.</p>
+            <p>Vous pouvez à tout moment demander l&apos;accès à vos données, leur rectification ou leur suppression, et vous opposer à leur traitement pour un motif légitime. Écrivez à <a href="mailto:beinterior.network@gmail.com">beinterior.network@gmail.com</a> ou sur WhatsApp au +212 6 45 60 73 64, en précisant le nom utilisé lors de votre demande. Nous répondons dans un délai raisonnable.</p>
             <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la <strong>CNDP</strong> (Commission nationale de contrôle de la protection des données à caractère personnel), sur cndp.ma.</p>
           </section>
 

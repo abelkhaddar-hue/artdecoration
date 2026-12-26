@@ -946,3 +946,5 @@ a.menu-group:hover{text-decoration:underline}
 .mob-nav-hidden .mob-filters{transform:translateY(-84px)}
 @media (max-width:900px){.mob-nav-hidden .mob-filters{transform:translateY(-76px)}}
 @media (prefers-reduced-motion:reduce){.nav,.mob-filters{transition:none}}
+.foot-mail{color:inherit;text-decoration:none}
+.foot-mail:hover{text-decoration:underline}

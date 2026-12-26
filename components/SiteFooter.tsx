@@ -13,6 +13,7 @@ export default function SiteFooter({ lang, onHome = false }: { lang: Lang; onHom
             <a className="icon-link" href="https://www.instagram.com/beinterior.art/" target="_blank" rel="noopener" aria-label="Instagram"><i className="ph ph-instagram-logo"></i></a>
             <a className="icon-link" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i className="ph ph-facebook-logo"></i></a>
             <a className="icon-link" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i className="ph ph-linkedin-logo"></i></a>
+            <a className="icon-link" href="mailto:beinterior.network@gmail.com" aria-label="E-mail : beinterior.network@gmail.com"><i className="ph ph-envelope-simple"></i></a>
           </div>
           <div className="end">
             <span className="body-5">{t.ready}</span>
@@ -20,7 +21,7 @@ export default function SiteFooter({ lang, onHome = false }: { lang: Lang; onHom
           </div>
         </div>
         <div className="foot-bottom">
-          <span className="caption-5 muted">{t.rights}</span>
+          <span className="caption-5 muted">{t.rights} · <a className="foot-mail" href="mailto:beinterior.network@gmail.com">beinterior.network@gmail.com</a></span>
           <nav aria-label={t.legalAria}><a className="caption-5" href="/mentions">{t.legal}</a><a className="caption-5" href="/mentions#confidentialite">{t.privacy}</a><a className="caption-5 foot-login" href="/atelier"><i className="ph ph-sign-in" aria-hidden="true"></i>{t.loginShort}</a></nav>
         </div>
       </div>

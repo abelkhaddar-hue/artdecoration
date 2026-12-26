@@ -21,7 +21,11 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
   <h1 className="sr-only">{t.h1}</h1>
   <div className="wrap hero-grid">
     <div className="hero-visual">
-      <img src="/hero-b.webp" alt={t.heroAlt} width="640" height="360" fetchPriority="high" />
+      <img src="/hero-b.jpg" alt={t.heroAlt} width="1280" height="720" fetchPriority="high" />
+      {/* Vidéo d'ambiance en boucle, muette ; la photo reste affichée pendant le chargement et si le visiteur réduit les animations */}
+      <video className="hero-video" poster="/hero-b.jpg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+        <source src="/hero-b.mp4" type="video/mp4" />
+      </video>
     </div>
     {/* Simulateur rapide pour les clients : dimensions, couleurs, commande WhatsApp */}
     {/* Accroche centrée sur la vidéo */}

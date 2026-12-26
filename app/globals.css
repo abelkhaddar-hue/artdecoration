@@ -949,3 +949,5 @@ a.menu-group:hover{text-decoration:underline}
 .foot-mail{color:inherit;text-decoration:none}
 .foot-mail:hover{text-decoration:underline}
 .hero .hero-visual img{object-position:center 40%}
+.hero .hero-video{object-position:center 40%}
+html[dir="rtl"] .hero .hero-video{-webkit-transform:translateZ(0);transform:translateZ(0)}

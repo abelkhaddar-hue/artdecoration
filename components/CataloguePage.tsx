@@ -32,7 +32,7 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
               </ul>
               <a className="btn btn-wa button-md cat-cta" href={wa(c.msg)} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.cta}</a>
             </div>
-            {cat.img && <div className="cat-hero-visual"><img src={cat.img} alt="" width="1400" height="1400" fetchPriority="high" /></div>}
+            {cat.img && <div className="cat-hero-visual"><img src={cat.img} alt="" width="1400" height="1400" fetchPriority="high" style={cat.imgPos ? { objectPosition: cat.imgPos } : undefined} /></div>}
           </div>
         </section>
 

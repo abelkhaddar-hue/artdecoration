@@ -13,7 +13,7 @@ export type Produit = {
 };
 
 type Txt = { menu: string; titre: string; intro: string; msg: string };
-export type Categorie = { slug: string; icon: string; img?: string; fr: Txt; ar: Txt; produits: Produit[] };
+export type Categorie = { slug: string; icon: string; img?: string; imgPos?: string; fr: Txt; ar: Txt; produits: Produit[] };
 
 export const CATEGORIES: Categorie[] = [
   {
@@ -35,7 +35,7 @@ export const CATEGORIES: Categorie[] = [
     produits: MOB['chambre'],
   },
   {
-    slug: 'chaises', icon: 'ph-chair',
+    slug: 'chaises', icon: 'ph-chair', img: '/services/chaises.jpg', imgPos: 'center 70%',
     fr: { menu: 'Chaises', titre: 'Chaises', intro: 'Chaises de salle à manger assorties à votre table, en bois, tissu ou velours.', msg: 'Bonjour, je souhaite un devis pour des chaises.' },
     ar: { menu: 'كراسي', titre: 'كراسي', intro: 'كراسي ديال الماكلة كيمشيو مع الطابلة ديالك، بالخشب، الثوب ولا القطيفة.', msg: 'السلام، بغيت عرض الثمن ديال الكراسي.' },
     produits: MOB['chaises'],

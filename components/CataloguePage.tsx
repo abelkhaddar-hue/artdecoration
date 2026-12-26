@@ -52,8 +52,8 @@ export default function CataloguePage({ lang, cat }: { lang: Lang; cat: Categori
                       <div className="cat-card-im"><img src={p.img} alt={nom} loading="lazy" decoding="async" /></div>
                       <div className="cat-card-txt">
                         <h2 className="title-2">{nom}</h2>
-                        {p.type && <p className="caption-4">{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</p>}
-                        {p.dims && <p className="caption-5 muted num">{p.dims}</p>}
+                        {p.type && <p className="caption-4"><bdi>{p.type}{p.ref && <> · <span className="num">{p.ref}</span></>}</bdi></p>}
+                        {p.dims && <p className="caption-5 muted num"><bdi>{p.dims}</bdi></p>}
                         {p.prix && <p className="body-4">{p.prix}</p>}
                         <a className="btn btn-soft button-sm" href={wa(T.modelMsg(p.ref ? `${p.nom} (${p.ref})` : p.nom))} target="_blank" rel="noopener" aria-label={`${T.cta} : ${nom}`}><i className="ph ph-whatsapp-logo" aria-hidden="true"></i><span className="cta-long">{T.cta}</span><span className="cta-short">{T.ctaShort}</span></a>
                       </div>

@@ -14,7 +14,7 @@ const fr = {
   heroAlt: 'Salon lumineux, mur habillé de pièces blanches en relief et de miroirs bronze, canapé blanc et table en bois',
   qsBadge: 'Simulateur en direct',
   qsTitle: 'Sublimez vos murs, meublez et décorez votre intérieur.',
-  qsDesc: 'Deux mesures. Une visualisation instantanée. Un clic sur WhatsApp. Et votre projet prend forme.',
+  qsDesc: 'Passez de l’idée au réel en deux mesures et un clic.',
   qsW: 'Largeur', qsH: 'Hauteur', cm: 'cm',
   qsOrder: 'Commander sur WhatsApp',
   moreOpts: 'Plus d’options (facultatif)', optWall: 'Couleur du mur', optMirror: 'Miroir', optShape: 'Forme des pièces', optMotif: 'Motif',

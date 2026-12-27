@@ -16,7 +16,7 @@ const fr = {
   qsTitle: 'Sublimez vos murs, meublez et décorez votre intérieur.',
   qsDesc: 'Passez de l’idée au réel en deux mesures et un clic.',
   qsW: 'Largeur', qsH: 'Hauteur', cm: 'cm',
-  qsOrder: 'Commander sur WhatsApp',
+  qsOrder: 'Commander maintenant',
   moreOpts: 'Plus d’options (facultatif)', optWall: 'Couleur du mur', optMirror: 'Miroir', optShape: 'Forme des pièces', optMotif: 'Motif',
   qsNote: 'Vous relisez le message avant l’envoi.',
   compTitle1: 'Composer votre', compTitle2: 'propre mur',

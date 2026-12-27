@@ -106,7 +106,7 @@ export default function Mentions() {
 
             <h3 className="title-3">Qui y a accès</h3>
             <p>Seule l&apos;équipe de l&apos;atelier Be Interior, depuis un espace protégé par mot de passe et double vérification. Nos prestataires techniques (Vercel pour l&apos;hébergement, Supabase pour la base de données, Cloudflare pour la protection anti robots) n&apos;agissent que pour notre compte.</p>
-            <p>Lorsque vous cliquez sur « Commander sur WhatsApp », le message est envoyé par l&apos;application WhatsApp (Meta), selon ses propres conditions.</p>
+            <p>Lorsque vous cliquez sur « Commander maintenant », le message est envoyé par l&apos;application WhatsApp (Meta), selon ses propres conditions.</p>
 
             <h3 className="title-3">Transferts hors du Maroc</h3>
             <p>Nos prestataires techniques peuvent stocker les données hors du Maroc. Ces transferts sont soumis à l&apos;autorisation de la CNDP prévue par la loi 09-08.</p>

@@ -121,7 +121,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
     </div>
     <div className="srv-grid">
       {[
-        { k: 'art', icon: 'ph-frame-corners', img: '/services/tableaux.jpg', pos: 'center 38%', alt: t.srvArtAlt, title: t.srvArtTitle, desc: t.srvArtDesc, p1: t.srvArtP1, p2: t.srvArtP2, msg: t.srvArtMsg },
+        { k: 'art', icon: 'ph-frame-corners', img: '/services/tableaux-art.jpg', pos: 'center 34%', alt: t.srvArtAlt, title: t.srvArtTitle, desc: t.srvArtDesc, p1: t.srvArtP1, p2: t.srvArtP2, msg: t.srvArtMsg },
         { k: 'fur', icon: 'ph-armchair', img: '/services/ameublement.jpg', pos: 'center 65%', alt: t.srvFurAlt, title: t.srvFurTitle, desc: t.srvFurDesc, p1: t.srvFurP1, p2: t.srvFurP2, msg: t.srvFurMsg },
       ].map(x => (
         <article className="srv-card reveal" key={x.k}>

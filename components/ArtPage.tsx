@@ -20,7 +20,7 @@ export default function ArtPage({ lang }: { lang: Lang }) {
 
       <main id="main" className="cat-page">
         <section className="cat-hero has-bg">
-          <div className="cat-hero-bg" aria-hidden="true"><img src="/art/ART-057.jpg" alt="" width="960" height="1280" fetchPriority="high" style={{ objectPosition: 'center 35%' }} /></div>
+          <div className="cat-hero-bg" aria-hidden="true"><img src="/services/tableaux-art.jpg" alt="" width="960" height="1280" fetchPriority="high" style={{ objectPosition: 'center 30%' }} /></div>
           <div className="wrap cat-hero-grid no-img">
             <div className="cat-hero-text">
               <p className="box-tag caption-3"><i className="ph ph-frame-corners" aria-hidden="true"></i>{T.eyebrow}</p>

@@ -21,7 +21,7 @@ export default function SiteFooter({ lang, onHome = false }: { lang: Lang; onHom
           </div>
         </div>
         <div className="foot-bottom">
-          <span className="caption-5 muted">{t.rights} · <a className="foot-mail" href="mailto:beinterior.network@gmail.com">beinterior.network@gmail.com</a></span>
+          <span className="caption-5 muted">{t.rights}</span>
           <nav aria-label={t.legalAria}><a className="caption-5" href="/mentions">{t.legal}</a><a className="caption-5" href="/mentions#confidentialite">{t.privacy}</a><a className="caption-5 foot-login" href="/atelier"><i className="ph ph-sign-in" aria-hidden="true"></i>{t.loginShort}</a></nav>
         </div>
       </div>

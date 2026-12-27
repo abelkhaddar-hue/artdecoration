@@ -3,7 +3,7 @@
    (et on peut déplacer la photo en glissant), un second appui dézoome. Échap ou la croix ferme. */
 import { useEffect, useRef, useState } from 'react';
 
-export default function ProductZoom({ src, alt, ar }: { src: string; alt: string; ar?: boolean }) {
+export default function ProductZoom({ src, alt, ar, className = 'cat-card-im', w, h }: { src: string; alt: string; ar?: boolean; className?: string; w?: number; h?: number }) {
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
@@ -47,8 +47,8 @@ export default function ProductZoom({ src, alt, ar }: { src: string; alt: string
 
   return (
     <>
-      <button ref={btn} type="button" className="cat-card-im zoom-btn" onClick={() => setOpen(true)} aria-label={ar ? `كبّر التصويرة: ${alt}` : `Agrandir la photo : ${alt}`}>
-        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      <button ref={btn} type="button" className={`${className} zoom-btn`} onClick={() => setOpen(true)} aria-label={ar ? `كبّر التصويرة: ${alt}` : `Agrandir la photo : ${alt}`}>
+        <img src={src} alt={alt} loading="lazy" decoding="async" width={w} height={h} />
         <span className="zoom-ic" aria-hidden="true"><i className="ph ph-magnifying-glass-plus"></i></span>
       </button>
       <dialog ref={dlg} className="zoom-dlg" onClose={close} onClick={e => { if (e.target === dlg.current) close(); }} aria-label={alt}>

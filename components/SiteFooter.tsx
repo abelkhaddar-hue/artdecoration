@@ -1,9 +1,10 @@
 /* Pied de page commun à l'accueil et aux pages mobilier. */
 import { DICT, type Lang } from '@/lib/i18n';
-import { homeOf } from '@/lib/catalogue';
+import { WHATSAPP_NUMBER } from '@/lib/contact';
 
-export default function SiteFooter({ lang, onHome = false }: { lang: Lang; onHome?: boolean }) {
+export default function SiteFooter({ lang }: { lang: Lang; onHome?: boolean }) {
   const t = DICT[lang];
+  const waMsg = lang === 'fr' ? 'Bonjour Be Interior, je souhaite parler de mon projet.' : 'السلام Be Interior، بغيت نهضر معاكم على المشروع ديالي.';
   return (
     <footer>
       <div className="wrap">
@@ -17,7 +18,7 @@ export default function SiteFooter({ lang, onHome = false }: { lang: Lang; onHom
           </div>
           <div className="end">
             <span className="body-5">{t.ready}</span>
-            <a className="btn btn-ghost button-sm" href={onHome ? '#simulateur' : `${homeOf(lang)}#simulateur`}>{t.talk}</a>
+            <a className="btn btn-ghost button-sm" href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{t.talk}</a>
           </div>
         </div>
         <div className="foot-bottom">

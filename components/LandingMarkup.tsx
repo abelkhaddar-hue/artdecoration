@@ -193,7 +193,7 @@ export default function LandingMarkup({ lang = 'fr' }: { lang?: Lang }) {
             <div className="field"><label className="caption-5" htmlFor="c-n">Pièces par colonne</label><div className="input"><input id="c-n" type="number" inputMode="numeric" min="1" step="1" /><span className="u">pce</span></div></div>
           </div>
           <p className="caption-5 muted">Calculés d'après votre mur. Modifiez les si vous le souhaitez<span id="c-auto-wrap">, ou <button type="button" className="linkish caption-5" id="c-auto">revenez au calcul automatique</button></span>.</p>
-          <p className="caption-5 muted" id="geo-wrap" hidden>Cercles en quinconce, feuilles et quarts de rond en alternance régulière : 6 compositions au choix. <button type="button" className="linkish caption-5" id="geo-shuffle">Mélanger à nouveau</button></p>
+          <p className="caption-5 muted" id="geo-wrap" hidden>Modèle de 3 colonnes × 5 rangées, répété sur le mur : aligné ou décalé d’une rangée. <button type="button" className="linkish caption-5" id="geo-shuffle">Changer la disposition</button></p>
           <div data-admin>
           <div className="row">
             <div className="field"><label className="caption-5" htmlFor="f-w">Largeur pièce</label><div className="input"><input id="f-w" type="number" inputMode="decimal" min="3" step="0.5" /><span className="u">cm</span></div></div>

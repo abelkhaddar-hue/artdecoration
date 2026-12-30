@@ -1,5 +1,6 @@
 /* Génération du devis PDF (A4) dans le navigateur de l'atelier, sans envoi des données ailleurs */
 import { type Estimation, type Tarifs, type Config, totaux, mad } from './devis-calcul';
+import { INSTAGRAM, SITE } from '@/lib/contact';
 
 type Client = { nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null };
 
@@ -7,7 +8,7 @@ type Client = { nom: string; ville: string; contact: string; motif: string | nul
 const txt = (s: string) => String(s ?? '').replace(/[’‘]/g, "'").replace(/[“”«»]/g, '"').replace(/[  ]/g, ' ').replace(/…/g, '...');
 const dateFr = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
 
-async function svgEnPng(svg: string, w: number, h: number): Promise<string | null> {
+async function svgEnPng(svg: string, w: number, h: number, fond = '#F3F0E7'): Promise<string | null> {
   try {
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -16,10 +17,19 @@ async function svgEnPng(svg: string, w: number, h: number): Promise<string | nul
     c.width = w * 3; c.height = h * 3;
     const g = c.getContext('2d');
     if (!g) return null;
-    g.fillStyle = '#F3F0E7'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = fond; g.fillRect(0, 0, c.width, c.height);
     const k = Math.min(c.width / img.width, c.height / img.height);
     g.drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k);
     return c.toDataURL('image/png');
+  } catch { return null; }
+}
+
+/** Symbole de la marque, en image nette pour l'en-tête. */
+async function logoPng(): Promise<string | null> {
+  try {
+    const r = await fetch('/logo-mark.svg');
+    if (!r.ok) return null;
+    return await svgEnPng((await r.text()).replace('<svg ', '<svg width="448" height="598" '), 112, 149.5, '#FFFFFF');
   } catch { return null; }
 }
 
@@ -32,11 +42,15 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   const so = t.societe;
 
   // En-tête société
+  const logo = await logoPng();
+  if (logo) doc.addImage(logo, 'PNG', L, 15, 15, 20);
+  const X = logo ? L + 20 : L;
   doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.setTextColor(...ink);
-  doc.text(txt(so.nom || 'Be Interior'), L, 22);
+  doc.text(txt(so.nom || 'Be Interior'), X, 21);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.setTextColor(...muted);
-  const coord = [so.adresse, so.ville, so.tel && `Tél. ${so.tel}`, so.email].filter(Boolean).map(x => txt(String(x)));
-  coord.forEach((l, i) => doc.text(l, L, 28 + i * 4.5));
+  const coord = [[so.adresse, so.ville].filter(Boolean).join(', '), so.tel && `Tél. et WhatsApp : ${so.tel}`, so.email, SITE]
+    .filter(Boolean).flatMap(x => doc.splitTextToSize(txt(String(x)), 92) as string[]);
+  coord.slice(0, 5).forEach((l, i) => doc.text(l, X, 27 + i * 4.5));
 
   // Bloc devis
   doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.setTextColor(...bronze);
@@ -103,19 +117,23 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...muted);
   for (const p of infos) {
     const lines = doc.splitTextToSize(p, R - L);
-    if (y + lines.length * 4 > 280) { doc.addPage(); y = 20; }
+    if (y + lines.length * 4 > 276) { doc.addPage(); y = 20; }
     doc.text(lines, L, y); y += lines.length * 4 + 2;
   }
   if (y > 255) { doc.addPage(); y = 20; }
   doc.setTextColor(...ink); doc.setFontSize(9);
   doc.text('Bon pour accord (date et signature) :', L, Math.max(y + 6, 250));
 
-  // Pied de page légal sur chaque page
-  const pied = [so.nom, so.ice && `ICE ${so.ice}`, so.rc && `RC ${so.rc}`, so.if && `IF ${so.if}`].filter(Boolean).join(' · ');
+  // Pied de page sur chaque page : coordonnées, puis mentions légales de la société
+  const contact = [so.tel, so.email, SITE, `Instagram ${INSTAGRAM}`].filter(Boolean).join('  ·  ');
+  const pied = [so.nom, [so.adresse, so.ville].filter(Boolean).join(', '), so.ice && `ICE ${so.ice}`, so.rc && `RC ${so.rc}`, so.if && `IF ${so.if}`].filter(Boolean).join(' · ');
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
-    doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(...muted);
-    doc.text(txt(pied), 105, 289, { align: 'center' });
+    doc.setPage(i);
+    doc.setFont('helvetica', 'normal'); doc.setDrawColor(230, 224, 213); doc.setLineWidth(0.2); doc.line(L, 279, R, 279);
+    doc.setFontSize(8); doc.setTextColor(...ink); doc.text(txt(contact), 105, 284, { align: 'center' });
+    doc.setFontSize(7.5); doc.setTextColor(...muted);
+    (doc.splitTextToSize(txt(pied), 150) as string[]).slice(0, 2).forEach((l, k) => doc.text(l, 105, 288.5 + k * 3.5, { align: 'center' }));
     doc.text(`${i} / ${n}`, R, 289, { align: 'right' });
   }
 

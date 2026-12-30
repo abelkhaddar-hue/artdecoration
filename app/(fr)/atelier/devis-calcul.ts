@@ -1,5 +1,7 @@
 /* Calcul des estimations de devis à partir de la grille de tarifs de l'atelier (montants en MAD) */
 
+import { EMAIL, WHATSAPP_DISPLAY } from '@/lib/contact';
+
 export type Tarifs = {
   societe: { nom: string; adresse: string; ville: string; tel: string; email: string; ice: string; rc: string; if: string };
   teinte: number;                                                   // prix d'une pièce teinte (HT)
@@ -46,17 +48,29 @@ export function coutsUnitaires(f: Fournisseur) {
 }
 
 export const TARIFS_VIDES: Tarifs = {
-  societe: { nom: 'Be Interior', adresse: '', ville: '', tel: '+212 6 45 60 73 64', email: '', ice: '', rc: '', if: '' },
+  societe: { nom: 'Be Interior', adresse: '', ville: '', tel: WHATSAPP_DISPLAY, email: EMAIL, ice: '', rc: '', if: '' },
   teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, decoupe: 0, pose: 0,
   livraisonDefaut: 0, livraisonVilles: '', cassePct: 0, remiseSeuilM2: 0, remisePct: 0, minimum: 0,
   tvaPct: 20, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',
   fournisseur: FOURNISSEUR_DEFAUT,
 };
 
+/** Coordonnées du devis : une case vide ou un ancien nom de la marque reprend les coordonnées officielles. */
+function coordonnees(so: Partial<Tarifs['societe']> | undefined): Tarifs['societe'] {
+  const d = TARIFS_VIDES.societe, s = { ...d, ...(so || {}) };
+  const nom = (s.nom || '').trim();
+  return {
+    ...s,
+    nom: !nom || /^(art\s*d[ée]co(ration)?|be\s*art)$/i.test(nom) ? d.nom : nom,
+    tel: (s.tel || '').trim() || d.tel,
+    email: (s.email || '').trim() || d.email,
+  };
+}
+
 export function avecDefauts(t: Partial<Tarifs> | null | undefined): Tarifs {
   return {
     ...TARIFS_VIDES, ...(t || {}),
-    societe: { ...TARIFS_VIDES.societe, ...(t?.societe || {}) },
+    societe: coordonnees(t?.societe),
     miroir: { ...TARIFS_VIDES.miroir, ...(t?.miroir || {}) },
     fournisseur: { ...FOURNISSEUR_DEFAUT, ...(t?.fournisseur || {}) },
   };

@@ -6,6 +6,7 @@ export type Tarifs = {
   societe: { nom: string; adresse: string; ville: string; tel: string; email: string; ice: string; rc: string; if: string };
   teinte: number;                                                   // prix d'une pièce teinte (HT)
   miroir: { simple: number; bronze: number; dore: number; fume: number }; // prix d'une pièce miroir (HT)
+  support: number;                                                  // support HDF brut (non teinté) collé sous chaque miroir (HT)
   decoupe: number;                                                  // supplément par pièce coupée (HT)
   pose: number;                                                     // pose au m² (HT)
   livraisonDefaut: number;                                          // livraison par défaut (HT)
@@ -39,17 +40,19 @@ export const FOURNISSEUR_DEFAUT: Fournisseur = {
 };
 
 const par = (prix: number, n: number) => (n > 0 ? prix / n : 0);
-/** Coût d'achat d'une pièce teinte et d'une pièce miroir. */
+/** Coût d'achat d'une pièce teinte et d'une pièce miroir.
+    Le miroir n'est jamais posé directement sur le mur : il est contrecollé sur une pièce HDF brute (panneau + CNC, sans traitement). */
 export function coutsUnitaires(f: Fournisseur) {
   const panneau = par(f.panneauPrix + f.panneauTransport, f.panneauPieces);
   const cnc = par(f.cncLot, f.cncPieces);
   const traitement = par(f.traitementLot, f.traitementPieces);
-  return { panneau, cnc, traitement, teinte: panneau + cnc + traitement, miroir: par(f.miroirLot, f.miroirPieces) };
+  const support = panneau + cnc, miroirSeul = par(f.miroirLot, f.miroirPieces);
+  return { panneau, cnc, traitement, support, miroirSeul, teinte: support + traitement, miroir: miroirSeul + support };
 }
 
 export const TARIFS_VIDES: Tarifs = {
   societe: { nom: 'Be Interior', adresse: '', ville: '', tel: WHATSAPP_DISPLAY, email: EMAIL, ice: '', rc: '', if: '' },
-  teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, decoupe: 0, pose: 0,
+  teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, support: 34, decoupe: 0, pose: 0,
   livraisonDefaut: 0, livraisonVilles: '', cassePct: 0, remiseSeuilM2: 0, remisePct: 0, minimum: 0,
   tvaPct: 20, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',
   fournisseur: FOURNISSEUR_DEFAUT,
@@ -113,9 +116,10 @@ export function estimer(id: number, cfg: Config, ville: string, t: Tarifs): Esti
 
   const lignes: Ligne[] = [];
   if (nm) lignes.push({ designation: `Pièces en ${FINITIONS[fin]}${taille}`, qte: nm, unite: 'pièce', pu: pm });
+  if (nm && t.support > 0) lignes.push({ designation: `Supports bruts non teintés, contrecollés sous les miroirs${taille}`, qte: nm, unite: 'pièce', pu: t.support });
   lignes.push({ designation: `Pièces teinte assorties au mur${taille}`, qte: nt, unite: 'pièce', pu: t.teinte });
   if (coupes) lignes.push({ designation: 'Découpe sur mesure des pièces de bord', qte: coupes, unite: 'pièce', pu: t.decoupe });
-  const piecesHT = nm * pm + nt * t.teinte;
+  const piecesHT = nm * (pm + (t.support || 0)) + nt * t.teinte;
   if (t.cassePct > 0) lignes.push({ designation: `Réserve casse et ajustements (${t.cassePct} %)`, qte: 1, unite: 'forfait', pu: r2((piecesHT * t.cassePct) / 100) });
   lignes.push({ designation: `Pose sur site (${surface.toLocaleString('fr-FR')} m²)`, qte: surface, unite: 'm²', pu: t.pose });
   lignes.push({ designation: `Livraison${ville ? ` à ${ville}` : ''}`, qte: 1, unite: 'forfait', pu: prixLivraison(t, ville) });
@@ -150,7 +154,7 @@ export function mad(n: number) {
   return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[  ]/g, ' ') + ' MAD';
 }
 
-/** Coût de revient fournisseur d'une demande : pièces à fabriquer × coût d'achat unitaire. */
+/** Coût de revient fournisseur d'une demande : pièces à fabriquer × coût d'achat unitaire (support brut compris sous chaque miroir). */
 export function coutRevient(cfg: Config, t: Tarifs) {
   const u = coutsUnitaires(t.fournisseur);
   const incomplet = cfg.miroirs === undefined;

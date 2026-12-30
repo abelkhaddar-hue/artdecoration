@@ -126,7 +126,7 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
         return (
           <div className={s.marge} aria-label="Coût de revient et marge">
             <div><span className={`${s.c5} ${s.muted}`}>Coût fournisseur</span><b>{mad(c.total)}</b>
-              <span className={`${s.c5} ${s.muted}`}>{c.nt} teinte × {mad(c.u.teinte)}{c.nm ? ` + ${c.nm} miroir × ${mad(c.u.miroir)}` : ''}</span></div>
+              <span className={`${s.c5} ${s.muted}`}>{c.nt} teinte × {mad(c.u.teinte)}{c.nm ? ` + ${c.nm} miroir sur support brut × ${mad(c.u.miroir)}` : ''}</span></div>
             <div><span className={`${s.c5} ${s.muted}`}>Marge brute (HT)</span><b className={marge < 0 ? s.neg : undefined}>{mad(marge)}</b>
               <span className={`${s.c5} ${s.muted}`}>{pct} % du total HT{T.remise > 0 ? ', après remise' : ''} · frais de pose et livraison non déduits</span></div>
           </div>
@@ -172,6 +172,7 @@ export function TarifsPanel({ tarifs, onSave, onClose }: { tarifs: Tarifs; onSav
       <div className={s.grid}>
         {F({ label: 'Pièce teinte', value: t.teinte, unit: 'MAD / pièce', onChange: v => setT({ ...t, teinte: n(v) }) })}
         {(Object.keys(FINITIONS) as (keyof Tarifs['miroir'])[]).map(k => F({ key: k, label: `Pièce ${FINITIONS[k]}`, value: t.miroir[k], unit: 'MAD / pièce', onChange: v => setT({ ...t, miroir: { ...t.miroir, [k]: n(v) } }) }))}
+        {F({ label: 'Support brut sous miroir', value: t.support, unit: 'MAD / pièce', onChange: v => setT({ ...t, support: n(v) }) })}
         {F({ label: 'Découpe (pièce coupée)', value: t.decoupe, unit: 'MAD / pièce', onChange: v => setT({ ...t, decoupe: n(v) }) })}
         {F({ label: 'Réserve casse', value: t.cassePct, unit: '%', onChange: v => setT({ ...t, cassePct: n(v) }) })}
       </div>
@@ -196,9 +197,9 @@ export function TarifsPanel({ tarifs, onSave, onClose }: { tarifs: Tarifs; onSav
             <div><span className={`${s.c5} ${s.muted}`}>Coût d&apos;une pièce teinte</span><b>{mad(u.teinte)}</b>
               <span className={`${s.c5} ${s.muted}`}>HDF {mad(u.panneau)} + CNC {mad(u.cnc)} + traitement {mad(u.traitement)}</span>
               {t.teinte > 0 && <span className={`${s.c5} ${s.muted}`}>Vendue {mad(t.teinte)} · marge {mad(t.teinte - u.teinte)}</span>}</div>
-            <div><span className={`${s.c5} ${s.muted}`}>Coût d&apos;une pièce miroir</span><b>{mad(u.miroir)}</b>
-              <span className={`${s.c5} ${s.muted}`}>{mad(f.miroirLot)} ÷ {f.miroirPieces} pièces</span>
-              {t.miroir.bronze > 0 && <span className={`${s.c5} ${s.muted}`}>Vendue {mad(t.miroir.bronze)} (bronze) · marge {mad(t.miroir.bronze - u.miroir)}</span>}</div>
+            <div><span className={`${s.c5} ${s.muted}`}>Coût d&apos;une pièce miroir, support compris</span><b>{mad(u.miroir)}</b>
+              <span className={`${s.c5} ${s.muted}`}>Miroir {mad(u.miroirSeul)} + HDF {mad(u.panneau)} + CNC {mad(u.cnc)}</span>
+              {t.miroir.bronze > 0 && <span className={`${s.c5} ${s.muted}`}>Vendue {mad(t.miroir.bronze + t.support)} (bronze + support) · marge {mad(t.miroir.bronze + t.support - u.miroir)}</span>}</div>
           </div>
         </>);
       })()}

@@ -111,7 +111,6 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   y += 4;
   const infos = [
     t.delai && `Délai de fabrication et de pose : ${t.delai}.`,
-    'Les couleurs (mur et miroir) sont confirmées ensemble avant fabrication, sur nuancier physique.',
     t.conditions, e.notes,
   ].filter(Boolean).map(x => txt(String(x)));
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...muted);
@@ -120,9 +119,6 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
     if (y + lines.length * 4 > 276) { doc.addPage(); y = 20; }
     doc.text(lines, L, y); y += lines.length * 4 + 2;
   }
-  if (y > 255) { doc.addPage(); y = 20; }
-  doc.setTextColor(...ink); doc.setFontSize(9);
-  doc.text('Bon pour accord (date et signature) :', L, Math.max(y + 6, 250));
 
   // Pied de page sur chaque page : coordonnées, puis mentions légales de la société
   const contact = [so.tel, so.email, SITE, `Instagram ${INSTAGRAM}`].filter(Boolean).join('  ·  ');

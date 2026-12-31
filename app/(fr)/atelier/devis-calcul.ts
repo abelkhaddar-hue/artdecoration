@@ -54,7 +54,7 @@ export const TARIFS_VIDES: Tarifs = {
   societe: { nom: 'Be Interior', adresse: '', ville: '', tel: WHATSAPP_DISPLAY, email: EMAIL, ice: '', rc: '', if: '' },
   teinte: 0, miroir: { simple: 0, bronze: 0, dore: 0, fume: 0 }, support: 34, decoupe: 0, pose: 0,
   livraisonDefaut: 0, livraisonVilles: '', cassePct: 0, remiseSeuilM2: 0, remisePct: 0, minimum: 0,
-  tvaPct: 20, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',
+  tvaPct: 0, acomptePct: 50, validiteJours: 30, delai: '', conditions: '',
   fournisseur: FOURNISSEUR_DEFAUT,
 };
 

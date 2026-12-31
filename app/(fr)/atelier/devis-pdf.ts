@@ -89,9 +89,10 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
 
   // Lignes
   y += 46;
+  const exonere = !e.tvaPct; // société exonérée de TVA : ni HT, ni TTC
   autoTable(doc, {
     startY: y, margin: { left: L, right: 210 - R },
-    head: [['Désignation', 'Qté', 'Unité', 'Prix unit. HT', 'Total HT']],
+    head: [exonere ? ['Désignation', 'Qté', 'Unité', 'Prix unit.', 'Total'] : ['Désignation', 'Qté', 'Unité', 'Prix unit. HT', 'Total HT']],
     body: e.lignes.map(l => [txt(l.designation), String(Number(l.qte).toLocaleString('fr-FR')), txt(l.unite), txt(mad(l.pu)), txt(mad(totalLigne(l)))]),
     styles: { font: 'helvetica', fontSize: 9, textColor: ink, cellPadding: 2.5, lineColor: [230, 224, 213], lineWidth: 0.1 },
     headStyles: { fillColor: [21, 19, 17], textColor: [251, 249, 245], fontStyle: 'bold' },
@@ -103,9 +104,13 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
 
   // Totaux
   const T = totaux(e);
-  const rows: [string, string, boolean?][] = [['Total HT', mad(T.ht)]];
-  if (T.remise) rows.push([`Remise ${e.remisePct} %`, '- ' + mad(T.remise)], ['Total HT après remise', mad(T.htNet)]);
-  rows.push([`TVA ${e.tvaPct} %`, mad(T.tva)], ['Total TTC', mad(T.ttc), true]);
+  const rows: [string, string, boolean?][] = [];
+  if (!exonere) rows.push(['Total HT', mad(T.ht)]);
+  else if (T.remise) rows.push(['Sous-total', mad(T.ht)]);
+  if (T.remise) rows.push([`Remise ${e.remisePct} %`, '- ' + mad(T.remise)]);
+  if (T.remise && !exonere) rows.push(['Total HT après remise', mad(T.htNet)]);
+  if (!exonere) rows.push([`TVA ${e.tvaPct} %`, mad(T.tva)]);
+  rows.push([exonere ? 'Total' : 'Total TTC', mad(T.ttc), true]);
   if (e.acomptePct) rows.push([`Acompte à la commande (${e.acomptePct} %)`, mad(T.acompte)]);
   rows.forEach(([k, v, fort]) => {
     if (y > 270) { doc.addPage(); y = 20; }
@@ -118,7 +123,7 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   y += 4;
   const infos = [
     t.delai && `Délai de fabrication et de pose : ${t.delai}.`,
-    t.conditions, e.notes,
+    exonere && 'Exonéré de TVA.', t.conditions, e.notes,
   ].filter(Boolean).map(x => txt(String(x)));
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...muted);
   for (const p of infos) {

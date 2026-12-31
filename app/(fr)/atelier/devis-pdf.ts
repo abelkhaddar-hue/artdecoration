@@ -1,5 +1,5 @@
 /* Génération du devis PDF (A4) dans le navigateur de l'atelier, sans envoi des données ailleurs */
-import { type Estimation, type Tarifs, type Config, totaux, mad } from './devis-calcul';
+import { type Estimation, type Tarifs, type Config, totaux, totalLigne, mad } from './devis-calcul';
 import { INSTAGRAM, SITE } from '@/lib/contact';
 
 type Client = { nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null };
@@ -85,7 +85,7 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   autoTable(doc, {
     startY: y, margin: { left: L, right: 210 - R },
     head: [['Désignation', 'Qté', 'Unité', 'Prix unit. HT', 'Total HT']],
-    body: e.lignes.map(l => [txt(l.designation), String(Number(l.qte).toLocaleString('fr-FR')), txt(l.unite), txt(mad(l.pu)), txt(mad(l.qte * l.pu))]),
+    body: e.lignes.map(l => [txt(l.designation), String(Number(l.qte).toLocaleString('fr-FR')), txt(l.unite), txt(mad(l.pu)), txt(mad(totalLigne(l)))]),
     styles: { font: 'helvetica', fontSize: 9, textColor: ink, cellPadding: 2.5, lineColor: [230, 224, 213], lineWidth: 0.1 },
     headStyles: { fillColor: [21, 19, 17], textColor: [251, 249, 245], fontStyle: 'bold' },
     alternateRowStyles: { fillColor: [251, 249, 245] },

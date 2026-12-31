@@ -2,7 +2,7 @@
 /* Estimation du devis d'une demande, modifiable ligne par ligne, puis devis PDF téléchargeable */
 import { useState } from 'react';
 import s from './atelier.module.css';
-import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, mad, FINITIONS, coutsUnitaires, coutRevient } from './devis-calcul';
+import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, totalLigne, mad, FINITIONS, coutsUnitaires, coutRevient } from './devis-calcul';
 import { telechargerDevis, devisPdfFichier } from './devis-pdf';
 
 type Demande = { id: number; nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null; estimation?: Estimation | null };
@@ -93,7 +93,7 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
                 <td><input className={`${s.cell} ${s.num}`} inputMode="decimal" value={String(l.qte)} onChange={ev => setLigne(i, { qte: num(ev.target.value) })} aria-label="Quantité" /></td>
                 <td><input className={s.cell} value={l.unite} onChange={ev => setLigne(i, { unite: ev.target.value })} aria-label="Unité" /></td>
                 <td><input className={`${s.cell} ${s.num}`} inputMode="decimal" value={String(l.pu)} onChange={ev => setLigne(i, { pu: num(ev.target.value) })} aria-label="Prix unitaire HT" /></td>
-                <td className={s.num}>{mad(l.qte * l.pu)}</td>
+                <td className={s.num}>{mad(totalLigne(l))}</td>
                 <td><button className={s.iconBtn} aria-label="Supprimer la ligne" onClick={() => setE({ ...e, lignes: e.lignes.filter((_, k) => k !== i) })}><i className="ph ph-x"></i></button></td>
               </tr>
             ))}

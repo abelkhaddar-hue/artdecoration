@@ -120,13 +120,13 @@ export function estimer(id: number, cfg: Config, ville: string, t: Tarifs): Esti
   lignes.push({ designation: `Pièces teinte assorties au mur${taille}`, qte: nt, unite: 'pièce', pu: t.teinte });
   if (coupes) lignes.push({ designation: 'Découpe sur mesure des pièces de bord', qte: coupes, unite: 'pièce', pu: t.decoupe });
   const piecesHT = nm * (pm + (t.support || 0)) + nt * t.teinte;
-  if (t.cassePct > 0) lignes.push({ designation: `Réserve casse et ajustements (${t.cassePct} %)`, qte: 1, unite: 'forfait', pu: r2((piecesHT * t.cassePct) / 100) });
+  if (t.cassePct > 0) lignes.push({ designation: `Réserve casse et ajustements (${t.cassePct} %)`, qte: 1, unite: 'forfait', pu: Math.round((piecesHT * t.cassePct) / 100) });
   lignes.push({ designation: `Pose sur site (${surface.toLocaleString('fr-FR')} m²)`, qte: surface, unite: 'm²', pu: t.pose });
   lignes.push({ designation: `Livraison${ville ? ` à ${ville}` : ''}`, qte: 1, unite: 'forfait', pu: prixLivraison(t, ville) });
 
-  const sousTotal = lignes.reduce((a, l) => a + l.qte * l.pu, 0);
+  const sousTotal = lignes.reduce((a, l) => a + totalLigne(l), 0);
   if (t.minimum > 0 && sousTotal < t.minimum)
-    lignes.push({ designation: 'Complément minimum de commande', qte: 1, unite: 'forfait', pu: r2(t.minimum - sousTotal) });
+    lignes.push({ designation: 'Complément minimum de commande', qte: 1, unite: 'forfait', pu: Math.round(t.minimum - sousTotal) });
 
   const d = new Date();
   return {
@@ -139,19 +139,24 @@ export function estimer(id: number, cfg: Config, ville: string, t: Tarifs): Esti
   };
 }
 
+/** Total d'une ligne, arrondi au dirham. */
+export const totalLigne = (l: Ligne) => Math.round(r2((Number(l.qte) || 0) * (Number(l.pu) || 0)));
+
+/** Totaux du devis, tous arrondis au dirham : les lignes, la TVA et le TTC s'additionnent exactement. */
 export function totaux(e: Estimation) {
-  const ht = r2(e.lignes.reduce((a, l) => a + (Number(l.qte) || 0) * (Number(l.pu) || 0), 0));
-  const remise = r2((ht * (e.remisePct || 0)) / 100);
-  const htNet = r2(ht - remise);
-  const tva = r2((htNet * (e.tvaPct || 0)) / 100);
-  const ttc = r2(htNet + tva);
-  const acompte = r2((ttc * (e.acomptePct || 0)) / 100);
+  const ht = e.lignes.reduce((a, l) => a + totalLigne(l), 0);
+  const remise = Math.round(r2((ht * (e.remisePct || 0)) / 100));
+  const htNet = ht - remise;
+  const tva = Math.round(r2((htNet * (e.tvaPct || 0)) / 100));
+  const ttc = htNet + tva;
+  const acompte = Math.round(r2((ttc * (e.acomptePct || 0)) / 100));
   return { ht, remise, htNet, tva, ttc, acompte };
 }
 
-/** Montant lisible, ex. « 12 450,00 MAD » (espaces simples, compatibles avec le PDF). */
+/** Montant lisible, ex. « 12 450 MAD », avec centimes seulement s'il y en a (espaces simples, compatibles avec le PDF). */
 export function mad(n: number) {
-  return (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[  ]/g, ' ') + ' MAD';
+  const v = r2(Number(n) || 0);
+  return v.toLocaleString('fr-FR', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 }).replace(/[  ]/g, ' ') + ' MAD';
 }
 
 /** Coût de revient fournisseur d'une demande : pièces à fabriquer × coût d'achat unitaire (support brut compris sous chaque miroir). */

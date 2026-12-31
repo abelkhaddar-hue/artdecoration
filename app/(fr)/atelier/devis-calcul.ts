@@ -83,11 +83,13 @@ export type Ligne = { designation: string; qte: number; unite: string; pu: numbe
 export type Estimation = {
   lignes: Ligne[]; remisePct: number; tvaPct: number; acomptePct: number;
   numero: string; date: string; notes: string; incomplet?: boolean;
+  compo?: string;                                                   // version de la composition chiffrée (date de l'ajustement)
 };
 
 export type Config = {
   W?: number; H?: number; pieces?: number; miroir?: string | null; forme?: string; largeurPiece?: number; longueurPiece?: number;
   miroirs?: number; teintes?: number; miroirsCoupes?: number; teintesCoupees?: number; langue?: string;
+  modifie?: string;                                                 // date de l'ajustement par l'atelier, absente si le client n'a pas été retouché
 };
 
 export const FINITIONS: Record<string, string> = { simple: 'miroir simple', bronze: 'miroir bronze', dore: 'miroir doré', fume: 'miroir fumé' };
@@ -135,12 +137,20 @@ export function estimer(id: number, cfg: Config, ville: string, t: Tarifs): Esti
     tvaPct: t.tvaPct, acomptePct: t.acomptePct,
     numero: `DEV-${d.getFullYear()}-${String(id).padStart(4, '0')}`,
     date: d.toISOString().slice(0, 10),
-    notes: '', incomplet,
+    notes: '', incomplet, ...(cfg.modifie ? { compo: cfg.modifie } : {}),
   };
 }
 
 /** Total d'une ligne, arrondi au dirham. */
 export const totalLigne = (l: Ligne) => Math.round(r2((Number(l.qte) || 0) * (Number(l.pu) || 0)));
+
+/** Le devis enregistré a-t-il été chiffré avant le dernier ajustement de la composition ? */
+export const perime = (e: Estimation | null | undefined, cfg: Config) => Boolean(e && cfg.modifie && e.compo !== cfg.modifie);
+
+/** Refait les lignes avec la nouvelle composition, en gardant la remise, la TVA, l'acompte et la note déjà choisis. */
+export function rechiffrer(e: Estimation, id: number, cfg: Config, ville: string, t: Tarifs): Estimation {
+  return { ...estimer(id, cfg, ville, t), numero: e.numero, remisePct: e.remisePct, tvaPct: e.tvaPct, acomptePct: e.acomptePct, notes: e.notes };
+}
 
 /** Totaux du devis, tous arrondis au dirham : les lignes, la TVA et le TTC s'additionnent exactement. */
 export function totaux(e: Estimation) {

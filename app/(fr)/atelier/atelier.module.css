@@ -164,3 +164,6 @@
 .strike{text-decoration:line-through}
 .bad{border-color:var(--error)}
 @media (max-width:760px){.mobItem{grid-template-columns:72px minmax(0,1fr);gap:var(--s100) var(--s200);padding:var(--s200)}.mobPrix{grid-column:1/-1;flex-direction:row;gap:var(--s200)}.mobPrix > *{flex:1}.mobSearch{width:100%}.mobBar .row{width:100%}}
+/* Ajustement de la composition d'un client : barre fixée en bas, toujours accessible */
+.dmBar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--border)}
+.dmIn{max-width:1200px;margin:0 auto;padding:var(--s100) var(--s200);display:flex;align-items:center;justify-content:space-between;gap:var(--s100) var(--s200);flex-wrap:wrap}

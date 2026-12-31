@@ -39,6 +39,10 @@ export default function Atelier() {
   const [rubrique, setRubrique] = useState<'demandes' | 'stats' | 'mobilier'>('demandes');
   // Ouverture directe des statistiques depuis le simulateur (/atelier?r=stats)
   useEffect(() => { const r = new URLSearchParams(location.search).get('r'); if (r === 'stats' || r === 'mobilier') setRubrique(r); }, []);
+  // Retour du simulateur après un ajustement (/atelier?d=12) : le devis de la demande s'ouvre directement
+  const cible = useRef<number | null>(null);
+  useEffect(() => { const d = Number(new URLSearchParams(location.search).get('d')); if (d > 0) { cible.current = d; setEstimId(d); history.replaceState(null, '', '/atelier'); } }, []);
+  useEffect(() => { if (view !== 'list' || !cible.current) return; document.getElementById(`demande-${cible.current}`)?.scrollIntoView({ block: 'start' }); cible.current = null; }, [view]);
 
   const say = (t: string) => { setToast(t); setTimeout(() => setToast(''), 2400); };
 
@@ -158,7 +162,7 @@ export default function Atelier() {
                 const [l, c] = LBL[r.statut] || LBL.nouveau;
                 const d = new Date(r.created_at), wa = waLink(r.contact), cf = r.config || {}, mail = r.contact.includes('@');
                 return (
-                  <article key={r.id} className={`${s.card} ${s.item}`}>
+                  <article key={r.id} id={`demande-${r.id}`} className={`${s.card} ${s.item}`}>
                     <div className={s.thumb}>
                       {r.apercu
                         // Image SVG affichée en <img> : aucun script qu'elle contiendrait ne peut s'exécuter
@@ -174,6 +178,7 @@ export default function Atelier() {
                             <span><i className="ph ph-ruler"></i>{cf.W} × {cf.H} cm</span>
                             {r.motif && <span className={s.mono}>{r.motif}</span>}
                             <span><i className="ph ph-squares-four"></i>{cf.pieces} pièces</span>
+                            {cf.modifie && <span><i className="ph ph-pencil-simple"></i>ajustée le {new Date(cf.modifie).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}</span>}
                           </div>
                         </div>
                         <span className={`${s.badge} ${c}`}>{l}</span>
@@ -191,6 +196,7 @@ export default function Atelier() {
                         {wa && <a className={`${s.btn} ${s.wa}`} href={wa} target="_blank" rel="noopener"><i className="ph ph-whatsapp-logo"></i>Répondre sur WhatsApp</a>}
                         {mail && <a className={s.btn} href={`mailto:${r.contact}?subject=${encodeURIComponent('Votre devis Be Interior')}`}><i className="ph ph-envelope-simple"></i>Répondre par e-mail</a>}
                         <button className={`${s.btn} ${s.dark}`} onClick={() => setEstimId(estimId === r.id ? null : r.id)} aria-expanded={estimId === r.id}><i className="ph ph-calculator"></i>{r.estimation ? 'Voir le devis' : 'Estimer le devis'}</button>
+                        <Link className={s.btn} href={`/atelier/simulateur?demande=${r.id}`} prefetch={false}><i className="ph ph-sliders-horizontal"></i>Modifier la composition</Link>
                         <button className={s.btn} onClick={() => copy(r.message)}><i className="ph ph-copy"></i>Copier</button>
                         <button className={s.btn} onClick={() => setConfirmId(r.id)}><i className="ph ph-trash"></i>Supprimer</button>
                       </div>

@@ -1,4 +1,4 @@
-/* Actions de l'atelier sur une demande : changer le statut, supprimer (connexion requise) */
+/* Actions de l'atelier sur une demande : changer le statut, le devis ou la composition, supprimer (connexion requise) */
 import { NextResponse } from 'next/server';
 import { rest, sameOrigin } from '@/lib/supabase';
 
@@ -14,13 +14,22 @@ export async function PATCH(req: Request, ctx: Ctx) {
   if (!sameOrigin(req)) return NextResponse.json({ error: 'Origine refusée' }, { status: 403 });
   const id = await idOf(ctx);
   const b = await req.json().catch(() => ({}));
-  // Champs modifiables : le statut et/ou l'estimation du devis
+  // Champs modifiables : le statut, l'estimation du devis et la composition ajustée dans le simulateur
   const patch: Record<string, unknown> = {};
   if (b.statut !== undefined) { if (!STATUTS.includes(b.statut)) return NextResponse.json({ error: 'Statut invalide' }, { status: 400 }); patch.statut = b.statut; }
   if (b.estimation !== undefined) {
     if (b.estimation !== null && (typeof b.estimation !== 'object' || JSON.stringify(b.estimation).length > 20000))
       return NextResponse.json({ error: 'Estimation invalide' }, { status: 400 });
     patch.estimation = b.estimation;
+  }
+  if (b.composition !== undefined) {
+    const c = b.composition, cf = c?.config;
+    const mesure = (v: unknown) => typeof v === 'number' && v >= 20 && v <= 2000;
+    if (!cf || typeof cf !== 'object' || Array.isArray(cf) || !mesure(cf.W) || !mesure(cf.H) || JSON.stringify(cf).length > 100000 || typeof c.motif !== 'string')
+      return NextResponse.json({ error: 'Composition invalide' }, { status: 400 });
+    patch.config = cf;
+    patch.motif = c.motif.slice(0, 40);
+    patch.apercu = typeof c.apercu === 'string' && c.apercu.startsWith('<svg') && c.apercu.length <= 200000 ? c.apercu : null;
   }
   if (!id || !Object.keys(patch).length) return NextResponse.json({ error: 'Requête invalide' }, { status: 400 });
   const r = await rest(`devis?id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(patch) }, true);

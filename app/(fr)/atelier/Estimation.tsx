@@ -2,7 +2,7 @@
 /* Estimation du devis d'une demande, modifiable ligne par ligne, puis devis PDF téléchargeable */
 import { useState } from 'react';
 import s from './atelier.module.css';
-import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, totalLigne, mad, FINITIONS, coutsUnitaires, coutRevient } from './devis-calcul';
+import { type Estimation, type Ligne, type Tarifs, type Config, type Fournisseur, estimer, totaux, totalLigne, mad, FINITIONS, coutsUnitaires, coutRevient, perime, rechiffrer } from './devis-calcul';
 import { telechargerDevis, devisPdfFichier } from './devis-pdf';
 
 type Demande = { id: number; nom: string; ville: string; contact: string; motif: string | null; config: Config | null; apercu: string | null; estimation?: Estimation | null };
@@ -18,7 +18,9 @@ function numeroClient(c: string) {
 }
 
 export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarifs: Tarifs; onSaved: (e: Estimation) => void; say: (t: string) => void }) {
-  const [e, setE] = useState<Estimation>(() => d.estimation ?? estimer(d.id, d.config || {}, d.ville, tarifs));
+  // Composition ajustée après le devis : les lignes sont refaites pour ne jamais envoyer un devis qui ne correspond plus au mur
+  const [refait] = useState(() => perime(d.estimation, d.config || {}));
+  const [e, setE] = useState<Estimation>(() => (d.estimation ? (refait ? rechiffrer(d.estimation, d.id, d.config || {}, d.ville, tarifs) : d.estimation) : estimer(d.id, d.config || {}, d.ville, tarifs)));
   const [busy, setBusy] = useState<'' | 'save' | 'pdf' | 'wa'>('');
   const T = totaux(e);
   const tarifsVides = !tarifs.teinte && !tarifs.pose && !Object.values(tarifs.miroir).some(Boolean);
@@ -81,6 +83,7 @@ export function EstimationPanel({ d, tarifs, onSaved, say }: { d: Demande; tarif
         <button className={s.btn} onClick={() => setE(estimer(d.id, d.config || {}, d.ville, tarifs))}><i className="ph ph-arrow-counter-clockwise"></i>Recalculer depuis les tarifs</button>
       </div>
       {tarifsVides && <p className={`${s.c5} ${s.warn}`}><i className="ph ph-warning"></i> Les tarifs ne sont pas encore renseignés : ouvrez « Tarifs » en haut de la page.</p>}
+      {refait && perime(d.estimation, d.config || {}) && <p className={`${s.c5} ${s.warn}`}><i className="ph ph-info"></i> La composition a changé : les lignes ont été recalculées avec vos tarifs. Vérifiez les prix, puis enregistrez l’estimation.</p>}
       {e.incomplet && <p className={`${s.c5} ${s.warn}`}><i className="ph ph-info"></i> Demande ancienne : la répartition miroir et teinte n’est pas connue. Les pièces sont comptées en teinte, ajustez les quantités.</p>}
 
       <div className={s.tableWrap}>

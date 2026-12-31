@@ -62,7 +62,7 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   // Client et projet
   let y = 52;
   doc.setDrawColor(230, 224, 213); doc.setFillColor(247, 243, 236);
-  doc.roundedRect(L, y, 84, 30, 2, 2, 'F'); doc.roundedRect(108, y, 84, 30, 2, 2, 'F');
+  doc.roundedRect(L, y, 84, 38, 2, 2, 'F'); doc.roundedRect(108, y, 84, 38, 2, 2, 'F');
   doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...muted);
   doc.text('CLIENT', L + 4, y + 6); doc.text('PROJET', 112, y + 6);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(...ink);
@@ -70,18 +70,25 @@ async function construireDevis(e: Estimation, t: Tarifs, c: Client) {
   const cfg = c.config || {};
   const surf = cfg.W && cfg.H ? Math.round(cfg.W * cfg.H / 100) / 100 : 0;
   const projet = [
-    `Habillage mural ${cfg.W ?? '?'} x ${cfg.H ?? '?'} cm`,
+    'Habillage mural',
+    `${cfg.W ?? '?'} x ${cfg.H ?? '?'} cm`,
     `Surface : ${surf.toLocaleString('fr-FR')} m²`,
     `${cfg.pieces ?? '?'} pièces${c.motif ? ` · motif ${c.motif}` : ''}`,
   ];
   projet.forEach((l, i) => doc.text(txt(l), 112, y + 13 + i * 5.5));
+  // Miniature : vue 3D du mur du client, ou plan à plat si la 3D n'est pas disponible
   if (c.apercu) {
-    const png = await svgEnPng(c.apercu, 22, 22);
-    if (png) doc.addImage(png, 'PNG', 166, y + 4, 22, 22);
+    const { mur3dImage } = await import('@/lib/mur3d');
+    const vue = mur3dImage(c.apercu, 720, 816);
+    if (vue) doc.addImage(vue, 'JPEG', 160, y + 2, 30, 34);
+    else {
+      const png = await svgEnPng(c.apercu, 30, 34);
+      if (png) doc.addImage(png, 'PNG', 160, y + 2, 30, 34);
+    }
   }
 
   // Lignes
-  y += 38;
+  y += 46;
   autoTable(doc, {
     startY: y, margin: { left: L, right: 210 - R },
     head: [['Désignation', 'Qté', 'Unité', 'Prix unit. HT', 'Total HT']],

@@ -1,7 +1,7 @@
 /* Page Art (FR ou darija) : photo en fond, présentation, galerie des tableaux avec zoom et devis WhatsApp. */
 import { type Lang } from '@/lib/i18n';
 import { WHATSAPP_NUMBER } from '@/lib/contact';
-import { ART, ART_TXT, artHref } from '@/lib/art';
+import { ART, ART_TXT, BOHO, artHref, type Oeuvre } from '@/lib/art';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import MenuToggle from '@/components/MenuToggle';
@@ -12,6 +12,19 @@ const wa = (msg: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 export default function ArtPage({ lang }: { lang: Lang }) {
   const T = ART_TXT[lang];
   const other: Lang = lang === 'fr' ? 'ar' : 'fr';
+  const grille = (liste: Oeuvre[], cls = '') => (
+    <ul className={`art-grid${cls}`}>
+      {liste.map(o => (
+        <li key={o.ref} className="art-item">
+          <ProductZoom src={o.img} alt={T.piece(o.ref)} ar={lang === 'ar'} className="art-im" w={o.w} h={o.h} />
+          <div className="art-meta">
+            <span className="caption-4 num"><bdi>{o.ref}</bdi></span>
+            <a className="art-ask button-sm" href={wa(T.pieceMsg(o.ref))} target="_blank" rel="noopener" aria-label={`${T.askLong} : ${o.ref}`}><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.ask}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <>
       <a className="skip" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'دوز للمحتوى'}</a>
@@ -31,6 +44,17 @@ export default function ArtPage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        <section className="cat-list" id="boho" aria-labelledby="boho-title">
+          <div className="wrap">
+            <div className="cat-list-head">
+              <p className="caption-3 muted">{T.listEyebrow}</p>
+              <h2 className="heading-4" id="boho-title">{T.bohoTitle} <span className="cat-count caption-3 num">{BOHO.length}</span></h2>
+              <p className="body-6 muted art-note">{T.bohoNote}</p>
+            </div>
+            {grille(BOHO, ' art-grid-haut')}
+          </div>
+        </section>
+
         <section className="cat-list" aria-labelledby="art-title">
           <div className="wrap">
             <div className="cat-list-head">
@@ -38,17 +62,7 @@ export default function ArtPage({ lang }: { lang: Lang }) {
               <h2 className="heading-4" id="art-title">{T.listTitle} <span className="cat-count caption-3 num">{ART.length}</span></h2>
               <p className="body-6 muted art-note">{T.note}</p>
             </div>
-            <ul className="art-grid">
-              {ART.map(o => (
-                <li key={o.ref} className="art-item">
-                  <ProductZoom src={o.img} alt={T.piece(o.ref)} ar={lang === 'ar'} className="art-im" w={o.w} h={o.h} />
-                  <div className="art-meta">
-                    <span className="caption-4 num"><bdi>{o.ref}</bdi></span>
-                    <a className="art-ask button-sm" href={wa(T.pieceMsg(o.ref))} target="_blank" rel="noopener" aria-label={`${T.askLong} : ${o.ref}`}><i className="ph ph-whatsapp-logo" aria-hidden="true"></i>{T.ask}</a>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            {grille(ART)}
           </div>
         </section>
       </main>

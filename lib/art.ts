@@ -4,6 +4,11 @@ import DATA from '@/lib/art-data.json';
 
 export type Oeuvre = { ref: string; img: string; w: number; h: number };
 export const ART: Oeuvre[] = DATA as Oeuvre[];
+/* Collection Boho Art : tableaux et reliefs muraux, photos verticales 9:16. */
+export const BOHO: Oeuvre[] = Array.from({ length: 12 }, (_, i) => {
+  const ref = `BOHO-${String(i + 1).padStart(3, '0')}`;
+  return { ref, img: `/art/${ref}.jpg`, w: 900, h: 1600 };
+});
 export const artHref = (lang: Lang) => (lang === 'fr' ? '/art' : '/ar/art');
 
 export const ART_TXT = {
@@ -14,6 +19,8 @@ export const ART_TXT = {
     intro: 'Toiles florales, abstraites et dorées, imprimées et encadrées sur mesure pour votre salon, votre chambre ou votre entrée.',
     msg: 'Bonjour, je souhaite un devis pour un tableau de la collection Art.',
     cta: 'Demander un devis',
+    bohoTitle: 'Collection Boho Art',
+    bohoNote: 'Tableaux et reliefs muraux aux formes organiques, dans des tons terre, sauge et sable. Envoyez la référence sur WhatsApp pour recevoir un devis.',
     listEyebrow: 'Collection',
     listTitle: 'Nos tableaux',
     piece: (r: string) => `Tableau ${r}`,
@@ -29,6 +36,8 @@ export const ART_TXT = {
     intro: 'لوحات ديال الورد، تجريدية ومذهبة، مطبوعة ومإطّرة على القياس للصالون، البيت ديال النعاس ولا المدخل.',
     msg: 'السلام، بغيت عرض الثمن ديال لوحة من مجموعة الفن.',
     cta: 'طلب عرض الثمن',
+    bohoTitle: 'مجموعة Boho Art',
+    bohoNote: 'لوحات وديكورات بارزة ديال الحيط بأشكال طبيعية، بألوان التراب والأخضر الهادئ والرملي. صيفط الرقم ديالها فواتساب باش توصلك عرض الثمن.',
     listEyebrow: 'المجموعة',
     listTitle: 'اللوحات ديالنا',
     piece: (r: string) => `لوحة ${r}`,
